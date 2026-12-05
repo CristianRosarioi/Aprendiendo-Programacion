@@ -1,11 +1,13 @@
 # Binarios compilados sin extension (macOS/Linux)
-# Los ejecutables se generan en build/ (ver scripts/build.sh)
+# Los ejecutables de C++ se generan en Aprendiendo-Cplusplus/build/
+# (ver Aprendiendo-Cplusplus/scripts/build.sh)
 
 # Ejecutables de Windows
 *.exe
 
 # Carpeta de ejecutables
 /build/
+/Aprendiendo-Cplusplus/build/
 
 # Archivos de depuracion y temporales de Mac / VS Code
 *.dSYM/
@@ -16,4 +18,3 @@
 **/.obsidian/workspace.json
 **/.obsidian/workspace-mobile.json
 **/.obsidian/cache/
-
