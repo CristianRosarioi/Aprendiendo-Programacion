@@ -13,3 +13,19 @@ DATOS DEL CLIENTE
 Nombre: Roberto
 Telefono: 8094442345
 
+DATOS DEL CLIENTE
+Nombre: Hipolito
+Telefono: 8092342245
+
+DATOS DEL CLIENTE
+Nombre: Leonel
+Telefono: 8092345613
+
+DATOS DEL CLIENTE
+Nombre: DAnilo
+Telefono: 84976502344
+
+DATOS DEL CLIENTE
+Nombre: Margarita
+Telefono: 8094453124
+

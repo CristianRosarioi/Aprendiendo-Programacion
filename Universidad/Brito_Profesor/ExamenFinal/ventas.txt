@@ -2,3 +2,7 @@ Recibo      Usuario (perfil)           Nombre del cliente            Fecha      
 ------------------------------------------------------------------------------------------
 1           Cristian (Vendedor)        yonathan                      02/12/2026    14750.00
 2           brito (Vendedor)           Roberto                       02/12/2026    11800.00
+3           Cristian (Vendedor)        Hipolito                      05/12/2026    19470.00
+4           Cristian (Vendedor)        Leonel                        05/12/2026    26196.00
+5           brito (Vendedor)           DAnilo                        05/12/2026    12862.00
+6           brito (Vendedor)           Margarita                     05/12/2026    5900.00
