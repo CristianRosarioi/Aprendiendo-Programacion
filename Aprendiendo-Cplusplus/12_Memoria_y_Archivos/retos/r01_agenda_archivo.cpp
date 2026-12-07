@@ -11,9 +11,11 @@ Recuerda salida.close() y revisar if (!archivo) { ... } */
 #include <iostream>
 #include <fstream>
 #include <string>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

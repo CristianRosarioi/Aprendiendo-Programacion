@@ -9,6 +9,7 @@ Matricula: 100806653
 #include <iostream>
 #include <string>
 #include <iomanip>
+
 using namespace std;
 
 struct Estudiantes {
@@ -32,8 +33,7 @@ int main() {
 
     cout << left << fixed << setprecision(2);
 
-    cout << "+------------+---------------+---------------+--------+--------+----------+"
-         << endl;
+    cout << "+------------+---------------+---------------+--------+--------+----------+" << endl;
 
     cout << "| " << setw(10) << "Matricula"
          << " | " << setw(13) << "Nombre"
@@ -43,60 +43,43 @@ int main() {
          << " | " << setw(8) << "Nota"
          << " |" << endl;
 
-    cout << "+------------+---------------+---------------+--------+--------+----------+"
-         << endl;
+    cout << "+------------+---------------+---------------+--------+--------+----------+" << endl;
 
-    cout << "| " << setw(10) << estudiante1.matricula
-         << " | " << setw(13) << estudiante1.primernombre
-         << " | " << setw(13) << estudiante1.primerapellido
-         << " | " << setw(6) << estudiante1.edad
-         << " | " << setw(6) << estudiante1.sexo
-         << " | " << setw(8) << estudiante1.notafinal
-         << " |" << endl;
+    cout << "| " << setw(10) << estudiante1.matricula << " | " << setw(13)
+         << estudiante1.primernombre << " | " << setw(13) << estudiante1.primerapellido << " | "
+         << setw(6) << estudiante1.edad << " | " << setw(6) << estudiante1.sexo << " | " << setw(8)
+         << estudiante1.notafinal << " |" << endl;
 
-    cout << "| " << setw(10) << estudiante2.matricula
-         << " | " << setw(13) << estudiante2.primernombre
-         << " | " << setw(13) << estudiante2.primerapellido
-         << " | " << setw(6) << estudiante2.edad
-         << " | " << setw(6) << estudiante2.sexo
-         << " | " << setw(8) << estudiante2.notafinal
-         << " |" << endl;
+    cout << "| " << setw(10) << estudiante2.matricula << " | " << setw(13)
+         << estudiante2.primernombre << " | " << setw(13) << estudiante2.primerapellido << " | "
+         << setw(6) << estudiante2.edad << " | " << setw(6) << estudiante2.sexo << " | " << setw(8)
+         << estudiante2.notafinal << " |" << endl;
 
-    cout << "| " << setw(10) << estudiante3.matricula
-         << " | " << setw(13) << estudiante3.primernombre
-         << " | " << setw(13) << estudiante3.primerapellido
-         << " | " << setw(6) << estudiante3.edad
-         << " | " << setw(6) << estudiante3.sexo
-         << " | " << setw(8) << estudiante3.notafinal
-         << " |" << endl;
+    cout << "| " << setw(10) << estudiante3.matricula << " | " << setw(13)
+         << estudiante3.primernombre << " | " << setw(13) << estudiante3.primerapellido << " | "
+         << setw(6) << estudiante3.edad << " | " << setw(6) << estudiante3.sexo << " | " << setw(8)
+         << estudiante3.notafinal << " |" << endl;
 
-    cout << "| " << setw(10) << estudiante4.matricula
-         << " | " << setw(13) << estudiante4.primernombre
-         << " | " << setw(13) << estudiante4.primerapellido
-         << " | " << setw(6) << estudiante4.edad
-         << " | " << setw(6) << estudiante4.sexo
-         << " | " << setw(8) << estudiante4.notafinal
-         << " |" << endl;
+    cout << "| " << setw(10) << estudiante4.matricula << " | " << setw(13)
+         << estudiante4.primernombre << " | " << setw(13) << estudiante4.primerapellido << " | "
+         << setw(6) << estudiante4.edad << " | " << setw(6) << estudiante4.sexo << " | " << setw(8)
+         << estudiante4.notafinal << " |" << endl;
 
-    cout << "+------------+---------------+---------------+--------+--------+----------+"
-         << endl;
+    cout << "+------------+---------------+---------------+--------+--------+----------+" << endl;
 
     if (estudiante1.notafinal >= estudiante2.notafinal &&
         estudiante1.notafinal >= estudiante3.notafinal &&
         estudiante1.notafinal >= estudiante4.notafinal) {
-
         notamayor = estudiante1.notafinal;
 
     } else if (estudiante2.notafinal >= estudiante1.notafinal &&
                estudiante2.notafinal >= estudiante3.notafinal &&
                estudiante2.notafinal >= estudiante4.notafinal) {
-
         notamayor = estudiante2.notafinal;
 
     } else if (estudiante3.notafinal >= estudiante1.notafinal &&
                estudiante3.notafinal >= estudiante2.notafinal &&
                estudiante3.notafinal >= estudiante4.notafinal) {
-
         notamayor = estudiante3.notafinal;
 
     } else {

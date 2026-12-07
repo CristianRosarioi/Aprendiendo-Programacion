@@ -13,8 +13,7 @@ void closeFile(fstream &);
 const int TOTAL_NUMBER = 10;
 const int LIMIT_NUMBER = 100;
 
-int main()
-{
+int main() {
     fstream oddFile;
     fstream evenFile;
 
@@ -25,11 +24,12 @@ int main()
     srand(time(0));
 
     cout << "Escribiendo numeros:\n\n";
-    for (int i = 0; i < TOTAL_NUMBER; i++)
-    {
+
+    for (int i = 0; i < TOTAL_NUMBER; i++) {
         number = getRandomNumber();
 
         cout << number << "  ";
+
         if (number % 2 == 0)
             writeNumber(evenFile, number);
         else
@@ -43,22 +43,18 @@ int main()
     return 0;
 }
 
-int getRandomNumber()
-{
+int getRandomNumber() {
     return rand() % LIMIT_NUMBER + 1;
 }
 
-void writeNumber(fstream &file, int number)
-{
+void writeNumber(fstream &file, int number) {
     file << number << endl;
 }
 
-void openFile(fstream &file, string fileName)
-{
+void openFile(fstream &file, string fileName) {
     file.open(fileName.c_str(), ios::out);
 }
 
-void closeFile(fstream &file)
-{
+void closeFile(fstream &file) {
     file.close();
 }

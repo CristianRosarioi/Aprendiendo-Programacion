@@ -2,13 +2,17 @@
 using System;
 
 var estudiante = new Estudiante("Cristian", 100806653);
+
 estudiante.Saludar();
 estudiante.MostrarMatricula();
 
 class Persona
 {
     protected string nombre;
-    public Persona(string nombre) { this.nombre = nombre; }
+    public Persona(string nombre)
+    {
+        this.nombre = nombre;
+    }
     public void Saludar() => Console.WriteLine($"Hola, soy {nombre}");
 }
 

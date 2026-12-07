@@ -3,15 +3,13 @@
 
 using namespace std;
 
-struct Track
-{
+struct Track {
     int trackId;
     char titulo[40];
     int duracion;
 };
 
-int main()
-{
+int main() {
     Track track;
     char continuar;
     fstream musicFile;
@@ -19,8 +17,7 @@ int main()
 
     musicFile.open("musica.dat", ios::out | ios::binary);
 
-    do
-    {
+    do {
         track.trackId = contador++;
         cout << "Titulo         : ";
         cin.getline(track.titulo, 40);
@@ -31,9 +28,9 @@ int main()
 
         cout << "\nDesea agregar otra cancion (s/n)? ";
         cin.get(continuar);
-   } while (toupper(continuar) == 'S');
+    } while (toupper(continuar) == 'S');
 
-   musicFile.close();
+    musicFile.close();
 
-   return 0;
+    return 0;
 }

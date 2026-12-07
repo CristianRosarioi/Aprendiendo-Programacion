@@ -1,8 +1,9 @@
 #include <iostream>
 #include <fstream>
+
 using namespace std;
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
     const int BYTES_READ_WRITE = 8;
     char fecha[9];
     long bytes, skip;
@@ -14,7 +15,7 @@ int main(int argc, char** argv) {
     file.read(fecha, BYTES_READ_WRITE);
     cout << "La 3ra fecha es: " << fecha << endl;
 
-    file.seekg((long) (6 * BYTES_READ_WRITE), ios::beg);
+    file.seekg((long)(6 * BYTES_READ_WRITE), ios::beg);
     file.read(fecha, BYTES_READ_WRITE);
     cout << "La 7ma fecha es: " << fecha << endl;
 
@@ -29,6 +30,7 @@ int main(int argc, char** argv) {
 
     file.seekg(ios::beg);
     skip = 0;
+
     while ((skip * BYTES_READ_WRITE) != bytes) {
         file.seekg(skip * BYTES_READ_WRITE, ios::beg);
         file.read(fecha, BYTES_READ_WRITE);
@@ -36,5 +38,6 @@ int main(int argc, char** argv) {
     }
 
     file.close();
+
     return 0;
 }

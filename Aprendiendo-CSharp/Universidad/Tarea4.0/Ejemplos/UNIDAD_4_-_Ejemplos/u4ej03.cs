@@ -6,13 +6,17 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         string comida = "Guineito con Spaguetti";
         int vIte = 0;
+
         while (vIte != comida.Length)
         {
             Console.WriteLine($"{comida[vIte]}");
+
             vIte++;
         }
+
         return 0;
     }
 

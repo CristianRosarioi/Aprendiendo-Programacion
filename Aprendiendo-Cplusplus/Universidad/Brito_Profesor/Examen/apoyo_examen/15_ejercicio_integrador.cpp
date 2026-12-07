@@ -10,12 +10,13 @@ Se suponen edad entera y cada dato en su línea. Solo vocales ASCII sin tilde.
 #include <iostream>
 #include <string>
 #include <cctype>
+
 using namespace std;
 
 int main() {
-    int edad; // Decide si se utiliza la vocal para mayor o menor de edad.
-    string nombre; // Guarda nombre y apellido, incluidos los espacios.
-    char sexo; // F o M; se permiten también f y m.
+    int edad;         // Decide si se utiliza la vocal para mayor o menor de edad.
+    string nombre;    // Guarda nombre y apellido, incluidos los espacios.
+    char sexo;        // F o M; se permiten también f y m.
     char vocal = ' '; // Se reemplaza al determinar sexo y edad.
     int cantidad = 0; // Ninguna coincidencia antes del recorrido.
     cout << "Edad: ";
@@ -28,26 +29,36 @@ int main() {
 
     // Condiciones anidadas: primero sexo, luego edad dentro de cada caso.
     if (sexo == 'F' || sexo == 'f') {
-        if (edad >= 18) { vocal = 'i'; }
-        else { vocal = 'a'; }
+        if (edad >= 18) {
+            vocal = 'i';
+        } else {
+            vocal = 'a';
+        }
     } else if (sexo == 'M' || sexo == 'm') {
-        if (edad >= 18) { vocal = 'e'; }
-        else { vocal = 'o'; }
+        if (edad >= 18) {
+            vocal = 'e';
+        } else {
+            vocal = 'o';
+        }
     } else {
         cout << "Sexo invalido: escriba F o M." << endl;
+
         return 0; // Sin vocal elegida no se debe contar.
     }
 
     int longitud = static_cast<int>(nombre.size()); // Nombre de tamaño habitual.
     for (int i = 0; i < longitud; i++) {
+
         // at(i) recorre desde 0 hasta longitud-1; incluye los espacios.
         // Convertir cada byte antes de tolower evita un argumento negativo.
         int letra = tolower(static_cast<unsigned char>(nombre.at(i)));
+
         if (letra == vocal) { // == compara; = asigna un nuevo valor.
-            cantidad++; // ++ agrega una coincidencia.
+            cantidad++;       // ++ agrega una coincidencia.
         }
     }
-    cout << "La vocal '" << vocal << "' aparece " << cantidad
-         << " veces en el nombre." << endl;
+
+    cout << "La vocal '" << vocal << "' aparece " << cantidad << " veces en el nombre." << endl;
+
     return 0;
 }

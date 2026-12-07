@@ -8,20 +8,20 @@ Matricula: 100806653
 
 #include <iostream>
 #include <fstream>
+
 using namespace std;
 
 int main() {
+    string usuario;
+    string fecha;
+    string linea;
+    string cliente;
 
-string usuario;
-string fecha;
-string linea;
-string cliente;
+    int recibo;
+    int cantidadVentas = 0;
 
-int recibo;
-int cantidadVentas = 0;
-
-double monto;
-double totalVendido = 0;
+    double monto;
+    double totalVendido = 0;
 
     cout << "  CUADRE DE VENTAS " << endl;
 
@@ -38,9 +38,9 @@ double totalVendido = 0;
 
     if (!archivo.is_open()) {
         cout << "Error al abrir ventas.txt" << endl;
-return 0;
-}
 
+        return 0;
+    }
 
     getline(archivo, linea);
     getline(archivo, linea);
@@ -48,48 +48,44 @@ return 0;
     cout << "\nVentas de: " << usuario << endl;
     cout << "Fecha: " << fecha << endl;
 
-cout << "\n--------------------------------------------" << endl;
+    cout << "\n--------------------------------------------" << endl;
 
-cout << fixed << setprecision(2);
-while (getline(archivo, linea)) {
+    cout << fixed << setprecision(2);
 
-if (linea.length() >= 84) {
+    while (getline(archivo, linea)) {
+        if (linea.length() >= 84) {
 
-    // Comparo el usuario y la fecha
-if (linea.find(usuario + " (") == 12 &&
-    linea.substr(69, 10) == fecha) {
+            // Comparo el usuario y la fecha
+            if (linea.find(usuario + " (") == 12 && linea.substr(69, 10) == fecha) {
 
-    // busco los datos de la venta
-    recibo = atoi(linea.substr(0, 12).c_str());
-    cliente = linea.substr(39, 30);
-    monto = atof(linea.substr(83).c_str());
+                // busco los datos de la venta
+                recibo = atoi(linea.substr(0, 12).c_str());
+                cliente = linea.substr(39, 30);
+                monto = atof(linea.substr(83).c_str());
 
-    cout << "# de Recibo: " << recibo << endl;
-    cout << "Cliente: " << cliente << endl;
-    cout << "Total: RD$ " << monto << endl;
-    cout << "--------------------------------------------" << endl;
+                cout << "# de Recibo: " << recibo << endl;
+                cout << "Cliente: " << cliente << endl;
+                cout << "Total: RD$ " << monto << endl;
+                cout << "--------------------------------------------" << endl;
 
-        // Acumular las ventas
-        totalVendido += monto;
-        cantidadVentas++;
+                // Acumular las ventas
+                totalVendido += monto;
+                cantidadVentas++;
+            }
         }
- }
- }
+    }
 
     // Mostrar los resultados
     if (cantidadVentas > 0) {
+        cout << "\nCantidad de ventas: " << cantidadVentas << endl;
 
-    cout << "\nCantidad de ventas: " << cantidadVentas << endl;
+        cout << "TOTAL VENDIDO: RD$ " << totalVendido << endl;
+    } else {
+        cout << "\nNo se encontraron ventas de este usuario" << " en esa fecha." << endl;
+    }
 
-    cout << "TOTAL VENDIDO: RD$ " << totalVendido << endl;
-} else {
+    // Cerrar el archivo
+    archivo.close();
 
-    cout << "\nNo se encontraron ventas de este usuario" << " en esa fecha." << endl;
+    return 0;
 }
-
-// Cerrar el archivo
-archivo.close();
-
-return 0;
-}
-

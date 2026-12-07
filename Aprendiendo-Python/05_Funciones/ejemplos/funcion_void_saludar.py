@@ -2,5 +2,6 @@
 def saludar(nombre):
     print(f"Bienvenido, {nombre}!")
 
+
 nombre = input("Tu nombre: ")
 saludar(nombre)

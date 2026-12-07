@@ -3,7 +3,8 @@ using System;
 
 static void F1()
 {
-    if (!Console.IsOutputRedirected) Console.Clear();
+    if (!Console.IsOutputRedirected)
+        Console.Clear();
 }
 
 static void F2(ref string texto)
@@ -20,6 +21,7 @@ static void Uso()
 {
     string primero = "\n\n=> Haiti se le empeorara la situacion\n\n";
     string segundo = "\n\n=> Colera, ya tiene, Tomas, viene por ahi\n\n";
+
     F1();
     Console.Write(primero);
     Console.Write(segundo);

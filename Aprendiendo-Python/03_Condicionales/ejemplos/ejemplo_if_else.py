@@ -6,6 +6,7 @@ palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
 print("Ingresa tu nota (0-100): ", end="", flush=True)
 nota = float(next(palabras))
+
 if not 0 <= nota <= 100:
     print("Error: nota invalida")
 elif nota >= 90:

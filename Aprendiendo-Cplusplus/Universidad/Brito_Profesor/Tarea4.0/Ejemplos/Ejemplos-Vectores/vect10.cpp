@@ -11,26 +11,25 @@
 
 using namespace std;
 
-int main(void){
+int main(void) {
+    vector<string> vect1(7, "Fresdebindo Perez");
+    vector<string> vect2(15, "Gran Dominicano");
 
-  vector<string> vect1(7, "Fresdebindo Perez");
-  vector<string> vect2(15,"Gran Dominicano");
+    system("cls");
+    cout << "\n\nANTES DE LA ASIGNACION: "
+         << "\nsize de vect1 es: " << vect1.size() << "\nsize de vect2 es: " << vect2.size()
+         << "\nprimer elemento en vect1 es: " << vect1.front()
+         << "\nprimer elemento en vect2 es: " << vect2.front() << endl;
 
-  system("cls");
-  cout << "\n\nANTES DE LA ASIGNACION: "
-       << "\nsize de vect1 es: " << vect1.size()
-       << "\nsize de vect2 es: " << vect2.size()
-       << "\nprimer elemento en vect1 es: " << vect1.front() 
-       << "\nprimer elemento en vect2 es: " << vect2.front() << endl;
-  
-  vect2 = vect1;
+    vect2 = vect1;
 
-  cout << "\n\nDESPUES DE LA ASIGNACION: "
-       << "\nsize de vect1 es: " << vect1.size()
-       << "\nsize de vect2 es: " << vect2.size() << endl
-       << "\nprimer elemento en vect1 es: " << vect1.front() 
-       << "\nprimer elemento en vect2 es: " << vect2.front() << endl << endl;
-  
-  system("pause");
-  return 0;
+    cout << "\n\nDESPUES DE LA ASIGNACION: "
+         << "\nsize de vect1 es: " << vect1.size() << "\nsize de vect2 es: " << vect2.size() << endl
+         << "\nprimer elemento en vect1 es: " << vect1.front()
+         << "\nprimer elemento en vect2 es: " << vect2.front() << endl
+         << endl;
+
+    system("pause");
+
+    return 0;
 }

@@ -8,11 +8,13 @@ Escribe un programa que:
 Pistas: usa la palabra override en las hijas. */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: define la clase Vehiculo, Auto y Moto aqui
 
 int main() {
+
     // TODO: crea a y m y llama mover() de cada una
 
     return 0;

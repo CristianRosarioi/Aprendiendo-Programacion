@@ -6,6 +6,7 @@ partial class Programa
     static int menor(int[] arreglo, int cantidad)
     {
         int menor = arreglo[0];
+
         for (int i = 0; i < cantidad; i++)
         {
             if (arreglo[i] < menor)
@@ -13,6 +14,7 @@ partial class Programa
                 menor = arreglo[i];
             }
         }
+
         return menor;
     }
 }

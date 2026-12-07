@@ -7,6 +7,7 @@ Ejemplo: entrada 3 -> 3 x 1 = 3 ... 3 x 10 = 30.
 Se supone entrada entera y productos representables en int.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {

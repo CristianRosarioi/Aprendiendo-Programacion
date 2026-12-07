@@ -1,4 +1,5 @@
 #include <iostream>
+
 using namespace std;
 
 /*
@@ -18,17 +19,16 @@ using namespace std;
   * Esta conversion automatica significa que un un elemento en el arreglo puede ser obtenido mediante
   * el uso del sub-indice o mediante la suma del sub-indice al puntero del arreglo.
   */
-int main(int argc, char* argv[])
-{
-	int numeros[] = {10, 20, 30, 40, 50};
+int main(int argc, char *argv[]) {
+    int numeros[] = {10, 20, 30, 40, 50};
 
-	for (int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
+
         //cout << "numeros[" << i << "] " << numeros[i] << endl;
 
-		cout << "numeros[" << i << "]  " << *(numeros + i)
-		     << "  ==> [" << (numeros + i) << "]" << endl;
+        cout << "numeros[" << i << "]  " << *(numeros + i) << "  ==> [" << (numeros + i) << "]"
+             << endl;
     }
 
-	return 0;
+    return 0;
 }

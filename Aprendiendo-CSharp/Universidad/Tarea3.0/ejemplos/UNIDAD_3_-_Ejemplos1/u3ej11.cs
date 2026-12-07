@@ -12,10 +12,14 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Triangulo triangulo = new Triangulo { baseNumero = 7.0, altura = 7.5 };
         double area = 0.0;
+
         area = (triangulo.baseNumero * triangulo.altura) / 2;
+
         Console.WriteLine($"El area del triangulo es: {area:g6}");
+
         return 0;
     }
 

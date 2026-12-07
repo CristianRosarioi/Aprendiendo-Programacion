@@ -10,11 +10,13 @@ for (int i = 0; i < 3; i++) { cin >> grupo[i].nombre >> grupo[i].nota; } */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 // TODO: define el struct Estudiante aqui
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

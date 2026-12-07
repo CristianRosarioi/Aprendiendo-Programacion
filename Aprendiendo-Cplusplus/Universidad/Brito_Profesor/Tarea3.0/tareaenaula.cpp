@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <cctype>
+
 using namespace std;
 
 int edad;
@@ -13,7 +14,7 @@ unsigned char letra;
 unsigned int i;
 int cantidad = 0;
 
-int main () {
+int main() {
     cout << "Cuantos anos tienes? ";
     cin >> edad;
     cin.ignore();
@@ -38,18 +39,19 @@ int main () {
         }
     } else {
         cout << "Sexo no valido. Escriba F o M." << endl;
+
         return 0;
     }
 
     for (i = 0; i < nombre.size(); i++) {
         letra = nombre.at(i);
+
         if (tolower(letra) == vocal) {
             cantidad++;
         }
     }
 
-    cout << "Sabias que tu nombre tiene " << cantidad
-         << " letras '" << vocal << "'?" << endl;
+    cout << "Sabias que tu nombre tiene " << cantidad << " letras '" << vocal << "'?" << endl;
 
     return 0;
 }

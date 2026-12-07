@@ -1,6 +1,7 @@
 # Sigue los datos desde el mensaje «Lista de los estudiantes» hasta «LA NOTA MAYOR ES».
 from dataclasses import dataclass
 
+
 @dataclass
 class Estudiantes:
     matricula: str = ""
@@ -10,11 +11,14 @@ class Estudiantes:
     sexo: str = ""
     notafinal: float = 0.0
 
+
 notamayor = 0.0
+
 estudiante1 = Estudiantes()
 estudiante2 = Estudiantes()
 estudiante3 = Estudiantes()
 estudiante4 = Estudiantes()
+
 
 def main():
     global notamayor
@@ -29,6 +33,7 @@ def main():
     print(f"{estudiante2.matricula} | {estudiante2.primernombre} | {estudiante2.primerapellido} | {estudiante2.edad} | {estudiante2.sexo} | {estudiante2.notafinal:.6g}")
     print(f"{estudiante3.matricula} | {estudiante3.primernombre} | {estudiante3.primerapellido} | {estudiante3.edad} | {estudiante3.sexo} | {estudiante3.notafinal:.6g}")
     print(f"{estudiante4.matricula} | {estudiante4.primernombre} | {estudiante4.primerapellido} | {estudiante4.edad} | {estudiante4.sexo} | {estudiante4.notafinal:.6g}")
+
     if ((estudiante1.notafinal >= estudiante2.notafinal) and (estudiante1.notafinal >= estudiante3.notafinal)) and (estudiante1.notafinal >= estudiante4.notafinal):
         notamayor = estudiante1.notafinal
     elif ((estudiante2.notafinal >= estudiante1.notafinal) and (estudiante2.notafinal >= estudiante3.notafinal)) and (estudiante2.notafinal >= estudiante4.notafinal):
@@ -37,8 +42,11 @@ def main():
         notamayor = estudiante3.notafinal
     else:
         notamayor = estudiante4.notafinal
+
     print(f"\nLA NOTA MAYOR ES: {notamayor:.6g}")
+
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

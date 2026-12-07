@@ -5,6 +5,7 @@ La lógica: iter señala una posición; *iter permite leer o modificar el valor 
 
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
 int main() {

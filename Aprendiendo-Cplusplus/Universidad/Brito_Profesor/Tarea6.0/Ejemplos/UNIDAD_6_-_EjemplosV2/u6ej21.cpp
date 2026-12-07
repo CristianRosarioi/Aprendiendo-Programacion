@@ -2,11 +2,10 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     char letra = 'M';
     char vocal = 'A';
-    char * const ptrChr = &letra;
+    char *const ptrChr = &letra;
 
     /**
      El puntero puede modificar el contenido

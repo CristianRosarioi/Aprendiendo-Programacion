@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     const unsigned int SIZE = 5;
     short numeros[SIZE] = {31, 19, 14, 74, 9};
     short *numerosPtr = numeros;

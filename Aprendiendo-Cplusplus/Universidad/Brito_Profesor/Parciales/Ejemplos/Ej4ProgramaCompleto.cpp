@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <iomanip>
+
 using namespace std;
 
 // Estructura de empleados
@@ -18,7 +19,6 @@ double calcularSalario(Empleado empleado);
 bool horasValidas(int cantidad);
 
 int main() {
-
     vector<Empleado> empleados(3);
 
     int opcion;
@@ -35,7 +35,6 @@ int main() {
 
     // Registrar los tres empleados
     for (unsigned int i = 0; i < empleados.size(); i++) {
-
         cout << "\nEMPLEADO " << i + 1 << endl;
 
         cout << "Nombre: ";
@@ -51,7 +50,6 @@ int main() {
 
         // Registrar las horas de los siete dias
         for (int j = 0; j < 7; j++) {
-
             cout << "Horas del dia " << j + 1 << ": ";
             cin >> empleados.at(i).horas[j];
 
@@ -74,17 +72,14 @@ int main() {
         }
 
         switch (opcion) {
-
             case 1:
                 cout << "\nREPORTE DE EMPLEADOS" << endl;
 
                 for (unsigned int i = 0; i < empleados.size(); i++) {
-
                     totalHoras = calcularHoras(empleados.at(i));
                     salario = calcularSalario(empleados.at(i));
 
-                    cout << "\nEmpleado: "
-                         << empleados.at(i).nombre << endl;
+                    cout << "\nEmpleado: " << empleados.at(i).nombre << endl;
 
                     cout << "Horas por dia: ";
 
@@ -94,15 +89,13 @@ int main() {
 
                     cout << endl;
 
-                    cout << "Total de horas: "
-                         << totalHoras << endl;
+                    cout << "Total de horas: " << totalHoras << endl;
 
-                    cout << "Tarifa: "
-                         << empleados.at(i).tarifa << endl;
+                    cout << "Tarifa: " << empleados.at(i).tarifa << endl;
 
-                    cout << "Salario semanal: "
-                         << salario << endl;
+                    cout << "Salario semanal: " << salario << endl;
                 }
+
                 break;
 
             case 2:
@@ -110,7 +103,6 @@ int main() {
                 contador = 0;
 
                 for (unsigned int i = 0; i < empleados.size(); i++) {
-
                     salario = calcularSalario(empleados.at(i));
 
                     totalGeneral += salario;
@@ -121,11 +113,9 @@ int main() {
                 }
 
                 cout << "\nTOTAL DE NOMINA" << endl;
-                cout << "Total a pagar: "
-                     << totalGeneral << endl;
+                cout << "Total a pagar: " << totalGeneral << endl;
 
-                cout << "Empleados con salario mayor a 3000: "
-                     << contador << endl;
+                cout << "Empleados con salario mayor a 3000: " << contador << endl;
                 break;
 
             case 3:
@@ -133,7 +123,6 @@ int main() {
                 nombreMayor = empleados.at(0).nombre;
 
                 for (unsigned int i = 1; i < empleados.size(); i++) {
-
                     salario = calcularSalario(empleados.at(i));
 
                     if (salario > salarioMayor) {
@@ -159,7 +148,6 @@ int main() {
 
 // Funcion para mostrar el menu
 void mostrarMenu() {
-
     cout << "\n===== CONTROL DE EMPLEADOS =====" << endl;
     cout << "1. Mostrar empleados y salarios" << endl;
     cout << "2. Calcular nomina total" << endl;
@@ -169,7 +157,6 @@ void mostrarMenu() {
 
 // Funcion que calcula el total de horas
 int calcularHoras(Empleado empleado) {
-
     int suma = 0;
 
     for (int i = 0; i < 7; i++) {
@@ -181,7 +168,6 @@ int calcularHoras(Empleado empleado) {
 
 // Funcion que calcula el salario
 double calcularSalario(Empleado empleado) {
-
     int horasTotales;
     double salario;
 
@@ -194,7 +180,6 @@ double calcularSalario(Empleado empleado) {
 
 // Funcion que valida las horas
 bool horasValidas(int cantidad) {
-
     if (cantidad >= 0 && cantidad <= 12) {
         return true;
     }

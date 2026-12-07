@@ -6,8 +6,7 @@ using namespace std;
 // Accediendo a los elementos de un vector a traves
 // de punteros
 
-int main (int argc, char** argv)
-{
+int main(int argc, char **argv) {
     vector<string> entradas(5);
 
     string *p = entradas.data();

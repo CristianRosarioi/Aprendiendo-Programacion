@@ -2,10 +2,9 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     int cantidad;
-    int * arreglo;
+    int *arreglo;
 
     cout << "Cantidad de elementos: ";
     cin >> cantidad;
@@ -17,10 +16,9 @@ int main(int argc, char** argv)
 
     // imprimir el arreglo
     for (int i = 0; i < cantidad; i++)
-        cout << "[" << i << "]: "
-             << *(arreglo + i) << endl;
+        cout << "[" << i << "]: " << *(arreglo + i) << endl;
 
-    delete [] arreglo;
+    delete[] arreglo;
     arreglo = 0; // arreglo = NULL;
 
     return 0;

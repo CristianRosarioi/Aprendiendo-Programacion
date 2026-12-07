@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <iomanip>
+
 using namespace std;
 
 // Estructura de estudiantes
@@ -16,7 +17,6 @@ bool estaAprobado(double nota);
 double obtenerMayor(double nota1, double nota2);
 
 int main() {
-
     Estudiante estudiantes[5];
 
     int opcion;
@@ -29,7 +29,6 @@ int main() {
 
     // Registrar los cinco estudiantes
     for (int i = 0; i < 5; i++) {
-
         cout << "\nESTUDIANTE " << i + 1 << endl;
 
         cout << "Nombre: ";
@@ -46,9 +45,7 @@ int main() {
         cout << "Nota final: ";
         cin >> estudiantes[i].nota;
 
-        while (estudiantes[i].nota < 0 ||
-               estudiantes[i].nota > 100) {
-
+        while (estudiantes[i].nota < 0 || estudiantes[i].nota > 100) {
             cout << "Nota invalida. Introduzca otra: ";
             cin >> estudiantes[i].nota;
         }
@@ -61,20 +58,15 @@ int main() {
         cin >> opcion;
 
         switch (opcion) {
-
             case 1:
                 cout << "\nLISTA DE ESTUDIANTES" << endl;
 
                 for (int i = 0; i < 5; i++) {
+                    cout << "\nNombre: " << estudiantes[i].nombre << endl;
 
-                    cout << "\nNombre: "
-                         << estudiantes[i].nombre << endl;
+                    cout << "Edad: " << estudiantes[i].edad << endl;
 
-                    cout << "Edad: "
-                         << estudiantes[i].edad << endl;
-
-                    cout << "Nota: "
-                         << estudiantes[i].nota << endl;
+                    cout << "Nota: " << estudiantes[i].nota << endl;
 
                     if (estaAprobado(estudiantes[i].nota)) {
                         cout << "Estado: Aprobado" << endl;
@@ -82,6 +74,7 @@ int main() {
                         cout << "Estado: Reprobado" << endl;
                     }
                 }
+
                 break;
 
             case 2:
@@ -90,12 +83,9 @@ int main() {
                 mayor = estudiantes[0].nota;
 
                 for (int i = 0; i < 5; i++) {
-
                     suma += estudiantes[i].nota;
 
-                    mayor = obtenerMayor(
-                        mayor, estudiantes[i].nota
-                    );
+                    mayor = obtenerMayor(mayor, estudiantes[i].nota);
 
                     if (estaAprobado(estudiantes[i].nota)) {
                         aprobados++;
@@ -126,7 +116,6 @@ int main() {
 
 // Funcion que muestra el menu
 void mostrarMenu() {
-
     cout << "\n===== CONTROL DE CALIFICACIONES =====" << endl;
     cout << "1. Mostrar estudiantes" << endl;
     cout << "2. Calcular estadisticas" << endl;
@@ -135,7 +124,6 @@ void mostrarMenu() {
 
 // Funcion que verifica si aprobo
 bool estaAprobado(double nota) {
-
     if (nota >= 70) {
         return true;
     }
@@ -145,7 +133,6 @@ bool estaAprobado(double nota) {
 
 // Funcion que devuelve la nota mayor
 double obtenerMayor(double nota1, double nota2) {
-
     if (nota1 > nota2) {
         return nota1;
     } else {

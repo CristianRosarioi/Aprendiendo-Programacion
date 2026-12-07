@@ -10,10 +10,10 @@ Se compilan todos los .cpp del proyecto juntos.
 #include "ventas.h"
 #include "facturas.h"
 #include "clientes.h"
+
 using namespace std;
 
 int main() {
-
     int opcion;
     int cantidad;
 
@@ -51,18 +51,14 @@ int main() {
 
         // Validar la opcion
         while (opcion < 0 || opcion > totalProductos) {
-            cout << "Opcion invalida. Seleccione del 0 al "
-                 << totalProductos << ": ";
+            cout << "Opcion invalida. Seleccione del 0 al " << totalProductos << ": ";
             cin >> opcion;
         }
 
         if (opcion != 0) {
+            cout << "\nPerfume seleccionado: " << obtenerPerfume(opcion) << endl;
 
-            cout << "\nPerfume seleccionado: "
-                 << obtenerPerfume(opcion) << endl;
-
-            cout << "Precio: RD$ "
-                 << obtenerPrecio(opcion) << endl;
+            cout << "Precio: RD$ " << obtenerPrecio(opcion) << endl;
 
             cout << "Cantidad que desea comprar: ";
             cin >> cantidad;
@@ -77,20 +73,21 @@ int main() {
             cantidades[opcion - 1] += cantidad;
 
             cout << "\nProducto agregado a su pedido." << endl;
-            cout << "Puede seguir comprando o elegir 0 para finalizar."
-                 << endl;
+            cout << "Puede seguir comprando o elegir 0 para finalizar." << endl;
         }
 
     } while (opcion != 0);
 
     // No generar una venta sin productos
     int totalUnidades = 0;
+
     for (int i = 0; i < totalProductos; i++) {
         totalUnidades += cantidades[i];
     }
 
     if (totalUnidades == 0) {
         cout << "\nNo se realizo ninguna compra." << endl;
+
         return 0;
     }
 

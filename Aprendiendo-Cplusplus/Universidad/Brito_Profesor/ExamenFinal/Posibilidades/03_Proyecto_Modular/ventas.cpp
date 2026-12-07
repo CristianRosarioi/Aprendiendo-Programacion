@@ -6,9 +6,7 @@
 #include <fstream>
 #include <ctime>
 
-
 double calcularITBIS(double subtotal) {
-
     double itbis;
 
     itbis = subtotal * 0.18;
@@ -17,7 +15,6 @@ double calcularITBIS(double subtotal) {
 }
 
 double calcularTotalVenta(int cantidades[]) {
-
     double subtotal = 0;
 
     for (int i = 0; i < totalProductos; i++) {
@@ -28,7 +25,6 @@ double calcularTotalVenta(int cantidades[]) {
 }
 
 string obtenerFecha() {
-
     time_t ahora = time(0);
     tm *fechaActual = localtime(&ahora);
     char fecha[11];
@@ -39,7 +35,6 @@ string obtenerFecha() {
 }
 
 int obtenerNumeroRecibo() {
-
     fstream archivo("ventas.txt", ios::in);
     int ultimoRecibo = 0;
     int numero;
@@ -53,7 +48,6 @@ int obtenerNumeroRecibo() {
 
         // Leer el primer numero de cada fila
         while (archivo >> numero) {
-
             getline(archivo, linea);
 
             if (numero > ultimoRecibo) {
@@ -68,7 +62,6 @@ int obtenerNumeroRecibo() {
 }
 
 bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double totalVenta) {
-
     bool archivoVacio = true;
     string primeraLinea;
 
@@ -79,6 +72,7 @@ bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double t
         if (getline(lectura, primeraLinea)) {
             archivoVacio = false;
         }
+
         lectura.close();
     }
 
@@ -87,35 +81,32 @@ bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double t
 
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo ventas.txt" << endl;
+
         return false;
     }
 
     // Escribir titulos solamente cuando el archivo esta vacio
     if (archivoVacio) {
-        archivo << left
-                << setw(12) << "Recibo"
-                << setw(27) << "Usuario (perfil)"
-                << setw(30) << "Nombre del cliente"
-                << setw(14) << "Fecha"
+        archivo << left << setw(12) << "Recibo" << setw(27) << "Usuario (perfil)" << setw(30)
+                << "Nombre del cliente" << setw(14) << "Fecha"
                 << "Total con ITBIS" << endl;
-        archivo << "------------------------------------------------------------------------------------------" << endl;
+        archivo
+            << "------------------------------------------------------------------------------------------"
+            << endl;
     }
 
     // Usuario y perfil ocupan una misma columna
     string usuarioPerfil = usuarioActivo + " (" + perfilActivo + ")";
 
-    archivo << left
-            << setw(12) << numeroRecibo
-            << setw(27) << usuarioPerfil
-            << setw(30) << nombreCliente
-            << setw(14) << fecha
-            << fixed << setprecision(2) << totalVenta << endl;
+    archivo << left << setw(12) << numeroRecibo << setw(27) << usuarioPerfil << setw(30)
+            << nombreCliente << setw(14) << fecha << fixed << setprecision(2) << totalVenta << endl;
 
     bool guardado = archivo.good();
     archivo.close();
 
     if (!guardado) {
         cout << "Error al guardar la venta en ventas.txt" << endl;
+
         return false;
     }
 

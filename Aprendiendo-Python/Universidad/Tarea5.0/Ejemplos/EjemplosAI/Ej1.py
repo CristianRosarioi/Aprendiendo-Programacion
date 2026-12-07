@@ -2,9 +2,12 @@
 def saludar():
     print("Bienvenido al programa de C++")
 
+
 def main():
     saludar()
+
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

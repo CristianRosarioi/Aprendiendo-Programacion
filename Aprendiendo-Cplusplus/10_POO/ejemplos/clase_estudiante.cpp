@@ -1,6 +1,7 @@
 // Ejemplo: clase Estudiante con constructor y metodos
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 class Estudiante {
@@ -18,8 +19,13 @@ public:
         cout << nombre << " (" << edad << " anos)" << endl;
     }
 
-    void setNombre(string n) { nombre = n; }
-    string getNombre() { return nombre; }
+    void setNombre(string n) {
+        nombre = n;
+    }
+
+    string getNombre() {
+        return nombre;
+    }
 };
 
 int main() {
@@ -28,5 +34,6 @@ int main() {
 
     e1.setNombre("Chris");
     cout << "Nuevo nombre: " << e1.getNombre() << endl;
+
     return 0;
 }

@@ -1,5 +1,5 @@
-
 #include <iostream>
+
 using namespace std;
 
 // Prototipos de las funciones
@@ -8,7 +8,6 @@ int *invertirArreglo(int *arreglo, int cantidad);
 void mostrarArreglo(int *arreglo, int cantidad);
 
 int main() {
-
     int cantidad;
 
     int *numeros;
@@ -53,18 +52,14 @@ int main() {
     return 0;
 }
 
-
 // Funcion para registrar los numeros
 void leerNumeros(int *arreglo, int cantidad) {
-
     for (int i = 0; i < cantidad; i++) {
-
         cout << "Introduzca el numero " << i + 1 << ": ";
 
         cin >> arreglo[i];
     }
 }
-
 
 // Funcion que crea una copia invertida del arreglo
 int *invertirArreglo(int *arreglo, int cantidad) {
@@ -74,7 +69,6 @@ int *invertirArreglo(int *arreglo, int cantidad) {
 
     // Copiar los elementos en orden inverso
     for (int i = 0; i < cantidad; i++) {
-
         nuevo[i] = arreglo[cantidad - 1 - i];
     }
 
@@ -82,15 +76,11 @@ int *invertirArreglo(int *arreglo, int cantidad) {
     return nuevo;
 }
 
-
 // Funcion para mostrar los elementos del arreglo
 void mostrarArreglo(int *arreglo, int cantidad) {
-
     for (int i = 0; i < cantidad; i++) {
-
         cout << arreglo[i] << " ";
     }
 
     cout << endl;
 }
-

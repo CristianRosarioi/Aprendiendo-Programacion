@@ -26,6 +26,7 @@ Basado en Accesorios Mashiaj - Etapa 6.
 #include <string>
 #include <cstdlib>
 #include <ctime>
+
 using namespace std;
 
 // Arreglos del menu original y existencias del inventario
@@ -60,8 +61,8 @@ int obtenerNumeroRecibo();
 bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double totalVenta);
 void mostrarFactura(int cantidades[], string nombreCliente, string telefonoCliente,
                     int numeroRecibo, string fecha);
-void guardarRecibo(int cantidades[], string nombreCliente, string telefonoCliente,
-                   int numeroRecibo, string fecha);
+void guardarRecibo(int cantidades[], string nombreCliente, string telefonoCliente, int numeroRecibo,
+                   string fecha);
 void guardarCliente(string nombreCliente, string telefonoCliente);
 
 // NUEVAS FUNCIONES - menus, usuarios, inventario y consultas
@@ -92,11 +93,14 @@ void menuPrincipal();
 
 bool guardarDetalleVenta(int numeroRecibo, int cantidades[]);
 void registrarDevolucion();
+
 int main() {
+
     // Cargar y validar usuarios antes de permitir acceso
     if (!cargarUsuarios()) {
         return 0;
     }
+
     if (!validarUsuario()) {
         return 0;
     }
@@ -112,30 +116,36 @@ int main() {
     if (!cargarMenu()) {
         return 0;
     }
+
     if (!cargarInventario()) {
         return 0;
     }
 
     mostrarNegocio();
     menuPrincipal();
+
     return 0;
 }
 
 // Leer un entero sin quedarse atrapado si escriben letras
 int leerEntero(string mensaje, int minimo, int maximo) {
     int numero;
+
     while (true) {
         cout << mensaje;
         cin >> numero;
+
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
             cout << "Debe introducir un numero." << endl;
         } else {
             cin.ignore(1000, '\n');
+
             if (numero >= minimo && numero <= maximo) {
                 return numero;
             }
+
             cout << "Numero fuera del rango permitido." << endl;
         }
     }
@@ -144,18 +154,22 @@ int leerEntero(string mensaje, int minimo, int maximo) {
 // Leer un precio valido sin usar librerias avanzadas
 double leerPrecio(string mensaje) {
     double precio;
+
     while (true) {
         cout << mensaje;
         cin >> precio;
+
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
             cout << "Debe introducir un numero." << endl;
         } else {
             cin.ignore(1000, '\n');
+
             if (precio > 0 && precio <= 100000000) {
                 return precio;
             }
+
             cout << "Introduzca un precio mayor que cero." << endl;
         }
     }
@@ -167,65 +181,85 @@ string leerTexto(string mensaje, int maximo) {
     do {
         cout << mensaje;
         getline(cin, texto);
+
         if (texto == "" || (int)texto.length() > maximo) {
             cout << "El texto debe tener de 1 a " << maximo << " caracteres." << endl;
         }
     } while (texto == "" || (int)texto.length() > maximo);
+
     return texto;
 }
 
 // Leer usuarios.txt. Acepta registros antiguos SIN perfil (usa Vendedor).
 bool cargarUsuarios() {
     fstream archivo("usuarios.txt", ios::in);
+
     if (!archivo.is_open()) {
         cout << "Error: no existe usuarios.txt. Cree primero un Dueno." << endl;
+
         return false;
     }
+
     totalUsuarios = 0;
     string nombre, clave, perfil;
+
     while (getline(archivo, nombre)) {
         if (nombre == "") {
             continue;
         }
+
         if (totalUsuarios >= MAX_USUARIOS || !getline(archivo, clave)) {
             cout << "Error de formato o exceso de usuarios en usuarios.txt" << endl;
             archivo.close();
+
             return false;
         }
+
         // En la version antigua la tercera linea era vacia
         if (!getline(archivo, perfil) || perfil == "") {
             perfil = "Vendedor";
         }
+
         if (perfil != "Dueno" && perfil != "Vendedor") {
             perfil = "Vendedor"; // Sin privilegios para perfiles desconocidos
         }
+
         nombresUsuarios[totalUsuarios] = nombre;
         clavesUsuarios[totalUsuarios] = clave;
         perfilesUsuarios[totalUsuarios] = perfil;
         totalUsuarios++;
     }
+
     archivo.close();
+
     if (totalUsuarios == 0) {
         cout << "No hay usuarios registrados." << endl;
+
         return false;
     }
+
     return true;
 }
 
 // Sobrescribir usuarios.txt solo cuando el Dueno administra usuarios
 bool guardarUsuarios() {
     fstream archivo("usuarios.txt", ios::out);
+
     if (!archivo.is_open()) {
         cout << "Error al guardar usuarios.txt" << endl;
+
         return false;
     }
+
     for (int i = 0; i < totalUsuarios; i++) {
         archivo << nombresUsuarios[i] << endl;
         archivo << clavesUsuarios[i] << endl;
         archivo << perfilesUsuarios[i] << endl << endl;
     }
+
     bool correcto = archivo.good();
     archivo.close();
+
     return correcto;
 }
 
@@ -236,17 +270,20 @@ int buscarUsuario(string nombre) {
             return i;
         }
     }
+
     return -1;
 }
 
 // Contar cuantos Dueno quedan para proteger la ultima cuenta administradora
 int contarDuenos() {
     int cantidad = 0;
+
     for (int i = 0; i < totalUsuarios; i++) {
         if (perfilesUsuarios[i] == "Dueno") {
             cantidad++;
         }
     }
+
     return cantidad;
 }
 
@@ -254,6 +291,7 @@ int contarDuenos() {
 bool validarUsuario() {
     for (int intento = 1; intento <= 3; intento++) {
         string usuario, clave;
+
         cout << "\nIntento " << intento << " de 3" << endl;
         cout << "Introduzca su Usuario: ";
         getline(cin, usuario);
@@ -261,57 +299,75 @@ bool validarUsuario() {
         getline(cin, clave);
 
         int posicion = buscarUsuario(usuario);
+
         if (posicion != -1 && clavesUsuarios[posicion] == clave) {
             usuarioActivo = nombresUsuarios[posicion];
             perfilActivo = perfilesUsuarios[posicion];
             cout << "Acceso exitoso. Perfil: " << perfilActivo << endl;
+
             return true;
         }
+
         cout << "Usuario o clave incorrectos." << endl;
     }
+
     cout << "Ha agotado los 3 intentos. Acceso denegado." << endl;
+
     return false;
 }
 
 // Leer los nombres y precios originales desde menu.txt
 bool cargarMenu() {
     fstream archivo("menu.txt", ios::in);
+
     if (!archivo.is_open()) {
         cout << "Error al abrir menu.txt" << endl;
+
         return false;
     }
+
     totalProductos = 0;
-    while (totalProductos < MAX_PRODUCTOS &&
-           getline(archivo, nombresPerfumes[totalProductos])) {
+
+    while (totalProductos < MAX_PRODUCTOS && getline(archivo, nombresPerfumes[totalProductos])) {
+
         // Lineas en blanco: ignorar, igual que en la etapa 5 corregida
         if (nombresPerfumes[totalProductos] == "") {
             continue;
         }
-        if (!(archivo >> preciosPerfumes[totalProductos]) ||
-            preciosPerfumes[totalProductos] <= 0) {
+
+        if (!(archivo >> preciosPerfumes[totalProductos]) || preciosPerfumes[totalProductos] <= 0) {
             cout << "Error en los datos de menu.txt" << endl;
             archivo.close();
+
             return false;
         }
+
         archivo.ignore(1000, '\n');
         totalProductos++;
     }
+
     // No se permite superar MAX_PRODUCTOS
     if (totalProductos == MAX_PRODUCTOS) {
         string texto;
+
         while (getline(archivo, texto)) {
             if (texto != "") {
                 cout << "Demasiados productos en menu.txt" << endl;
                 archivo.close();
+
                 return false;
             }
         }
     }
+
     archivo.close();
+
     if (totalProductos == 0) {
         cout << "No hay productos en menu.txt" << endl;
+
         return false;
     }
+
     return true;
 }
 
@@ -321,23 +377,32 @@ bool cargarInventario() {
     for (int i = 0; i < totalProductos; i++) {
         existencias[i] = 0;
     }
+
     fstream archivo("inventario.txt", ios::in);
+
     if (!archivo.is_open()) {
         cout << "No existe inventario.txt: se creara con stock cero." << endl;
+
         return guardarInventario();
     }
+
     string nombre;
     int unidades;
+
     while (getline(archivo, nombre)) {
         if (nombre == "") {
             continue;
         }
+
         if (!(archivo >> unidades) || unidades < 0) {
             cout << "Error en los datos de inventario.txt" << endl;
             archivo.close();
+
             return false;
         }
+
         archivo.ignore(1000, '\n');
+
         for (int i = 0; i < totalProductos; i++) {
             if (nombresPerfumes[i] == nombre) {
                 existencias[i] = unidades;
@@ -345,48 +410,60 @@ bool cargarInventario() {
             }
         }
     }
+
     archivo.close();
+
     return true;
 }
 
 // Guardar inventario: usado cuando se compra o el Dueno modifica existencias
 bool guardarInventario() {
     fstream archivo("inventario.txt", ios::out);
+
     if (!archivo.is_open()) {
         cout << "Error al abrir inventario.txt" << endl;
+
         return false;
     }
+
     for (int i = 0; i < totalProductos; i++) {
         archivo << nombresPerfumes[i] << endl;
         archivo << existencias[i] << endl << endl;
     }
+
     bool correcto = archivo.good();
     archivo.close();
+
     return correcto;
 }
 
 // Guardar el catalogo al agregar, editar o borrar productos
 bool guardarMenuArchivo() {
     fstream archivo("menu.txt", ios::out);
+
     if (!archivo.is_open()) {
         cout << "Error al abrir menu.txt para guardar" << endl;
+
         return false;
     }
+
     for (int i = 0; i < totalProductos; i++) {
         archivo << nombresPerfumes[i] << endl;
         archivo << fixed << setprecision(2) << preciosPerfumes[i] << endl;
     }
+
     bool correcto = archivo.good();
     archivo.close();
+
     return correcto;
 }
 
 // Guardar una anotacion simple cuando el Dueno modifica datos
 void registrarAccion(string accion) {
     fstream archivo("auditoria.txt", ios::app);
+
     if (archivo.is_open()) {
-        archivo << obtenerFecha() << " | " << usuarioActivo
-                << " | " << accion << endl;
+        archivo << obtenerFecha() << " | " << usuarioActivo << " | " << accion << endl;
         archivo.close();
     }
 }
@@ -399,6 +476,7 @@ void menuPrincipal() {
         cout << "Usuario: " << usuarioActivo << " | Perfil: " << perfilActivo << endl;
         cout << "1. Realizar una venta" << endl;
         cout << "2. Ver productos y existencias" << endl;
+
         if (perfilActivo == "Dueno") {
             cout << "3. Administrar productos e inventario" << endl;
             cout << "4. Administrar usuarios" << endl;
@@ -407,8 +485,11 @@ void menuPrincipal() {
             cout << "7. Buscar venta por recibo" << endl;
             cout << "8. Consultar clientes" << endl;
         }
+
         cout << "9. Cambiar mi propia clave" << endl;
-        if (perfilActivo == "Dueno") cout << "10. Registrar devolucion" << endl;
+
+        if (perfilActivo == "Dueno")
+            cout << "10. Registrar devolucion" << endl;
         cout << "0. Cerrar sesion" << endl;
         opcion = leerEntero("Seleccione una opcion: ", 0, 10);
 
@@ -416,18 +497,41 @@ void menuPrincipal() {
             cout << "Acceso denegado. Solo el Dueno puede administrar." << endl;
             continue;
         }
+
         switch (opcion) {
-            case 1: realizarVenta(); break;
-            case 2: mostrarInventario(); break;
-            case 3: administrarProductos(); break;
-            case 4: administrarUsuarios(); break;
-            case 5: consultarVentas(); break;
-            case 6: reporteVentas(); break;
-            case 7: buscarVenta(); break;
-            case 8: consultarClientes(); break;
-            case 9: cambiarMiClave(); break;
-            case 10: registrarDevolucion(); break;
-            case 0: cout << "Sesion finalizada." << endl; break;
+            case 1:
+                realizarVenta();
+                break;
+            case 2:
+                mostrarInventario();
+                break;
+            case 3:
+                administrarProductos();
+                break;
+            case 4:
+                administrarUsuarios();
+                break;
+            case 5:
+                consultarVentas();
+                break;
+            case 6:
+                reporteVentas();
+                break;
+            case 7:
+                buscarVenta();
+                break;
+            case 8:
+                consultarClientes();
+                break;
+            case 9:
+                cambiarMiClave();
+                break;
+            case 10:
+                registrarDevolucion();
+                break;
+            case 0:
+                cout << "Sesion finalizada." << endl;
+                break;
         }
     } while (opcion != 0);
 }
@@ -436,22 +540,28 @@ void menuPrincipal() {
 void realizarVenta() {
     if (totalProductos == 0) {
         cout << "No hay productos disponibles." << endl;
+
         return;
     }
+
     int cantidades[MAX_PRODUCTOS] = {0};
     int opcion, cantidad;
     do {
         mostrarMenu();
         opcion = leerEntero("\nSeleccione una opcion: ", 0, totalProductos);
+
         if (opcion != 0) {
             int disponible = existencias[opcion - 1] - cantidades[opcion - 1];
+
             cout << "\nPerfume seleccionado: " << obtenerPerfume(opcion) << endl;
             cout << "Precio: RD$ " << obtenerPrecio(opcion) << endl;
             cout << "Unidades disponibles: " << disponible << endl;
+
             if (disponible == 0) {
                 cout << "No hay suficientes unidades de este producto." << endl;
                 continue;
             }
+
             cantidad = leerEntero("Cantidad que desea comprar: ", 1, disponible);
             cantidades[opcion - 1] += cantidad;
             cout << "\nProducto agregado a su pedido." << endl;
@@ -460,11 +570,14 @@ void realizarVenta() {
     } while (opcion != 0);
 
     int totalUnidades = 0;
+
     for (int i = 0; i < totalProductos; i++) {
         totalUnidades += cantidades[i];
     }
+
     if (totalUnidades == 0) {
         cout << "No se realizo ninguna compra." << endl;
+
         return;
     }
 
@@ -478,22 +591,28 @@ void realizarVenta() {
     for (int i = 0; i < totalProductos; i++) {
         existencias[i] -= cantidades[i];
     }
+
     if (!guardarInventario()) {
         cout << "No se pudo actualizar el inventario. Venta cancelada." << endl;
+
         for (int i = 0; i < totalProductos; i++) {
             existencias[i] += cantidades[i];
         }
+
         return;
     }
 
     // Guardar el nuevo recibo con el numero consecutivo
     if (!guardarVenta(numeroRecibo, nombreCliente, fecha, totalVenta)) {
+
         // Intentar restaurar existencias si falla registrar la venta
         for (int i = 0; i < totalProductos; i++) {
             existencias[i] += cantidades[i];
         }
+
         guardarInventario();
         cout << "La venta no fue registrada." << endl;
+
         return;
     }
 
@@ -502,6 +621,7 @@ void realizarVenta() {
     if (!guardarDetalleVenta(numeroRecibo, cantidades)) {
         cout << "AVISO: sin detalle guardado; no se podra devolver esta venta." << endl;
     }
+
     mostrarFactura(cantidades, nombreCliente, telefonoCliente, numeroRecibo, fecha);
     guardarCliente(nombreCliente, telefonoCliente);
     guardarRecibo(cantidades, nombreCliente, telefonoCliente, numeroRecibo, fecha);
@@ -511,13 +631,14 @@ void realizarVenta() {
 // Mostrar productos, precios y cantidades existentes
 void mostrarInventario() {
     cout << "\n==================== INVENTARIO ====================" << endl;
-    cout << left << setw(7) << "Opcion" << setw(40) << "Producto"
-         << right << setw(12) << "Precio" << setw(10) << "Unidades" << endl;
+    cout << left << setw(7) << "Opcion" << setw(40) << "Producto" << right << setw(12) << "Precio"
+         << setw(10) << "Unidades" << endl;
     cout << "---------------------------------------------------------------------" << endl;
+
     for (int i = 0; i < totalProductos; i++) {
-        cout << left << setw(7) << i + 1 << setw(40) << nombresPerfumes[i]
-             << right << setw(12) << fixed << setprecision(2) << preciosPerfumes[i]
-             << setw(10) << existencias[i] << endl;
+        cout << left << setw(7) << i + 1 << setw(40) << nombresPerfumes[i] << right << setw(12)
+             << fixed << setprecision(2) << preciosPerfumes[i] << setw(10) << existencias[i]
+             << endl;
     }
 }
 
@@ -525,12 +646,14 @@ void mostrarInventario() {
 void mostrarExistenciasBajas() {
     cout << "\n===== PRODUCTOS CON POCAS EXISTENCIAS (0 A 3) =====" << endl;
     bool hay = false;
+
     for (int i = 0; i < totalProductos; i++) {
         if (existencias[i] <= 3) {
             cout << nombresPerfumes[i] << ": " << existencias[i] << " unidades" << endl;
             hay = true;
         }
     }
+
     if (!hay) {
         cout << "No hay productos con existencias bajas." << endl;
     }
@@ -540,21 +663,24 @@ void mostrarExistenciasBajas() {
 void mostrarValorInventario() {
     double valor = 0;
     int unidades = 0;
+
     for (int i = 0; i < totalProductos; i++) {
         valor += preciosPerfumes[i] * existencias[i];
         unidades += existencias[i];
     }
+
     cout << "\nUnidades en inventario: " << unidades << endl;
-    cout << "Valor a precios de venta: RD$ " << fixed << setprecision(2)
-         << valor << endl;
+    cout << "Valor a precios de venta: RD$ " << fixed << setprecision(2) << valor << endl;
 }
 
 // El Dueno administra altas, precios, nombres, existencias y bajas
 void administrarProductos() {
     if (perfilActivo != "Dueno") {
         cout << "Acceso denegado." << endl;
+
         return;
     }
+
     int opcion;
     do {
         cout << "\n========= ADMINISTRAR PRODUCTOS =========" << endl;
@@ -569,107 +695,147 @@ void administrarProductos() {
         cout << "9. Valor del inventario" << endl;
         cout << "0. Volver" << endl;
         opcion = leerEntero("Opcion: ", 0, 9);
-        if (opcion == 0) break;
-        if (opcion == 1) { mostrarInventario(); continue; }
-        if (opcion == 8) { mostrarExistenciasBajas(); continue; }
-        if (opcion == 9) { mostrarValorInventario(); continue; }
+
+        if (opcion == 0)
+            break;
+        if (opcion == 1) {
+            mostrarInventario();
+            continue;
+        }
+
+        if (opcion == 8) {
+            mostrarExistenciasBajas();
+            continue;
+        }
+
+        if (opcion == 9) {
+            mostrarValorInventario();
+            continue;
+        }
 
         if (opcion == 2) {
             if (totalProductos >= MAX_PRODUCTOS) {
                 cout << "Limite de productos alcanzado." << endl;
                 continue;
             }
+
             string nombre = leerTexto("Nombre del perfume: ", 40);
             bool repetido = false;
+
             for (int i = 0; i < totalProductos; i++) {
-                if (nombresPerfumes[i] == nombre) repetido = true;
+                if (nombresPerfumes[i] == nombre)
+                    repetido = true;
             }
+
             if (repetido) {
                 cout << "Ese perfume ya existe." << endl;
                 continue;
             }
+
             double precio = leerPrecio("Precio: RD$ ");
             int stock = leerEntero("Existencias iniciales: ", 0, 1000000);
             nombresPerfumes[totalProductos] = nombre;
             preciosPerfumes[totalProductos] = precio;
             existencias[totalProductos] = stock;
             totalProductos++;
+
             if (guardarMenuArchivo() && guardarInventario()) {
                 cout << "Producto agregado y guardado." << endl;
                 registrarAccion("Creo producto " + nombre);
             } else {
                 cout << "Revise menu.txt e inventario.txt." << endl;
             }
+
             continue;
         }
 
         mostrarInventario();
-        int indice = leerEntero("Numero del producto (0 para cancelar): ",
-                               0, totalProductos);
-        if (indice == 0) continue;
+        int indice = leerEntero("Numero del producto (0 para cancelar): ", 0, totalProductos);
+
+        if (indice == 0)
+            continue;
         indice--;
 
         if (opcion == 3) {
             double precio = leerPrecio("Nuevo precio: RD$ ");
             preciosPerfumes[indice] = precio;
+
             if (guardarMenuArchivo()) {
                 cout << "Precio actualizado." << endl;
                 registrarAccion("Cambio precio " + nombresPerfumes[indice]);
             }
         }
+
         if (opcion == 4) {
             int unidades = leerEntero("Unidades que entraron: ", 1, 1000000);
+
             if (existencias[indice] > 1000000 - unidades) {
                 cout << "Se excede el limite de existencias." << endl;
                 continue;
             }
+
             existencias[indice] += unidades;
+
             if (guardarInventario()) {
                 cout << "Existencias actualizadas." << endl;
                 registrarAccion("Recibio inventario " + nombresPerfumes[indice]);
             }
         }
+
         if (opcion == 5) {
             int nuevo = leerEntero("Nueva cantidad disponible: ", 0, 1000000);
             existencias[indice] = nuevo;
+
             if (guardarInventario()) {
                 cout << "Existencias ajustadas." << endl;
                 registrarAccion("Ajusto inventario " + nombresPerfumes[indice]);
             }
         }
+
         if (opcion == 6) {
             string nuevo = leerTexto("Nuevo nombre: ", 40);
             bool repetido = false;
+
             for (int i = 0; i < totalProductos; i++) {
-                if (i != indice && nombresPerfumes[i] == nuevo) repetido = true;
+                if (i != indice && nombresPerfumes[i] == nuevo)
+                    repetido = true;
             }
+
             if (repetido) {
                 cout << "Ya existe un producto con ese nombre." << endl;
                 continue;
             }
+
             string anterior = nombresPerfumes[indice];
             nombresPerfumes[indice] = nuevo;
+
             if (guardarMenuArchivo() && guardarInventario()) {
                 cout << "Nombre actualizado." << endl;
                 registrarAccion("Renombro " + anterior + " a " + nuevo);
             }
         }
+
         if (opcion == 7) {
             if (existencias[indice] > 0) {
                 cout << "No se puede eliminar: tiene existencias." << endl;
                 continue;
             }
+
             if (totalProductos == 1) {
                 cout << "Debe existir al menos un producto." << endl;
                 continue;
             }
+
             string nombre = nombresPerfumes[indice];
+
             for (int i = indice; i < totalProductos - 1; i++) {
                 nombresPerfumes[i] = nombresPerfumes[i + 1];
                 preciosPerfumes[i] = preciosPerfumes[i + 1];
                 existencias[i] = existencias[i + 1];
             }
+
             totalProductos--;
+
             if (guardarMenuArchivo() && guardarInventario()) {
                 cout << "Producto eliminado." << endl;
                 registrarAccion("Elimino producto " + nombre);
@@ -681,9 +847,9 @@ void administrarProductos() {
 // Listar nombres y perfiles, nunca mostrar claves en pantalla
 void listarUsuarios() {
     cout << "\n===== USUARIOS REGISTRADOS =====" << endl;
+
     for (int i = 0; i < totalUsuarios; i++) {
-        cout << i + 1 << ". " << nombresUsuarios[i]
-             << " - " << perfilesUsuarios[i] << endl;
+        cout << i + 1 << ". " << nombresUsuarios[i] << " - " << perfilesUsuarios[i] << endl;
     }
 }
 
@@ -691,8 +857,10 @@ void listarUsuarios() {
 void administrarUsuarios() {
     if (perfilActivo != "Dueno") {
         cout << "Acceso denegado." << endl;
+
         return;
     }
+
     int opcion;
     do {
         cout << "\n========= ADMINISTRAR USUARIOS =========" << endl;
@@ -703,77 +871,101 @@ void administrarUsuarios() {
         cout << "5. Eliminar usuario" << endl;
         cout << "0. Volver" << endl;
         opcion = leerEntero("Opcion: ", 0, 5);
-        if (opcion == 0) break;
-        if (opcion == 1) { listarUsuarios(); continue; }
+
+        if (opcion == 0)
+            break;
+        if (opcion == 1) {
+            listarUsuarios();
+            continue;
+        }
 
         if (opcion == 2) {
             if (totalUsuarios >= MAX_USUARIOS) {
                 cout << "Limite de usuarios alcanzado." << endl;
                 continue;
             }
+
             string nombre = leerTexto("Nuevo usuario: ", 15);
+
             if (buscarUsuario(nombre) != -1) {
                 cout << "Ese nombre de usuario ya existe." << endl;
                 continue;
             }
+
             string clave = leerTexto("Clave del nuevo usuario: ", 50);
             int tipo = leerEntero("Perfil (1 Dueno, 2 Vendedor): ", 1, 2);
             nombresUsuarios[totalUsuarios] = nombre;
             clavesUsuarios[totalUsuarios] = clave;
             perfilesUsuarios[totalUsuarios] = (tipo == 1 ? "Dueno" : "Vendedor");
             totalUsuarios++;
+
             if (guardarUsuarios()) {
                 cout << "Usuario creado." << endl;
                 registrarAccion("Creo usuario " + nombre);
             }
+
             continue;
         }
 
         listarUsuarios();
         int indice = leerEntero("Numero de usuario (0 para cancelar): ", 0, totalUsuarios);
-        if (indice == 0) continue;
+
+        if (indice == 0)
+            continue;
         indice--;
 
         if (opcion == 3) {
             string clave = leerTexto("Nueva clave: ", 50);
             clavesUsuarios[indice] = clave;
+
             if (guardarUsuarios()) {
                 cout << "Clave actualizada." << endl;
                 registrarAccion("Restablecio clave de " + nombresUsuarios[indice]);
             }
         }
+
         if (opcion == 4) {
             if (nombresUsuarios[indice] == usuarioActivo) {
                 cout << "No puede cambiar su propio perfil mientras esta conectado." << endl;
                 continue;
             }
+
             int tipo = leerEntero("Nuevo perfil (1 Dueno, 2 Vendedor): ", 1, 2);
+
             if (tipo == 2 && perfilesUsuarios[indice] == "Dueno" && contarDuenos() == 1) {
                 cout << "Debe permanecer al menos un Dueno." << endl;
                 continue;
             }
+
             perfilesUsuarios[indice] = (tipo == 1 ? "Dueno" : "Vendedor");
+
             if (guardarUsuarios()) {
                 cout << "Perfil actualizado." << endl;
                 registrarAccion("Cambio perfil de " + nombresUsuarios[indice]);
             }
         }
+
         if (opcion == 5) {
             if (nombresUsuarios[indice] == usuarioActivo) {
                 cout << "No puede eliminar la cuenta conectada." << endl;
                 continue;
             }
+
             if (perfilesUsuarios[indice] == "Dueno" && contarDuenos() == 1) {
                 cout << "No puede borrar el ultimo Dueno." << endl;
                 continue;
             }
+
             string nombre = nombresUsuarios[indice];
+
             for (int i = indice; i < totalUsuarios - 1; i++) {
                 nombresUsuarios[i] = nombresUsuarios[i + 1];
                 clavesUsuarios[i] = clavesUsuarios[i + 1];
                 perfilesUsuarios[i] = perfilesUsuarios[i + 1];
             }
+
             totalUsuarios--;
+
             if (guardarUsuarios()) {
                 cout << "Usuario eliminado." << endl;
                 registrarAccion("Elimino usuario " + nombre);
@@ -785,19 +977,28 @@ void administrarUsuarios() {
 // Cada usuario puede cambiar SU PROPIA clave dando la anterior
 void cambiarMiClave() {
     int indice = buscarUsuario(usuarioActivo);
-    if (indice == -1) return;
+
+    if (indice == -1)
+        return;
     string anterior = leerTexto("Clave actual: ", 50);
+
     if (anterior != clavesUsuarios[indice]) {
         cout << "Clave actual incorrecta." << endl;
+
         return;
     }
+
     string nueva = leerTexto("Clave nueva: ", 50);
     string confirmacion = leerTexto("Repetir clave nueva: ", 50);
+
     if (nueva != confirmacion) {
         cout << "Las claves nuevas no coinciden." << endl;
+
         return;
     }
+
     clavesUsuarios[indice] = nueva;
+
     if (guardarUsuarios()) {
         cout << "Clave cambiada correctamente." << endl;
         registrarAccion("Cambio su propia clave");
@@ -806,79 +1007,134 @@ void cambiarMiClave() {
 
 // Mostrar todas las filas de ventas.txt. Solo Dueno.
 void consultarVentas() {
-    if (perfilActivo != "Dueno") { cout << "Acceso denegado." << endl; return; }
+    if (perfilActivo != "Dueno") {
+        cout << "Acceso denegado." << endl;
+
+        return;
+    }
+
     fstream archivo("ventas.txt", ios::in);
-    if (!archivo.is_open()) { cout << "Todavia no hay ventas." << endl; return; }
+
+    if (!archivo.is_open()) {
+        cout << "Todavia no hay ventas." << endl;
+
+        return;
+    }
+
     string linea;
+
     cout << "\n================ HISTORIAL DE VENTAS ================" << endl;
+
     while (getline(archivo, linea)) {
         cout << linea << endl;
     }
+
     archivo.close();
 }
 
 // Buscar una venta por su numero de recibo en ventas.txt
 void buscarVenta() {
-    if (perfilActivo != "Dueno") { cout << "Acceso denegado." << endl; return; }
+    if (perfilActivo != "Dueno") {
+        cout << "Acceso denegado." << endl;
+
+        return;
+    }
+
     int buscado = leerEntero("Numero de recibo a buscar: ", 1, 100000000);
     fstream archivo("ventas.txt", ios::in);
-    if (!archivo.is_open()) { cout << "Todavia no hay ventas." << endl; return; }
+
+    if (!archivo.is_open()) {
+        cout << "Todavia no hay ventas." << endl;
+
+        return;
+    }
+
     string linea;
     getline(archivo, linea);
     getline(archivo, linea);
     int numero;
     bool encontrado = false;
+
     while (archivo >> numero) {
         getline(archivo, linea);
+
         if (numero == buscado) {
             cout << "Recibo: " << numero << " " << linea << endl;
             encontrado = true;
             break;
         }
     }
-    if (!encontrado) cout << "No existe ese numero de recibo." << endl;
+
+    if (!encontrado)
+        cout << "No existe ese numero de recibo." << endl;
     archivo.close();
 }
 
 // Contar ventas y sumar la ultima columna (total con ITBIS)
 void reporteVentas() {
-    if (perfilActivo != "Dueno") { cout << "Acceso denegado." << endl; return; }
+    if (perfilActivo != "Dueno") {
+        cout << "Acceso denegado." << endl;
+
+        return;
+    }
+
     fstream archivo("ventas.txt", ios::in);
-    if (!archivo.is_open()) { cout << "Todavia no hay ventas." << endl; return; }
+
+    if (!archivo.is_open()) {
+        cout << "Todavia no hay ventas." << endl;
+
+        return;
+    }
+
     string linea;
     getline(archivo, linea);
     getline(archivo, linea);
     int numero, cantidad = 0;
     double suma = 0;
+
     while (archivo >> numero) {
         getline(archivo, linea);
+
         // El total monetario se encuentra al final de cada fila
         size_t posicion = linea.find_last_of(' ');
         string ultimoDato = linea.substr(posicion + 1);
         suma += atof(ultimoDato.c_str());
         cantidad++;
     }
+
     archivo.close();
     cout << "\n===== REPORTE DE VENTAS =====" << endl;
     cout << "Numero de ventas: " << cantidad << endl;
-    cout << "Total recaudado con ITBIS: RD$ "
-         << fixed << setprecision(2) << suma << endl;
+    cout << "Total recaudado con ITBIS: RD$ " << fixed << setprecision(2) << suma << endl;
 }
 
 // Leer el archivo de clientes que se ha ido llenando con ios::app
 void consultarClientes() {
-    if (perfilActivo != "Dueno") { cout << "Acceso denegado." << endl; return; }
+    if (perfilActivo != "Dueno") {
+        cout << "Acceso denegado." << endl;
+
+        return;
+    }
+
     fstream archivo("cliente.txt", ios::in);
-    if (!archivo.is_open()) { cout << "Todavia no hay clientes." << endl; return; }
+
+    if (!archivo.is_open()) {
+        cout << "Todavia no hay clientes." << endl;
+
+        return;
+    }
+
     string linea;
+
     cout << "\n===== CLIENTES REGISTRADOS =====" << endl;
-    while (getline(archivo, linea)) cout << linea << endl;
+
+    while (getline(archivo, linea))
+        cout << linea << endl;
     archivo.close();
 }
 
 // Funcion que muestra los datos del negocio
 void mostrarNegocio() {
-
     cout << "===============================================================" << endl;
     cout << "                       ACCESORIOS MASHIAJ" << endl;
     cout << "                     Tu perfumeria preferida" << endl;
@@ -887,7 +1143,6 @@ void mostrarNegocio() {
 
 // Funcion que muestra el menu
 void mostrarMenu() {
-
     cout << fixed << setprecision(2);
 
     cout << "\n                      MENU DE PERFUMES\n" << endl;
@@ -902,11 +1157,8 @@ void mostrarMenu() {
     cout << "+--------+------------------------------------------+------------+" << endl;
 
     for (int i = 1; i <= totalProductos; i++) {
-
-        cout << "| " << left << setw(6) << i
-             << " | " << setw(40) << obtenerPerfume(i)
-             << " | " << right << setw(10) << obtenerPrecio(i)
-             << " |" << endl;
+        cout << "| " << left << setw(6) << i << " | " << setw(40) << obtenerPerfume(i) << " | "
+             << right << setw(10) << obtenerPrecio(i) << " |" << endl;
     }
 
     cout << "+--------+------------------------------------------+------------+" << endl;
@@ -915,7 +1167,6 @@ void mostrarMenu() {
 
 // Funcion que devuelve el nombre del perfume
 string obtenerPerfume(int opcion) {
-
     if (opcion >= 1 && opcion <= totalProductos) {
         return nombresPerfumes[opcion - 1];
     }
@@ -925,7 +1176,6 @@ string obtenerPerfume(int opcion) {
 
 // Funcion que devuelve el precio
 double obtenerPrecio(int opcion) {
-
     if (opcion >= 1 && opcion <= totalProductos) {
         return preciosPerfumes[opcion - 1];
     }
@@ -935,7 +1185,6 @@ double obtenerPrecio(int opcion) {
 
 // Funcion que calcula el ITBIS
 double calcularITBIS(double subtotal) {
-
     double itbis;
 
     itbis = subtotal * 0.18;
@@ -945,7 +1194,6 @@ double calcularITBIS(double subtotal) {
 
 // Funcion que calcula el total de la venta incluyendo el ITBIS
 double calcularTotalVenta(int cantidades[]) {
-
     double subtotal = 0;
 
     for (int i = 0; i < totalProductos; i++) {
@@ -957,7 +1205,6 @@ double calcularTotalVenta(int cantidades[]) {
 
 // Funcion que devuelve la fecha actual del equipo
 string obtenerFecha() {
-
     time_t ahora = time(0);
     tm *fechaActual = localtime(&ahora);
     char fecha[11];
@@ -969,7 +1216,6 @@ string obtenerFecha() {
 
 // Funcion que busca el ultimo numero de recibo en ventas.txt
 int obtenerNumeroRecibo() {
-
     fstream archivo("ventas.txt", ios::in);
     int ultimoRecibo = 0;
     int numero;
@@ -983,7 +1229,6 @@ int obtenerNumeroRecibo() {
 
         // Leer el primer numero de cada fila
         while (archivo >> numero) {
-
             getline(archivo, linea);
 
             if (numero > ultimoRecibo) {
@@ -999,7 +1244,6 @@ int obtenerNumeroRecibo() {
 
 // Funcion que agrega una fila con la venta en ventas.txt
 bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double totalVenta) {
-
     bool archivoVacio = true;
     string primeraLinea;
 
@@ -1010,6 +1254,7 @@ bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double t
         if (getline(lectura, primeraLinea)) {
             archivoVacio = false;
         }
+
         lectura.close();
     }
 
@@ -1018,35 +1263,32 @@ bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double t
 
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo ventas.txt" << endl;
+
         return false;
     }
 
     // Escribir titulos solamente cuando el archivo esta vacio
     if (archivoVacio) {
-        archivo << left
-                << setw(12) << "Recibo"
-                << setw(27) << "Usuario (perfil)"
-                << setw(30) << "Nombre del cliente"
-                << setw(14) << "Fecha"
+        archivo << left << setw(12) << "Recibo" << setw(27) << "Usuario (perfil)" << setw(30)
+                << "Nombre del cliente" << setw(14) << "Fecha"
                 << "Total con ITBIS" << endl;
-        archivo << "------------------------------------------------------------------------------------------" << endl;
+        archivo
+            << "------------------------------------------------------------------------------------------"
+            << endl;
     }
 
     // Usuario y perfil ocupan una misma columna
     string usuarioPerfil = usuarioActivo + " (" + perfilActivo + ")";
 
-    archivo << left
-            << setw(12) << numeroRecibo
-            << setw(27) << usuarioPerfil
-            << setw(30) << nombreCliente
-            << setw(14) << fecha
-            << fixed << setprecision(2) << totalVenta << endl;
+    archivo << left << setw(12) << numeroRecibo << setw(27) << usuarioPerfil << setw(30)
+            << nombreCliente << setw(14) << fecha << fixed << setprecision(2) << totalVenta << endl;
 
     bool guardado = archivo.good();
     archivo.close();
 
     if (!guardado) {
         cout << "Error al guardar la venta en ventas.txt" << endl;
+
         return false;
     }
 
@@ -1058,7 +1300,6 @@ bool guardarVenta(int numeroRecibo, string nombreCliente, string fecha, double t
 // Funcion que genera la factura
 void mostrarFactura(int cantidades[], string nombreCliente, string telefonoCliente,
                     int numeroRecibo, string fecha) {
-
     double subtotal = 0;
     double itbis;
     double totalGeneral;
@@ -1084,10 +1325,7 @@ void mostrarFactura(int cantidades[], string nombreCliente, string telefonoClien
 
     cout << fixed << setprecision(2);
 
-    cout << left
-         << setw(36) << "Perfume"
-         << right << setw(10) << "Cantidad"
-         << setw(12) << "Precio"
+    cout << left << setw(36) << "Perfume" << right << setw(10) << "Cantidad" << setw(12) << "Precio"
          << setw(14) << "Importe" << endl;
 
     cout << "------------------------------------------------------------------------" << endl;
@@ -1097,13 +1335,10 @@ void mostrarFactura(int cantidades[], string nombreCliente, string telefonoClien
 
         // Mostrar solamente los perfumes comprados
         if (cantidades[i] > 0) {
-
             importe = cantidades[i] * obtenerPrecio(i + 1);
 
-            cout << left << setw(36) << obtenerPerfume(i + 1)
-                 << right << setw(10) << cantidades[i]
-                 << setw(12) << obtenerPrecio(i + 1)
-                 << setw(14) << importe << endl;
+            cout << left << setw(36) << obtenerPerfume(i + 1) << right << setw(10) << cantidades[i]
+                 << setw(12) << obtenerPrecio(i + 1) << setw(14) << importe << endl;
 
             subtotal += importe;
             totalUnidades += cantidades[i];
@@ -1127,8 +1362,8 @@ void mostrarFactura(int cantidades[], string nombreCliente, string telefonoClien
 }
 
 // Funcion que guarda la factura en el archivo recibo.txt
-void guardarRecibo(int cantidades[], string nombreCliente, string telefonoCliente,
-                   int numeroRecibo, string fecha) {
+void guardarRecibo(int cantidades[], string nombreCliente, string telefonoCliente, int numeroRecibo,
+                   string fecha) {
 
     // Abrir el archivo en modo salida
     fstream archivo("recibo.txt", ios::out);
@@ -1136,6 +1371,7 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
     // Validar que el archivo se haya abierto
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo recibo.txt" << endl;
+
         return;
     }
 
@@ -1165,11 +1401,8 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 
     archivo << fixed << setprecision(2);
 
-    archivo << left
-            << setw(36) << "Perfume"
-            << right << setw(10) << "Cantidad"
-            << setw(12) << "Precio"
-            << setw(14) << "Importe" << endl;
+    archivo << left << setw(36) << "Perfume" << right << setw(10) << "Cantidad" << setw(12)
+            << "Precio" << setw(14) << "Importe" << endl;
 
     archivo << "------------------------------------------------------------------------" << endl;
 
@@ -1178,13 +1411,11 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 
         // Mostrar solamente los perfumes comprados
         if (cantidades[i] > 0) {
-
             importe = cantidades[i] * obtenerPrecio(i + 1);
 
-            archivo << left << setw(36) << obtenerPerfume(i + 1)
-                    << right << setw(10) << cantidades[i]
-                    << setw(12) << obtenerPrecio(i + 1)
-                    << setw(14) << importe << endl;
+            archivo << left << setw(36) << obtenerPerfume(i + 1) << right << setw(10)
+                    << cantidades[i] << setw(12) << obtenerPrecio(i + 1) << setw(14) << importe
+                    << endl;
 
             subtotal += importe;
             totalUnidades += cantidades[i];
@@ -1221,6 +1452,7 @@ void guardarCliente(string nombreCliente, string telefonoCliente) {
     // Validar que el archivo se haya abierto
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo cliente.txt" << endl;
+
         return;
     }
 
@@ -1238,10 +1470,13 @@ void guardarCliente(string nombreCliente, string telefonoCliente) {
 // NUEVO: guardar cada producto comprado con su recibo, cantidad y precio unitario.
 bool guardarDetalleVenta(int numeroRecibo, int cantidades[]) {
     fstream archivo("detalle_ventas.txt", ios::app);
+
     if (!archivo.is_open()) {
         cout << "No se pudo abrir detalle_ventas.txt" << endl;
+
         return false;
     }
+
     for (int i = 0; i < totalProductos; i++) {
         if (cantidades[i] > 0) {
             archivo << numeroRecibo << endl;
@@ -1251,8 +1486,10 @@ bool guardarDetalleVenta(int numeroRecibo, int cantidades[]) {
             archivo << endl;
         }
     }
+
     bool correcto = archivo.good();
     archivo.close();
+
     return correcto;
 }
 
@@ -1260,29 +1497,42 @@ bool guardarDetalleVenta(int numeroRecibo, int cantidades[]) {
 void registrarDevolucion() {
     if (perfilActivo != "Dueno") {
         cout << "Acceso denegado. Solo el Dueno puede registrar devoluciones." << endl;
+
         return;
     }
+
     int numeroRecibo = leerEntero("Numero de recibo a devolver: ", 1, 1000000);
     int vendidos[MAX_PRODUCTOS] = {0};
     int devueltos[MAX_PRODUCTOS] = {0};
     double precioVenta[MAX_PRODUCTOS] = {0};
+
     // Buscar los productos que realmente contenia el recibo.
     fstream detalle("detalle_ventas.txt", ios::in);
+
     if (!detalle.is_open()) {
         cout << "No existe detalle_ventas.txt. Primero registra una venta." << endl;
+
         return;
     }
+
     int numero, cantidad;
     string nombre, separador;
     double precio;
+
     while (detalle >> numero) {
         detalle.ignore(1000, '\n');
-        if (!getline(detalle, nombre)) break;
-        if (!(detalle >> cantidad)) break;
+
+        if (!getline(detalle, nombre))
+            break;
+        if (!(detalle >> cantidad))
+            break;
         detalle.ignore(1000, '\n');
-        if (!(detalle >> precio)) break;
+
+        if (!(detalle >> precio))
+            break;
         detalle.ignore(1000, '\n');
         getline(detalle, separador);
+
         if (numero == numeroRecibo) {
             for (int i = 0; i < totalProductos; i++) {
                 if (nombresPerfumes[i] == nombre) {
@@ -1292,75 +1542,111 @@ void registrarDevolucion() {
             }
         }
     }
+
     detalle.close();
+
     // Revisar devoluciones anteriores de este mismo recibo y producto.
     fstream historial("devoluciones.txt", ios::in);
+
     if (historial.is_open()) {
         double importe;
+
         while (historial >> numero) {
             historial.ignore(1000, '\n');
-            if (!getline(historial, nombre)) break;
-            if (!(historial >> cantidad)) break;
+
+            if (!getline(historial, nombre))
+                break;
+            if (!(historial >> cantidad))
+                break;
             historial.ignore(1000, '\n');
-            if (!(historial >> importe)) break;
+
+            if (!(historial >> importe))
+                break;
             historial.ignore(1000, '\n');
             getline(historial, separador);
+
             if (numero == numeroRecibo) {
                 for (int i = 0; i < totalProductos; i++) {
-                    if (nombresPerfumes[i] == nombre) devueltos[i] += cantidad;
+                    if (nombresPerfumes[i] == nombre)
+                        devueltos[i] += cantidad;
                 }
             }
         }
+
         historial.close();
     }
+
     bool hayPendientes = false;
+
     cout << "\nARTICULOS QUE TODAVIA PUEDEN DEVOLVERSE:" << endl;
+
     for (int i = 0; i < totalProductos; i++) {
         int pendiente = vendidos[i] - devueltos[i];
+
         if (pendiente > 0) {
-            cout << i + 1 << ". " << nombresPerfumes[i]
-                 << " | Pendiente: " << pendiente << endl;
+            cout << i + 1 << ". " << nombresPerfumes[i] << " | Pendiente: " << pendiente << endl;
             hayPendientes = true;
         }
     }
+
     if (!hayPendientes) {
         cout << "Recibo no encontrado, sin detalles, o ya devuelto completamente." << endl;
+
         return;
     }
+
     int producto = leerEntero("Numero del producto a devolver (0 cancela): ", 0, totalProductos);
-    if (producto == 0) return;
+
+    if (producto == 0)
+        return;
     int indice = producto - 1;
     int pendiente = vendidos[indice] - devueltos[indice];
+
     if (pendiente <= 0) {
         cout << "Ese producto no tiene unidades pendientes en el recibo." << endl;
+
         return;
     }
+
     int devolver = leerEntero("Cantidad a devolver: ", 1, pendiente);
     double reembolso = devolver * precioVenta[indice] * 1.18;
+
     cout << fixed << setprecision(2) << "Reembolso con ITBIS: RD$ " << reembolso << endl;
+
     // Primero guardar stock; si falla, restaurar la cantidad anterior.
     existencias[indice] += devolver;
+
     if (!guardarInventario()) {
         existencias[indice] -= devolver;
         cout << "Error al actualizar el inventario." << endl;
+
         return;
     }
+
     fstream archivo("devoluciones.txt", ios::app);
+
     if (!archivo.is_open()) {
         existencias[indice] -= devolver;
         guardarInventario();
         cout << "Error al abrir devoluciones.txt; operacion cancelada." << endl;
+
         return;
     }
-    archivo << numeroRecibo << endl << nombresPerfumes[indice] << endl
-            << devolver << endl << fixed << setprecision(2) << reembolso
-            << endl << endl;
+
+    archivo << numeroRecibo << endl
+            << nombresPerfumes[indice] << endl
+            << devolver << endl
+            << fixed << setprecision(2) << reembolso << endl
+            << endl;
     bool correcto = archivo.good();
     archivo.close();
+
     if (!correcto) {
         cout << "AVISO: error de escritura. Revise devoluciones.txt e inventario.txt." << endl;
+
         return;
     }
+
     cout << "Devolucion registrada. Existencias actualizadas." << endl;
     cout << "La venta original permanece en ventas.txt." << endl;
 }

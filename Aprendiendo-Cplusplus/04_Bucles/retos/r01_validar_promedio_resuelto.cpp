@@ -5,9 +5,10 @@ Para pasar al siguiente nivel de programación imperativa, implementaremos un bu
 El objetivo: Que el programa pida el promedio repetidamente dentro de un bucle while hasta que el usuario ingrese una nota válida (entre 0 y 100). Si ingresa un número negativo o mayor a 100, le avisa del error y se lo vuelve a pedir sin cerrar la aplicación. */
 
 #include <iostream>
+
 using namespace std;
 
-int main () {
+int main() {
     string nombre;
     int edad;
     float promedio;
@@ -51,7 +52,7 @@ int main () {
     cout << "\nFicha Universitaria Interactiva" << endl;
     cout << "Nombre: " << nombre << endl;
     cout << "Edad: " << edad << endl;
-    cout << "Promedio acumulado: " << promedio << endl; 
+    cout << "Promedio acumulado: " << promedio << endl;
     cout << "Edad en 5 anios: " << edad + 5 << endl;
     cout << "\n--------------------------------" << endl;
 

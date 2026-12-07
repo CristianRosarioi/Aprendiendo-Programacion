@@ -2,6 +2,7 @@
 #define DATOS_H
 
 #include <string>
+
 using namespace std;
 
 // Datos compartidos entre los archivos .cpp

@@ -8,6 +8,7 @@ Matricula: 100806653
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 struct Estudiantes {
@@ -110,50 +111,35 @@ int main() {
     cout << "Matricula | Nombre | Apellido | Edad | Sexo | Nota" << endl;
     cout << "------------------------------------------------" << endl;
 
-    cout << estudiante1.matricula << " | "
-         << estudiante1.primernombre << " | "
-         << estudiante1.primerapellido << " | "
-         << estudiante1.edad << " | "
-         << estudiante1.sexo << " | "
-         << estudiante1.notafinal << endl;
+    cout << estudiante1.matricula << " | " << estudiante1.primernombre << " | "
+         << estudiante1.primerapellido << " | " << estudiante1.edad << " | " << estudiante1.sexo
+         << " | " << estudiante1.notafinal << endl;
 
-    cout << estudiante2.matricula << " | "
-         << estudiante2.primernombre << " | "
-         << estudiante2.primerapellido << " | "
-         << estudiante2.edad << " | "
-         << estudiante2.sexo << " | "
-         << estudiante2.notafinal << endl;
+    cout << estudiante2.matricula << " | " << estudiante2.primernombre << " | "
+         << estudiante2.primerapellido << " | " << estudiante2.edad << " | " << estudiante2.sexo
+         << " | " << estudiante2.notafinal << endl;
 
-    cout << estudiante3.matricula << " | "
-         << estudiante3.primernombre << " | "
-         << estudiante3.primerapellido << " | "
-         << estudiante3.edad << " | "
-         << estudiante3.sexo << " | "
-         << estudiante3.notafinal << endl;
+    cout << estudiante3.matricula << " | " << estudiante3.primernombre << " | "
+         << estudiante3.primerapellido << " | " << estudiante3.edad << " | " << estudiante3.sexo
+         << " | " << estudiante3.notafinal << endl;
 
-    cout << estudiante4.matricula << " | "
-         << estudiante4.primernombre << " | "
-         << estudiante4.primerapellido << " | "
-         << estudiante4.edad << " | "
-         << estudiante4.sexo << " | "
-         << estudiante4.notafinal << endl;
+    cout << estudiante4.matricula << " | " << estudiante4.primernombre << " | "
+         << estudiante4.primerapellido << " | " << estudiante4.edad << " | " << estudiante4.sexo
+         << " | " << estudiante4.notafinal << endl;
 
     if (estudiante1.notafinal >= estudiante2.notafinal &&
         estudiante1.notafinal >= estudiante3.notafinal &&
         estudiante1.notafinal >= estudiante4.notafinal) {
-
         notamayor = estudiante1.notafinal;
 
     } else if (estudiante2.notafinal >= estudiante1.notafinal &&
                estudiante2.notafinal >= estudiante3.notafinal &&
                estudiante2.notafinal >= estudiante4.notafinal) {
-
         notamayor = estudiante2.notafinal;
 
     } else if (estudiante3.notafinal >= estudiante1.notafinal &&
                estudiante3.notafinal >= estudiante2.notafinal &&
                estudiante3.notafinal >= estudiante4.notafinal) {
-
         notamayor = estudiante3.notafinal;
 
     } else {
@@ -164,6 +150,5 @@ int main() {
 
     return 0;
 }
+
 // prueba de avatar 3.0
-
-

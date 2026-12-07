@@ -25,24 +25,27 @@
 
 #include <iostream>
 #include <fstream>
+
 using namespace std;
 
-int main()
-{
+int main() {
     ofstream dataFile;
 
     cout << "Abriendo archivo...\n";
+
     // Abre el archivo en modo APPEND (agregar)
     dataFile.open("texto.txt", ios::out | ios::app);
     cout << "Escribiendo mas data en el archivo.\n";
     dataFile << "Canario" << endl;
     dataFile << "Pico Cruzado\n";
-	dataFile << "Lechuza Cara Ceniza\n";
-	dataFile << "Cigua Palmera\n";
+    dataFile << "Lechuza Cara Ceniza\n";
+    dataFile << "Cigua Palmera\n";
     cout << "Cerrando el archivo.\n";
+
     // Cierra el archivo
     dataFile.close();
 
     cout << "Fin.\n";
+
     return 0;
 }

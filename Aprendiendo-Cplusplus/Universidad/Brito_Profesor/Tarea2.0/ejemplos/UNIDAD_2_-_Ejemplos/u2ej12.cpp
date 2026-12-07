@@ -2,12 +2,10 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     int numero;
 
-    do
-    {
+    do {
         cout << "Entre un numero positivo: ";
         cin >> numero;
 

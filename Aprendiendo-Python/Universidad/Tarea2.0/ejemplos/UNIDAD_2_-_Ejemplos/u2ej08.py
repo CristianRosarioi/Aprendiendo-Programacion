@@ -1,6 +1,7 @@
 # Sigue los datos desde el mensaje «Primavera» hasta «Parametro invalido».
 def main():
     estacion = 3
+
     if estacion == 1:
         print("Primavera")
     elif estacion == 2:
@@ -11,7 +12,9 @@ def main():
         print("Invierno")
     else:
         print("Parametro invalido.")
+
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

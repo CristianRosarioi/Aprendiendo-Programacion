@@ -18,10 +18,13 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Triangulo tri = new Triangulo { baseNumero = 10.0, altura = 15.0 };
         Rectangulo rec = new Rectangulo { ancho = 15.5, altura = 21.3 };
+
         Console.WriteLine($"{areaTriangulo(tri):g6}");
         Console.WriteLine($"{areaRectangulo(rec):g6}");
+
         return 0;
     }
 

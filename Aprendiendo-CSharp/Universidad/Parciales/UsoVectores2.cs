@@ -18,12 +18,15 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         List<Estudiantes> estudiantes = new();
         Estudiantes estudiante = new();
         const int CANTIDAD = 4;
         int numero = 0;
         int i = 0;
+
         numero = 0;
+
         while (numero < CANTIDAD)
         {
             Console.WriteLine($"\nDATOS DEL ESTUDIANTE {numero + 1}");
@@ -41,44 +44,63 @@ class Programa
             estudiante.notafinal = double.Parse(LeerPalabra());
             Console.Read();
             estudiantes.Add(estudiante.Copiar());
+
             numero++;
         }
+
         Console.WriteLine("\nLista de los estudiantes:");
         Console.WriteLine("Matricula | Nombre | Apellido | Edad | Sexo | Nota");
         Console.WriteLine("------------------------------------------------");
+
         i = 0;
+
         while (i < estudiantes.Count)
         {
             Console.WriteLine($"{estudiantes[i].matricula} | {estudiantes[i].primernombre} | {estudiantes[i].primerapellido} | {estudiantes[i].edad} | {estudiantes[i].sexo} | {estudiantes[i].notafinal:g6}");
+
             i++;
         }
+
         double notamayor = estudiantes[0].notafinal;
+
         i = 1;
+
         while (i < estudiantes.Count)
         {
             if (estudiantes[i].notafinal > notamayor)
             {
                 notamayor = estudiantes[i].notafinal;
             }
+
             i++;
         }
+
         Console.WriteLine($"\nLA NOTA MAYOR ES: {notamayor:g6}");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static char LeerLetra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
         return (char)Console.Read();
     }
 }

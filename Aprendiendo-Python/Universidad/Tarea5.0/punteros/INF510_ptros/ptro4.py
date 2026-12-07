@@ -12,6 +12,8 @@ entero = int(next(palabras))
 print("\nEntre un real : ", end="", flush=True)
 real = float(next(palabras))
 letra = chr(ord(letra[0]) + 1)
+
 entero += 1
 real += 1
+
 print(f"\n{letra}, {entero}, {real:.6g}")

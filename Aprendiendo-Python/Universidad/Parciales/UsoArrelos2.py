@@ -2,6 +2,7 @@
 import sys
 from dataclasses import dataclass
 
+
 @dataclass
 class Estudiantes:
     matricula: str = ""
@@ -11,7 +12,9 @@ class Estudiantes:
     sexo: str = ""
     notafinal: float = 0.0
 
+
 estudiantes = [Estudiantes() for _ in range(4)]
+
 
 def main():
     print("DATOS DEL ESTUDIANTE 1")
@@ -72,47 +75,69 @@ def main():
     print("\nLista de los estudiantes:")
     print("Matricula | Nombre | Apellido | Edad | Sexo | Nota")
     print("------------------------------------------------")
+
     for i in range(0, 4):
         print(f"{estudiantes[i].matricula} | {estudiantes[i].primernombre} | {estudiantes[i].primerapellido} | {estudiantes[i].edad} | {estudiantes[i].sexo} | {estudiantes[i].notafinal:.6g}")
+
     notamayor = estudiantes[0].notafinal
+
     for i in range(1, 4):
         if estudiantes[i].notafinal > notamayor:
             notamayor = estudiantes[i].notafinal
+
     print(f"\nLA NOTA MAYOR ES: {notamayor:.6g}")
+
     return 0
+
 
 # Conserva el separador de la última palabra para los ejemplos que luego leen una línea.
 pendiente = ""
 
+
 def leer_caracter():
     global pendiente
+
     if pendiente:
         caracter, pendiente = pendiente, ""
+
         return caracter
+
     return sys.stdin.read(1)
+
 
 def leer_letra():
     caracter = leer_caracter()
+
     while caracter and caracter.isspace():
         caracter = leer_caracter()
+
     if not caracter:
         raise EOFError("Se esperaba otro dato")
+
     return caracter
+
 
 def leer_palabra():
     global pendiente
     palabra = leer_letra()
     caracter = leer_caracter()
+
     while caracter and not caracter.isspace():
         palabra += caracter
+
         caracter = leer_caracter()
+
     pendiente = caracter
+
     return palabra
+
 
 def leer_linea_consola():
     inicial = leer_caracter()
+
     if inicial in ("", "\n"):
         return ""
+
     return inicial + sys.stdin.readline().rstrip("\n")
 
 

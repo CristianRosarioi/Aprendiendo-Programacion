@@ -6,9 +6,11 @@ Escribe un programa que:
 Pistas: el resultado de la conversion debe ser double. */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

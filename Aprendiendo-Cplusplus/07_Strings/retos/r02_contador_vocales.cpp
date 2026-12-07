@@ -15,9 +15,11 @@ tolower viene en <cctype>. */
 #include <iostream>
 #include <string>
 #include <cctype>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

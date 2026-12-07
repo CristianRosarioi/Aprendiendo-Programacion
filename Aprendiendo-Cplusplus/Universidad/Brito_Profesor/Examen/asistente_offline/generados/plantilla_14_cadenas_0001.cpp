@@ -9,24 +9,37 @@ acentos, enie y otros caracteres Unicode necesitan otro tratamiento.
 */
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 int main() {
     string texto = "Sol"; // Texto fijo validado al generar.
     cout << "Inicial: " << texto << endl;
+
     // size() apunta justo despues del ultimo caracter: agregamos ' de'.
     texto.insert(texto.size(), " de");
     cout << "Tras insert: " << texto << endl;
+
     // erase elimina los tres caracteres que acabamos de insertar.
     texto.erase(texto.size() - 3, 3);
     cout << "Tras erase: " << texto << endl;
     texto.push_back('!'); // Un char al final del estado ACTUAL.
     cout << "Tras push_back: " << texto << endl;
+
     // substr(0, 2) toma como maximo dos caracteres desde indice 0.
     cout << "Primeros dos: " << texto.substr(0, 2) << endl;
-    if (texto.empty()) { cout << "Vacia" << endl; }
-    else { cout << "No vacia" << endl; }
-    if (texto < "sol") { cout << "Antes de sol (orden lexicografico)" << endl; }
-    else { cout << "Igual o despues de sol (orden lexicografico)" << endl; }
+
+    if (texto.empty()) {
+        cout << "Vacia" << endl;
+    } else {
+        cout << "No vacia" << endl;
+    }
+
+    if (texto < "sol") {
+        cout << "Antes de sol (orden lexicografico)" << endl;
+    } else {
+        cout << "Igual o despues de sol (orden lexicografico)" << endl;
+    }
+
     return 0;
 }

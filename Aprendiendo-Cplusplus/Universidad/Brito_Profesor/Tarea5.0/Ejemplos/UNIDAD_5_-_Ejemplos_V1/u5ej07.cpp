@@ -3,8 +3,7 @@
 using namespace std;
 
 // Definicion de la estructura
-struct Triangulo
-{
+struct Triangulo {
     double base;
     double altura;
 };
@@ -13,8 +12,8 @@ struct Triangulo
 double calculaArea(Triangulo);
 Triangulo creaTriangulo(double, double);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
+
     // Declaramos una variable tipo Triangulo llamada "tri"
     Triangulo tri;
 
@@ -27,8 +26,7 @@ int main(int argc, char** argv)
     // Desplegamos por pantalla el area del triangulo colocando
     // la invocacion o llamado de la funcion "calculaArea" como
     // uno de los valores pasados al cout
-    cout << "El area del triangulo es: "
-         << calculaArea(tri) << endl;
+    cout << "El area del triangulo es: " << calculaArea(tri) << endl;
 
     return 0;
 }
@@ -47,8 +45,7 @@ int main(int argc, char** argv)
  *              esto es, si nuestro argumento tipo Triangulo es llamado b
  *              entonces la formula seria: b.base * b.altura / 2
  */
-double calculaArea(Triangulo b)
-{
+double calculaArea(Triangulo b) {
     return b.base * b.altura / 2;
 }
 
@@ -69,10 +66,10 @@ double calculaArea(Triangulo b)
  *              Finalmente la funcion luego de completar esta tarea, retorna el valor
  *              de "t", o sea, retorna el triangulo.
  */
-Triangulo creaTriangulo(double x, double y)
-{
+Triangulo creaTriangulo(double x, double y) {
     Triangulo t;
     t.base = x;
     t.altura = y;
+
     return t;
 }

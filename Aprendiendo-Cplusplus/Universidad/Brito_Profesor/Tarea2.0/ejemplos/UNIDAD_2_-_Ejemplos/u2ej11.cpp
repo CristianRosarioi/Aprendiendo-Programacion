@@ -2,12 +2,10 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     char seguir;
 
-    do
-    {
+    do {
         cout << "Desea continuar: ";
         cin >> seguir;
     } while (seguir == 's' || seguir == 'S');

@@ -2,6 +2,7 @@
 #include <iostream>
 #include <map>
 #include <string>
+
 using namespace std;
 
 int main() {
@@ -14,8 +15,10 @@ int main() {
     cout << "Calificacion de Programacion: " << calificaciones["Programacion"] << endl;
 
     cout << "\nTodas las calificaciones:" << endl;
-    for (auto& par : calificaciones) {
+
+    for (auto &par : calificaciones) {
         cout << par.first << " -> " << par.second << endl;
     }
+
     return 0;
 }

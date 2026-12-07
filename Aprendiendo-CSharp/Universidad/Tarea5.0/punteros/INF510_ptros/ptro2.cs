@@ -11,11 +11,14 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         float[] x = new float[] { 0 };
         float y = (float)(1.23);
         float z = (float)(2.34);
+
         suma(x, y, z);
         Console.WriteLine($"\nLA SUMA ES: {x[0]:g6}");
+
         return 0;
     }
 

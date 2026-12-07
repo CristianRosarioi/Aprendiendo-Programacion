@@ -9,9 +9,11 @@ Ejemplo (numero 7):
 Pista: for (int i = 1; i <= 10; i++) { ... } */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

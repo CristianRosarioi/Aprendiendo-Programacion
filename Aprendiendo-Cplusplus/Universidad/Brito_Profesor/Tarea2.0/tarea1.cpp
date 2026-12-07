@@ -4,9 +4,10 @@ numHasta también leído por teclado. Debe validar que el primer entero
 sea menor que el segundo. (use un ciclo while).*/
 
 #include <iostream>
+
 using namespace std;
 
-int main () {
+int main() {
     int numDesde, numHasta;
 
     cout << "Ingrese el numero desde: ";
@@ -31,6 +32,7 @@ int main () {
             suma += numero;
             cantidad++;
         }
+
         numero++;
     }
 

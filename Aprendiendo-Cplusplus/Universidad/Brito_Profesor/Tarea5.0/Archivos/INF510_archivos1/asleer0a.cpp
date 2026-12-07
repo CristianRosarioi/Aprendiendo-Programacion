@@ -1,4 +1,3 @@
-
 /*
   asleer0a.cpp
   Compilador: bcc32 5.5
@@ -13,20 +12,22 @@
 */
 
 #include <fstream>
+
 using namespace std;
 
-int main(void){
-    
-    string palabra; 
+int main(void) {
+    string palabra;
     fstream leer("fff.dat", ios::in);
-    while(!leer.eof()){
-      leer >> palabra; // lee palabra por palabra
-      cout << palabra << endl; // muestra palabra 
-    }
-    leer.close();    
-    return 0;
-} 
 
+    while (!leer.eof()) {
+        leer >> palabra;         // lee palabra por palabra
+        cout << palabra << endl; // muestra palabra
+    }
+
+    leer.close();
+
+    return 0;
+}
 
 /*
 

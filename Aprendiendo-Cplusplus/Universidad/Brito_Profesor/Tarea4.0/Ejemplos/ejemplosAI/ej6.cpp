@@ -8,6 +8,7 @@ Si introduces 10, 20, 30, 40, 50, 60, mostrará:
 La lógica: el ciclo exterior selecciona la fila y el interior recorre sus columnas. sumaFila = 0 se ejecuta al comenzar cada fila para no mezclar sus totales.*/
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -21,8 +22,7 @@ int main() {
 
     for (fila = 0; fila < FILAS; fila++) {
         for (columna = 0; columna < COLUMNAS; columna++) {
-            cout << "Valor de fila " << fila + 1
-                 << ", columna " << columna + 1 << ": ";
+            cout << "Valor de fila " << fila + 1 << ", columna " << columna + 1 << ": ";
 
             cin >> tabla[fila][columna];
         }

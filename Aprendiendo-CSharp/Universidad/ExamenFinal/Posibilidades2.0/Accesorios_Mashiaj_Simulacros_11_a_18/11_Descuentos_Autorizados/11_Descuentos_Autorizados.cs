@@ -16,33 +16,43 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         bool lecturaCorrecta = true;
         int opcion = 0;
         int cantidad = 0;
+
         // Variables para los datos del cliente
         string nombreCliente = "";
         string telefonoCliente = "";
+
         // Arreglo para guardar las cantidades compradas
         int[] cantidades = new int[MAX_PRODUCTOS];
+
         // Validar usuario y clave antes de dar acceso
         if (!(validarUsuario()))
         {
             return 0;
         }
+
         // Leer los productos del archivo menu.txt
         if (!(cargarMenu()))
         {
             return 0;
         }
+
         mostrarNegocio();
+
         // Mostrar quien esta atendiendo la venta
         Console.WriteLine($"Usuario: {usuarioActivo}");
         Console.WriteLine($"Perfil: {perfilActivo}");
+
         do
         {
             mostrarMenu();
             Console.Write($"\nSeleccione una opcion (0-{totalProductos}): ");
+
             lecturaCorrecta = true;
+
             try
             {
                 opcion = int.Parse(LeerPalabra());
@@ -51,11 +61,14 @@ class Programa
             {
                 lecturaCorrecta = false;
             }
+
             // Validar la opcion
             while ((opcion < 0) || (opcion > totalProductos))
             {
                 Console.Write($"Opcion invalida. Seleccione del 0 al {totalProductos}: ");
+
                 lecturaCorrecta = true;
+
                 try
                 {
                     opcion = int.Parse(LeerPalabra());
@@ -65,12 +78,15 @@ class Programa
                     lecturaCorrecta = false;
                 }
             }
+
             if (opcion != 0)
             {
                 Console.WriteLine($"\nPerfume seleccionado: {obtenerPerfume(opcion)}");
                 Console.WriteLine($"Precio: RD$ {obtenerPrecio(opcion):F2}");
                 Console.Write("Cantidad que desea comprar: ");
+
                 lecturaCorrecta = true;
+
                 try
                 {
                     cantidad = int.Parse(LeerPalabra());
@@ -79,11 +95,14 @@ class Programa
                 {
                     lecturaCorrecta = false;
                 }
+
                 // Validar la cantidad
                 while (cantidad <= 0)
                 {
                     Console.Write("Cantidad invalida. Introduzca una cantidad mayor que 0: ");
+
                     lecturaCorrecta = true;
+
                     try
                     {
                         cantidad = int.Parse(LeerPalabra());
@@ -93,35 +112,45 @@ class Programa
                         lecturaCorrecta = false;
                     }
                 }
+
                 // Acumular las cantidades de cada perfume
                 cantidades[opcion - 1] += cantidad;
+
                 Console.WriteLine("\nProducto agregado a su pedido.");
                 Console.WriteLine("Puede seguir comprando o elegir 0 para finalizar.");
             }
         }
         while (opcion != 0);
+
         // No generar una venta sin productos
         int totalUnidades = 0;
+
         for (int i = 0; i < totalProductos; i++)
         {
             totalUnidades += cantidades[i];
         }
+
         if (totalUnidades == 0)
         {
             Console.WriteLine("\nNo se realizo ninguna compra.");
+
             return 0;
         }
+
         // Solicitar los datos del cliente
         DescartarLinea();
         Console.Write("\nIntroduzca el nombre del cliente: ");
         nombreCliente = (Console.ReadLine() ?? "");
         Console.Write("Introduzca el numero de telefono: ");
         telefonoCliente = (Console.ReadLine() ?? "");
+
         // NUEVO: solo el Dueno puede aplicar descuentos.
         if (perfilActivo == "Dueno")
         {
             Console.Write("\nPorcentaje de descuento (0 a 100): ");
+
             lecturaCorrecta = true;
+
             try
             {
                 porcentajeDescuento = double.Parse(LeerPalabra());
@@ -130,11 +159,14 @@ class Programa
             {
                 lecturaCorrecta = false;
             }
+
             while (((!lecturaCorrecta) || (porcentajeDescuento < 0)) || (porcentajeDescuento > 100))
             {
                 DescartarLinea();
                 Console.Write("Porcentaje invalido (0 a 100): ");
+
                 lecturaCorrecta = true;
+
                 try
                 {
                     porcentajeDescuento = double.Parse(LeerPalabra());
@@ -145,22 +177,29 @@ class Programa
                 }
             }
         }
+
         // Obtener el numero consecutivo del recibo y la fecha actual
         int numeroRecibo = obtenerNumeroRecibo();
         string fecha = obtenerFecha();
+
         // Calcular el total de la venta incluyendo ITBIS
         double totalVenta = calcularTotalVenta(cantidades);
+
         // Registrar primero la venta para reservar su numero de recibo
         if (!(guardarVenta(numeroRecibo, nombreCliente, fecha, totalVenta)))
         {
             return 0;
         }
+
         // Mostrar factura al finalizar
         mostrarFactura(cantidades, nombreCliente, telefonoCliente, numeroRecibo, fecha);
+
         // Guardar los datos del cliente
         guardarCliente(nombreCliente, telefonoCliente);
+
         // Guardar la factura en el archivo recibo.txt
         guardarRecibo(cantidades, nombreCliente, telefonoCliente, numeroRecibo, fecha);
+
         return 0;
     }
 
@@ -171,103 +210,132 @@ class Programa
         string usuarioGuardado = "";
         string claveGuardada = "";
         string perfilGuardado = "";
+
         Console.Write("\nIntroduzca su Usuario: ");
         Usuario = (Console.ReadLine() ?? "");
         Console.Write("Introduzca su Clave: ");
         Clave = (Console.ReadLine() ?? "");
+
         // Abrir el archivo para lectura
         StreamReader? archivo = Abrir_r("usuarios.txt");
+
         if (archivo == null)
         {
             Console.WriteLine("Error al abrir el archivo usuarios.txt");
+
             return false;
         }
+
         // Leer los registros separados por una linea vacia
         while (true)
         {
             string? lineaLeida1 = archivo?.ReadLine();
+
             if (lineaLeida1 != null)
             {
                 usuarioGuardado = lineaLeida1;
             }
+
             if (lineaLeida1 == null)
             {
                 break;
             }
+
             // Ignorar las lineas vacias entre registros
             if (usuarioGuardado != "")
             {
                 string? lineaLeida2 = archivo?.ReadLine();
+
                 if (lineaLeida2 != null)
                 {
                     claveGuardada = lineaLeida2;
                 }
+
                 if (lineaLeida2 == null)
                 {
                     break;
                 }
+
                 // Tercera linea: perfil. Los usuarios antiguos no la tienen.
                 string? lineaLeida3 = archivo?.ReadLine();
+
                 if (lineaLeida3 != null)
                 {
                     perfilGuardado = lineaLeida3;
                 }
+
                 if (lineaLeida3 == null)
                 {
                     perfilGuardado = "";
                 }
+
                 if (perfilGuardado == "")
                 {
                     perfilGuardado = "Vendedor";
                 }
+
                 // Comprobar que el usuario y su clave coincidan
                 if ((Usuario == usuarioGuardado) && (Clave == claveGuardada))
                 {
                     usuarioActivo = usuarioGuardado;
                     perfilActivo = perfilGuardado;
+
                     archivo?.Dispose();
                     Console.WriteLine("\nAcceso exitoso.");
+
                     return true;
                 }
             }
         }
+
         archivo?.Dispose();
         Console.WriteLine("\nUsuario o clave incorrectos. Acceso denegado.");
+
         return false;
     }
 
     static bool cargarMenu()
     {
         StreamReader? archivo = Abrir_r("menu.txt");
+
         if (archivo == null)
         {
             Console.WriteLine("Error al abrir el archivo menu.txt");
+
             return false;
         }
+
         // Cada perfume ocupa dos lineas: nombre y precio
         while (true)
         {
             bool condicion5 = totalProductos < MAX_PRODUCTOS;
+
             if (condicion5)
             {
                 string? lineaLeida4 = archivo?.ReadLine();
+
                 if (lineaLeida4 != null)
                 {
                     nombresPerfumes[totalProductos] = lineaLeida4;
                 }
+
                 condicion5 = lineaLeida4 != null;
             }
+
             if (!(condicion5))
             {
                 break;
             }
+
             // Ignorar las lineas vacias del archivo
             if (nombresPerfumes[totalProductos] == "")
             {
                 continue;
             }
+
             // Validar el precio del perfume
             bool datoValido6 = true;
+
             try
             {
                 preciosPerfumes[totalProductos] = double.Parse(PalabraArchivo(archivo));
@@ -276,44 +344,58 @@ class Programa
             {
                 datoValido6 = false;
             }
+
             if ((!(datoValido6)) || (preciosPerfumes[totalProductos] <= 0))
             {
                 Console.WriteLine("Error en los datos del archivo menu.txt");
                 archivo?.Dispose();
+
                 return false;
             }
+
             archivo?.ReadLine();
+
             totalProductos++;
         }
+
         if (totalProductos == MAX_PRODUCTOS)
         {
             string extra = "";
+
             // Revisar si existen mas productos, ignorando lineas vacias
             while (true)
             {
                 string? lineaLeida7 = archivo?.ReadLine();
+
                 if (lineaLeida7 != null)
                 {
                     extra = lineaLeida7;
                 }
+
                 if (lineaLeida7 == null)
                 {
                     break;
                 }
+
                 if (extra != "")
                 {
                     Console.WriteLine($"Error: menu.txt permite un maximo de {MAX_PRODUCTOS} productos.");
                     archivo?.Dispose();
+
                     return false;
                 }
             }
         }
+
         archivo?.Dispose();
+
         if (totalProductos == 0)
         {
             Console.WriteLine("El archivo menu.txt no contiene productos.");
+
             return false;
         }
+
         return true;
     }
 
@@ -331,10 +413,12 @@ class Programa
         Console.WriteLine("+--------+------------------------------------------+------------+");
         Console.WriteLine($"| {"Opcion",-6} | {"Perfume",-40} | {"Precio RD$",10} |");
         Console.WriteLine("+--------+------------------------------------------+------------+");
+
         for (int i = 1; i <= totalProductos; i++)
         {
             Console.WriteLine($"| {i,-6} | {obtenerPerfume(i),-40} | {obtenerPrecio(i),10:F2} |");
         }
+
         Console.WriteLine("+--------+------------------------------------------+------------+");
         Console.WriteLine("0. Finalizar compra");
     }
@@ -345,6 +429,7 @@ class Programa
         {
             return nombresPerfumes[opcion - 1];
         }
+
         return "Perfume no encontrado";
     }
 
@@ -354,26 +439,32 @@ class Programa
         {
             return preciosPerfumes[opcion - 1];
         }
+
         return 0;
     }
 
     static double calcularITBIS(double subtotal)
     {
         double itbis = 0;
+
         itbis = subtotal * 0.18;
+
         return itbis;
     }
 
     static double calcularTotalVenta(int[] cantidades)
     {
         double subtotal = 0;
+
         for (int i = 0; i < totalProductos; i++)
         {
             subtotal += cantidades[i] * obtenerPrecio(i + 1);
         }
+
         // NUEVO: descuento antes de calcular el ITBIS.
         double descuento = subtotal * porcentajeDescuento / 100.0;
         double baseImponible = subtotal - descuento;
+
         return baseImponible + calcularITBIS(baseImponible);
     }
 
@@ -388,15 +479,18 @@ class Programa
         int ultimoRecibo = 0;
         int numero = 0;
         string linea = "";
+
         if (archivo != null)
         {
             // Saltar la primera linea de titulos y la linea separadora
             linea = (archivo?.ReadLine() ?? "");
             linea = (archivo?.ReadLine() ?? "");
+
             // Leer el primer numero de cada fila
             while (true)
             {
                 bool datoValido8 = true;
+
                 try
                 {
                     numero = int.Parse(PalabraArchivo(archivo));
@@ -405,18 +499,23 @@ class Programa
                 {
                     datoValido8 = false;
                 }
+
                 if (!(datoValido8))
                 {
                     break;
                 }
+
                 linea = (archivo?.ReadLine() ?? "");
+
                 if (numero > ultimoRecibo)
                 {
                     ultimoRecibo = numero;
                 }
             }
+
             archivo?.Dispose();
         }
+
         return ultimoRecibo + 1;
     }
 
@@ -424,45 +523,62 @@ class Programa
     {
         bool archivoVacio = true;
         string primeraLinea = "";
+
         // Verificar si ya existen registros para no repetir los titulos
         StreamReader? lectura = Abrir_r("ventas.txt");
+
         if (lectura != null)
         {
             string? lineaLeida9 = lectura?.ReadLine();
+
             if (lineaLeida9 != null)
             {
                 primeraLinea = lineaLeida9;
             }
+
             if (lineaLeida9 != null)
             {
                 archivoVacio = false;
             }
+
             lectura?.Dispose();
         }
+
         // Abrir en modo agregar para conservar las ventas anteriores
         StreamWriter? archivo = Abrir_a("ventas.txt");
+
         if (archivo == null)
         {
             Console.WriteLine("Error al abrir el archivo ventas.txt");
+
             return false;
         }
+
         // Escribir titulos solamente cuando el archivo esta vacio
         if (archivoVacio)
         {
             archivo!.Write($"{"Recibo",-12}{"Usuario (perfil)",-27}{"Nombre del cliente",-30}{"Fecha",-14}Total con ITBIS\n");
             archivo!.Write("------------------------------------------------------------------------------------------\n");
         }
+
         // Usuario y perfil ocupan una misma columna
         string usuarioPerfil = usuarioActivo + " (" + perfilActivo + ")";
+
         archivo!.Write($"{numeroRecibo,-12}{usuarioPerfil,-27}{nombreCliente,-30}{fecha,-14}{totalVenta:F2}\n");
+
         bool guardado = archivo != null;
+
         archivo?.Dispose();
+
         if (!(guardado))
         {
             Console.WriteLine("Error al guardar la venta en ventas.txt");
+
             return false;
         }
+
         Console.WriteLine($"\nVenta No. {numeroRecibo} registrada en ventas.txt");
+
         return true;
     }
 
@@ -473,21 +589,25 @@ class Programa
         double totalGeneral = 0;
         double importe = 0;
         int totalUnidades = 0;
+
         Console.WriteLine("\n\n========================================================================");
         Console.WriteLine("                       ACCESORIOS MASHIAJ");
         Console.WriteLine("                         FACTURA DE COMPRA");
         Console.WriteLine("========================================================================");
+
         // Mostrar el numero de recibo, fecha, usuario y perfil
         Console.WriteLine($"Numero de recibo: {numeroRecibo}");
         Console.WriteLine($"Fecha: {fecha}");
         Console.WriteLine($"Usuario: {usuarioActivo}");
         Console.WriteLine($"Perfil: {perfilActivo}");
+
         // Mostrar los datos del cliente en la factura de pantalla
         Console.WriteLine($"Nombre del cliente: {nombreCliente}");
         Console.WriteLine($"Numero de telefono: {telefonoCliente}");
         Console.WriteLine();
         Console.WriteLine($"{"Perfume",-36}{"Cantidad",10}{"Precio",12}{"Importe",14}");
         Console.WriteLine("------------------------------------------------------------------------");
+
         // Recorrer los productos del menu
         for (int i = 0; i < totalProductos; i++)
         {
@@ -495,17 +615,23 @@ class Programa
             if (cantidades[i] > 0)
             {
                 importe = cantidades[i] * obtenerPrecio(i + 1);
+
                 Console.WriteLine($"{obtenerPerfume(i + 1),-36}{cantidades[i],10}{obtenerPrecio(i + 1),12:F2}{importe,14:F2}");
+
                 subtotal += importe;
                 totalUnidades += cantidades[i];
             }
         }
+
         // NUEVO: restar descuento antes de calcular el ITBIS
         double descuento = subtotal * porcentajeDescuento / 100.0;
         double baseImponible = subtotal - descuento;
+
         itbis = calcularITBIS(baseImponible);
+
         // Calcular el total general
         totalGeneral = baseImponible + itbis;
+
         Console.WriteLine("------------------------------------------------------------------------");
         Console.WriteLine($"Total de unidades: {totalUnidades}");
         Console.WriteLine($"Subtotal: RD$ {subtotal:F2}");
@@ -522,33 +648,40 @@ class Programa
     {
         // Abrir el archivo en modo salida
         StreamWriter? archivo = Abrir_w("recibo.txt");
+
         // Validar que el archivo se haya abierto
         if (archivo == null)
         {
             Console.WriteLine("Error al abrir el archivo recibo.txt");
+
             return;
         }
+
         double subtotal = 0;
         double itbis = 0;
         double totalGeneral = 0;
         double importe = 0;
         int totalUnidades = 0;
+
         // Escribir el encabezado del recibo
         archivo!.Write("\n\n===============================================================\n");
         archivo!.Write("                       ACCESORIOS MASHIAJ\n");
         archivo!.Write("                         FACTURA DE COMPRA\n");
         archivo!.Write("===============================================================\n");
+
         // Escribir el numero de recibo, fecha, usuario y perfil
         archivo!.Write($"Numero de recibo: {numeroRecibo}\n");
         archivo!.Write($"Fecha: {fecha}\n");
         archivo!.Write($"Usuario: {usuarioActivo}\n");
         archivo!.Write($"Perfil: {perfilActivo}\n");
+
         // Escribir los datos del cliente en el recibo
         archivo!.Write($"Nombre del cliente: {nombreCliente}\n");
         archivo!.Write($"Numero de telefono: {telefonoCliente}\n");
         archivo!.Write("\n");
         archivo!.Write($"{"Perfume",-36}{"Cantidad",10}{"Precio",12}{"Importe",14}\n");
         archivo!.Write("------------------------------------------------------------------------\n");
+
         // Recorrer los productos del menu
         for (int i = 0; i < totalProductos; i++)
         {
@@ -556,17 +689,23 @@ class Programa
             if (cantidades[i] > 0)
             {
                 importe = cantidades[i] * obtenerPrecio(i + 1);
+
                 archivo!.Write($"{obtenerPerfume(i + 1),-36}{cantidades[i],10}{obtenerPrecio(i + 1),12:F2}{importe,14:F2}\n");
+
                 subtotal += importe;
                 totalUnidades += cantidades[i];
             }
         }
+
         // NUEVO: restar descuento antes de calcular el ITBIS
         double descuento = subtotal * porcentajeDescuento / 100.0;
         double baseImponible = subtotal - descuento;
+
         itbis = calcularITBIS(baseImponible);
+
         // Calcular el total general
         totalGeneral = baseImponible + itbis;
+
         archivo!.Write("------------------------------------------------------------------------\n");
         archivo!.Write($"Total de unidades: {totalUnidades}\n");
         archivo!.Write($"Subtotal: RD$ {subtotal:F2}\n");
@@ -577,6 +716,7 @@ class Programa
         archivo!.Write($"TOTAL GENERAL: RD$ {totalGeneral:F2}\n");
         archivo!.Write("===============================================================\n");
         archivo!.Write("Gracias por comprar en Accesorios Mashiaj.\n");
+
         // Cerrar el archivo
         archivo?.Dispose();
         Console.WriteLine("\nFactura guardada en recibo.txt");
@@ -586,16 +726,20 @@ class Programa
     {
         // Abrir el archivo cliente.txt en modo agregar
         StreamWriter? archivo = Abrir_a("cliente.txt");
+
         // Validar que el archivo se haya abierto
         if (archivo == null)
         {
             Console.WriteLine("Error al abrir el archivo cliente.txt");
+
             return;
         }
+
         // Escribir los datos del cliente
         archivo!.Write("DATOS DEL CLIENTE\n");
         archivo!.Write($"Nombre: {nombreCliente}\n");
         archivo!.Write($"Telefono: {telefonoCliente}\n\n");
+
         // Cerrar el archivo
         archivo?.Dispose();
         Console.WriteLine("\nDatos del cliente guardados en cliente.txt");
@@ -603,38 +747,70 @@ class Programa
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static void DescartarLinea() => Console.ReadLine();
     static string PalabraArchivo(StreamReader? archivo)
     {
-        if (archivo == null) throw new System.IO.EndOfStreamException();
-        while (archivo.Peek() >= 0 && char.IsWhiteSpace((char)archivo.Peek())) archivo.Read();
-        if (archivo.Peek() < 0) throw new System.IO.EndOfStreamException();
+        if (archivo == null)
+            throw new System.IO.EndOfStreamException();
+
+        while (archivo.Peek() >= 0 && char.IsWhiteSpace((char)archivo.Peek()))
+            archivo.Read();
+
+        if (archivo.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (archivo.Peek() >= 0 && !char.IsWhiteSpace((char)archivo.Peek()))
             palabra += (char)archivo.Read();
+
         return palabra;
     }
     static StreamReader? Abrir_r(string nombre)
     {
-        try { return new StreamReader(nombre); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamReader(nombre);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
     static StreamWriter? Abrir_w(string nombre)
     {
-        try { return new StreamWriter(nombre); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamWriter(nombre);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
     static StreamWriter? Abrir_a(string nombre)
     {
-        try { return new StreamWriter(nombre, true); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamWriter(nombre, true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 }

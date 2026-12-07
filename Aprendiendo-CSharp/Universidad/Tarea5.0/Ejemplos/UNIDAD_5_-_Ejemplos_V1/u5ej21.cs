@@ -12,10 +12,13 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Triangulo tri1 = creaTriangulo(2.5, 4.8);
         Triangulo tri2 = creaTrianguloAleatorio();
+
         imprimeTriangulo(tri1);
         imprimeTriangulo(tri2);
+
         return 0;
     }
 
@@ -37,12 +40,14 @@ class Programa
         double baseNumero = Random.Shared.Next() % 10 + 1;
         double altura = Random.Shared.Next() % 15 + 1;
         Triangulo t = new Triangulo { baseNumero = baseNumero, altura = altura };
+
         return t;
     }
 
     static Triangulo creaTriangulo(double baseNumero, double altura)
     {
         Triangulo t = new Triangulo { baseNumero = baseNumero, altura = altura };
+
         return t;
     }
 

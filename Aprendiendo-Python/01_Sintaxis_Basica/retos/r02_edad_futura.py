@@ -4,4 +4,5 @@ anofuturo = int(input("dime un ano futuro"))
 
 # El enunciado indica futuro - nacimiento; el C++ original invierte esta resta.
 edad = anofuturo - anodenacimiento
+
 print(" en el futuro tu edad sera: ", edad, "anos", sep="")

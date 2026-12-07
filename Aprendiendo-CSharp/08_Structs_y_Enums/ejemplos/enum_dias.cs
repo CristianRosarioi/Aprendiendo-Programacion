@@ -2,7 +2,9 @@
 using System;
 
 Dia hoy = Dia.Miercoles;
+
 Console.WriteLine($"Valor interno de MIERCOLES: {(int)hoy}");
+
 if (hoy == Dia.Lunes)
     Console.WriteLine("Uf, lunes");
 else if (hoy >= Dia.Sabado)
@@ -10,4 +12,7 @@ else if (hoy >= Dia.Sabado)
 else
     Console.WriteLine("Entre semana");
 
-enum Dia { Lunes, Martes, Miercoles, Jueves, Viernes, Sabado, Domingo }
+enum Dia
+{
+    Lunes, Martes, Miercoles, Jueves, Viernes, Sabado, Domingo
+}

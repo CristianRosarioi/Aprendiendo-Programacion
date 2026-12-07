@@ -5,8 +5,8 @@ La lógica: notas[i] identifica una posición. El primer ciclo guarda los datos;
 
 Empieza ejecutando el primero y cambia sus cuatro notas. Después intenta añadir el cálculo de la nota mayor antes de pasar al segundo. Así practicas una idea nueva cada vez.*/
 
-
 #include <iostream>
+
 using namespace std;
 
 int main() {

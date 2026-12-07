@@ -1,4 +1,3 @@
-
 /*
   asescr0.cpp
   Compilador: bcc32 5.5
@@ -14,16 +13,17 @@
 */
 
 #include <fstream>
+
 using namespace std;
 
-int main(void){
+int main(void) {
     fstream escribir("fff.dat", ios::out);
-    escribir << endl << "Escritura de archivo de texto" << endl; 
+    escribir << endl << "Escritura de archivo de texto" << endl;
     escribir << endl << "Usando los recursos de fstream" << endl;
-    escribir.close();    
-   return 0;
-} 
+    escribir.close();
 
+    return 0;
+}
 
 /*
 

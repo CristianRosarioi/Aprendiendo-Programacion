@@ -13,7 +13,9 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Estudiante estudiante1 = new();
+
         Console.Write("Nombre: ");
         estudiante1.nombre = (Console.ReadLine() ?? "");
         Console.Write("Edad: ");
@@ -21,6 +23,7 @@ class Programa
         Console.Write("Nota: ");
         estudiante1.nota = double.Parse(LeerPalabra());
         mostrarEstudiante(estudiante1);
+
         return 0;
     }
 
@@ -34,11 +37,17 @@ class Programa
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

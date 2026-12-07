@@ -8,11 +8,12 @@ La comparación distingue A de a; se busca un solo byte ASCII.
 */
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 int main() {
-    string texto; // Secuencia completa de caracteres a recorrer.
-    char buscado; // Un solo carácter leído con cin >>; omite espacios.
+    string texto;        // Secuencia completa de caracteres a recorrer.
+    char buscado;        // Un solo carácter leído con cin >>; omite espacios.
     int apariciones = 0; // Ninguna coincidencia antes de recorrer.
     cout << "Texto: ";
     getline(cin, texto);
@@ -21,11 +22,14 @@ int main() {
 
     int longitud = static_cast<int>(texto.size()); // Textos de tamaño habitual.
     for (int i = 0; i < longitud; i++) {
+
         // Índices desde cero: el ciclo termina antes de i == longitud.
         if (texto.at(i) == buscado) { // == pregunta; = cambiaría el dato.
-            apariciones++; // ++ suma una aparición al contador.
+            apariciones++;            // ++ suma una aparición al contador.
         }
     }
+
     cout << "Apariciones de '" << buscado << "': " << apariciones << endl;
+
     return 0;
 }

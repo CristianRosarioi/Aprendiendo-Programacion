@@ -1,8 +1,8 @@
-
 #include <iostream>
 #include <string>
 #include <vector>
 #include <iomanip>
+
 using namespace std;
 
 // Estructura para los datos del estudiante
@@ -22,7 +22,6 @@ void calcularEstadisticas(vector<Estudiante> &estudiantes);
 void buscarEstudiante(vector<Estudiante> &estudiantes);
 
 int main() {
-
     vector<Estudiante> estudiantes;
 
     int opcion;
@@ -41,7 +40,6 @@ int main() {
         }
 
         switch (opcion) {
-
             case 1:
                 registrar(estudiantes);
                 break;
@@ -70,7 +68,6 @@ int main() {
 
 // Funcion para mostrar el menu
 void mostrarMenu() {
-
     cout << "\n===== CONTROL DE ESTUDIANTES =====" << endl;
     cout << "1. Registrar estudiante" << endl;
     cout << "2. Mostrar estudiantes" << endl;
@@ -81,13 +78,13 @@ void mostrarMenu() {
 
 // Funcion para registrar estudiantes
 void registrar(vector<Estudiante> &estudiantes) {
-
     Estudiante nuevo;
     bool repetida = false;
 
     // Limitar la cantidad de estudiantes
     if (estudiantes.size() >= 5) {
         cout << "No puede registrar mas estudiantes." << endl;
+
         return;
     }
 
@@ -98,7 +95,6 @@ void registrar(vector<Estudiante> &estudiantes) {
 
     // Comprobar si la matricula ya existe
     for (unsigned int i = 0; i < estudiantes.size(); i++) {
-
         if (estudiantes.at(i).matricula == nuevo.matricula) {
             repetida = true;
         }
@@ -106,6 +102,7 @@ void registrar(vector<Estudiante> &estudiantes) {
 
     if (repetida == true) {
         cout << "Esta matricula ya esta registrada." << endl;
+
         return;
     }
 
@@ -139,38 +136,29 @@ void registrar(vector<Estudiante> &estudiantes) {
 
 // Funcion para mostrar los registros
 void mostrarEstudiantes(vector<Estudiante> &estudiantes) {
-
     if (estudiantes.empty()) {
         cout << "No hay estudiantes registrados." << endl;
+
         return;
     }
 
     cout << "\nLISTA DE ESTUDIANTES" << endl;
 
-    cout << left
-         << setw(12) << "Matricula"
-         << setw(15) << "Nombre"
-         << setw(15) << "Apellido"
-         << setw(8) << "Edad"
-         << setw(10) << "Nota" << endl;
+    cout << left << setw(12) << "Matricula" << setw(15) << "Nombre" << setw(15) << "Apellido"
+         << setw(8) << "Edad" << setw(10) << "Nota" << endl;
 
     for (unsigned int i = 0; i < estudiantes.size(); i++) {
-
-        cout << left
-             << setw(12) << estudiantes.at(i).matricula
-             << setw(15) << estudiantes.at(i).nombre
-             << setw(15) << estudiantes.at(i).apellido
-             << setw(8) << estudiantes.at(i).edad
-             << setw(10) << estudiantes.at(i).notaFinal
-             << endl;
+        cout << left << setw(12) << estudiantes.at(i).matricula << setw(15)
+             << estudiantes.at(i).nombre << setw(15) << estudiantes.at(i).apellido << setw(8)
+             << estudiantes.at(i).edad << setw(10) << estudiantes.at(i).notaFinal << endl;
     }
 }
 
 // Funcion para calcular estadisticas
 void calcularEstadisticas(vector<Estudiante> &estudiantes) {
-
     if (estudiantes.empty()) {
         cout << "No hay estudiantes registrados." << endl;
+
         return;
     }
 
@@ -218,12 +206,12 @@ void calcularEstadisticas(vector<Estudiante> &estudiantes) {
 
 // Funcion para buscar un estudiante
 void buscarEstudiante(vector<Estudiante> &estudiantes) {
-
     long matriculaBuscada;
     bool encontrado = false;
 
     if (estudiantes.empty()) {
         cout << "No hay estudiantes registrados." << endl;
+
         return;
     }
 
@@ -231,25 +219,18 @@ void buscarEstudiante(vector<Estudiante> &estudiantes) {
     cin >> matriculaBuscada;
 
     for (unsigned int i = 0; i < estudiantes.size(); i++) {
-
         if (estudiantes.at(i).matricula == matriculaBuscada) {
-
             cout << "\nESTUDIANTE ENCONTRADO" << endl;
 
-            cout << "Matricula: "
-                 << estudiantes.at(i).matricula << endl;
+            cout << "Matricula: " << estudiantes.at(i).matricula << endl;
 
-            cout << "Nombre: "
-                 << estudiantes.at(i).nombre << endl;
+            cout << "Nombre: " << estudiantes.at(i).nombre << endl;
 
-            cout << "Apellido: "
-                 << estudiantes.at(i).apellido << endl;
+            cout << "Apellido: " << estudiantes.at(i).apellido << endl;
 
-            cout << "Edad: "
-                 << estudiantes.at(i).edad << endl;
+            cout << "Edad: " << estudiantes.at(i).edad << endl;
 
-            cout << "Nota: "
-                 << estudiantes.at(i).notaFinal << endl;
+            cout << "Nota: " << estudiantes.at(i).notaFinal << endl;
 
             encontrado = true;
             break;

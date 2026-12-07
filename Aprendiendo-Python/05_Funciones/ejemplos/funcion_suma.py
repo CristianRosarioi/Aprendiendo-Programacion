@@ -4,8 +4,10 @@ import sys
 # Una lectura por palabra admite tanto espacios como saltos de línea.
 palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
+
 def sumar(a, b):
     return a + b
+
 
 print("Ingresa dos numeros: ", end="", flush=True)
 a = int(next(palabras))

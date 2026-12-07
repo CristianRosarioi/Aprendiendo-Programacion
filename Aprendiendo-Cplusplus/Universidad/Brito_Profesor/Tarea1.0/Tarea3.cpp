@@ -8,6 +8,7 @@ leído por teclado y XX la edad. Considere que la persona puede tener
 dos nombres (ver cin.getline() y cin.ignore()).*/
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -24,6 +25,3 @@ int main() {
 
     return 0;
 }
-
-
-       

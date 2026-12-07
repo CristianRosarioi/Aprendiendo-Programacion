@@ -7,6 +7,7 @@ Ejemplo: entrada 8 8, luego 2 5 -> Intervalo valido: [2, 5].
 Se supone entrada entera correcta en cada intento.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -21,5 +22,6 @@ int main() {
         cin >> inicio >> final; // Cambiar ambos permite corregir cualquiera.
     } // Al salir del while sabemos que inicio < final.
     cout << "Intervalo valido: [" << inicio << ", " << final << "]" << endl;
+
     return 0;
 }

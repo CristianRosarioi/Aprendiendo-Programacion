@@ -15,19 +15,17 @@
 
 using namespace std;
 
-int main(void){
+int main(void) {
+    char cad1[] = "Esto es una cadena al estilo C";
+    char cad2[40];
+    char cad3[40];
 
-  char cad1[]="Esto es una cadena al estilo C";
-  char cad2[40];
-  char cad3[40];
-  
- // USO DE LA FUNCION strcpy( c2, c1)
- 
-  strcpy(cad2, cad1);
-  strcpy(cad3, "Copiando a cad3");
- 
-  cout << endl << cad1 << endl
-          << endl << cad2 << endl
-          << endl << cad3 << endl;
-  return 0;
+    // USO DE LA FUNCION strcpy( c2, c1)
+
+    strcpy(cad2, cad1);
+    strcpy(cad3, "Copiando a cad3");
+
+    cout << endl << cad1 << endl << endl << cad2 << endl << endl << cad3 << endl;
+
+    return 0;
 }

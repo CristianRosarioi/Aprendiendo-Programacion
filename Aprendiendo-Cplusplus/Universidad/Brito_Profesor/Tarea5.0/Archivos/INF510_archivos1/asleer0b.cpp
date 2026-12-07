@@ -8,20 +8,23 @@
 
 */
 
-
 #include <fstream>
+
 using namespace std;
 
-int main(void){
+int main(void) {
     fstream leer("arch1.dat", ios::in);
     char car;
-    while( !leer.eof() ){
+
+    while (!leer.eof()) {
         leer.get(car);
         cout << car;
     }
-    leer.close();    
-   return 0;
-} 
+
+    leer.close();
+
+    return 0;
+}
 
 /*
 

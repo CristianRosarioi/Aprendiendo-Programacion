@@ -6,8 +6,7 @@ using namespace std;
 
 void print(vector<string>);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     vector<string> comidas;
     vector<string> bebidas;
     vector<string>::iterator ite;
@@ -58,12 +57,11 @@ int main(int argc, char** argv)
     return 0;
 }
 
-void print(vector<string> x)
-{
+void print(vector<string> x) {
     cout << endl;
     vector<string>::iterator ite = x.begin();
 
-    while(ite != x.end())
+    while (ite != x.end())
         cout << *ite++ << endl;
 
     cout << endl << endl;

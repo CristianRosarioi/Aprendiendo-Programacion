@@ -5,17 +5,23 @@ import sys
 palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
 numeros = []
+
 for i in range(5):
     print("Numero: ", end="", flush=True)
     numero = int(next(palabras))
     numeros.append(numero)
+
 mayor = numeros[0]
+
 for numero in numeros:
     if numero > mayor:
         mayor = numero
+
 menor = numeros[0]
+
 for numero in numeros:
     if numero < menor:
         menor = numero
+
 print(f"Mayor: {mayor}")
 print(f"Menor: {menor}")

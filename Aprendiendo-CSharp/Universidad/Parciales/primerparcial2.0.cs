@@ -22,6 +22,7 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Console.WriteLine("DATOS DEL ESTUDIANTE 1");
         Console.Write("Matricula: ");
         estudiante1.matricula = (Console.ReadLine() ?? "");
@@ -84,6 +85,7 @@ class Programa
         Console.WriteLine($"{estudiante2.matricula} | {estudiante2.primernombre} | {estudiante2.primerapellido} | {estudiante2.edad} | {estudiante2.sexo} | {estudiante2.notafinal:g6}");
         Console.WriteLine($"{estudiante3.matricula} | {estudiante3.primernombre} | {estudiante3.primerapellido} | {estudiante3.edad} | {estudiante3.sexo} | {estudiante3.notafinal:g6}");
         Console.WriteLine($"{estudiante4.matricula} | {estudiante4.primernombre} | {estudiante4.primerapellido} | {estudiante4.edad} | {estudiante4.sexo} | {estudiante4.notafinal:g6}");
+
         if (((estudiante1.notafinal >= estudiante2.notafinal) && (estudiante1.notafinal >= estudiante3.notafinal)) && (estudiante1.notafinal >= estudiante4.notafinal))
         {
             notamayor = estudiante1.notafinal;
@@ -100,23 +102,33 @@ class Programa
         {
             notamayor = estudiante4.notafinal;
         }
+
         Console.WriteLine($"\nLA NOTA MAYOR ES: {notamayor:g6}");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static char LeerLetra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
         return (char)Console.Read();
     }
 }

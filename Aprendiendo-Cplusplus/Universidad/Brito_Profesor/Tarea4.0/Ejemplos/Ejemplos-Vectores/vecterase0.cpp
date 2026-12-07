@@ -9,48 +9,52 @@
 
 #include <iostream>
 #include <vector>
- using namespace std;
 
-int main(void){
+using namespace std;
 
-  system("cls");
-  vector<double> v;
+int main(void) {
+    system("cls");
+    vector<double> v;
 
-  // CARGAMOS ALGUNOS ELEMENTOS EN v
+    // CARGAMOS ALGUNOS ELEMENTOS EN v
 
-  v.push_back(1.23);
-  v.push_back(12.33);
-  v.push_back(13.44);
-  v.push_back(14.55);
-  v.push_back(15.66);
-  v.push_back(16.77);
-  v.push_back(17.88);
+    v.push_back(1.23);
+    v.push_back(12.33);
+    v.push_back(13.44);
+    v.push_back(14.55);
+    v.push_back(15.66);
+    v.push_back(16.77);
+    v.push_back(17.88);
 
-  // VEMOS EL CONTENIDO DEL VECTOR
+    // VEMOS EL CONTENIDO DEL VECTOR
 
-  cout << endl << "=> El contenido del <vector> es:\n\n";
-  for( unsigned int k(0); k < v.size(); k++ )
-    cout << "  " << v[k];
+    cout << endl << "=> El contenido del <vector> es:\n\n";
 
-  // BORRAMOS EL 6to. ELEMENTO
+    for (unsigned int k(0); k < v.size(); k++)
+        cout << "  " << v[k];
 
-  v.erase (v.begin() + 5); // begin() apunta a la posicion 1
+    // BORRAMOS EL 6to. ELEMENTO
 
-  // VEMOS EL CONTENIDO DEL VECTOR
+    v.erase(v.begin() + 5); // begin() apunta a la posicion 1
 
-  cout << endl << "\n=> El contenido ahora es: " << endl << endl;
-  for( unsigned int k(0); k < v.size(); k++ )
-    cout << "  " << v[k];
+    // VEMOS EL CONTENIDO DEL VECTOR
 
-  // BORRAMOS LOS ELEMENTOS EN EL RANGO [3,4] 
- 
-  v.erase(v.begin() + 2, v.begin() + 4);
+    cout << endl << "\n=> El contenido ahora es: " << endl << endl;
 
-// VEMOS EL CONTENIDO DEL VECTOR
+    for (unsigned int k(0); k < v.size(); k++)
+        cout << "  " << v[k];
 
-  cout << endl << "\n=> El contenido ahora es: " << endl << endl;
-  for( unsigned int k(0); k < v.size(); k++ )
-    cout << "  " << v[k];
-  cout << endl;
-  return 0;
+    // BORRAMOS LOS ELEMENTOS EN EL RANGO [3,4]
+
+    v.erase(v.begin() + 2, v.begin() + 4);
+
+    // VEMOS EL CONTENIDO DEL VECTOR
+
+    cout << endl << "\n=> El contenido ahora es: " << endl << endl;
+
+    for (unsigned int k(0); k < v.size(); k++)
+        cout << "  " << v[k];
+    cout << endl;
+
+    return 0;
 }

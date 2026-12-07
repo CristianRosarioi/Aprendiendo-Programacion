@@ -6,26 +6,31 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         int opcion = 0;
         double numero1 = 0;
         double numero2 = 0;
         double resultado = 0;
+
         do
         {
             mostrarMenu();
             Console.Write("Seleccione una opcion: ");
             opcion = int.Parse(LeerPalabra());
+
             while ((opcion < 0) || (opcion > 4))
             {
                 Console.Write("Opcion invalida: ");
                 opcion = int.Parse(LeerPalabra());
             }
+
             if (opcion != 0)
             {
                 Console.Write("Introduzca el primer numero: ");
                 numero1 = double.Parse(LeerPalabra());
                 Console.Write("Introduzca el segundo numero: ");
                 numero2 = double.Parse(LeerPalabra());
+
                 if (opcion == 1)
                 {
                     resultado = sumar(numero1, numero2);
@@ -46,13 +51,17 @@ class Programa
                         Console.Write("Introduzca otro divisor: ");
                         numero2 = double.Parse(LeerPalabra());
                     }
+
                     resultado = dividir(numero1, numero2);
                 }
+
                 Console.WriteLine($"Resultado: {resultado:g6}");
             }
         }
         while (opcion != 0);
+
         Console.WriteLine("Programa finalizado.");
+
         return 0;
     }
 
@@ -88,11 +97,17 @@ class Programa
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

@@ -4,6 +4,7 @@ from shutil import copyfile
 
 if len(sys.argv) != 3:
     raise SystemExit("Uso: python3 copiar.py origen destino")
+
 try:
     copyfile(sys.argv[1], sys.argv[2])
 except OSError as error:

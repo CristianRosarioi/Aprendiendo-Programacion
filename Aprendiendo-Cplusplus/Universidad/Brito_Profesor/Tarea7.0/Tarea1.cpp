@@ -1,13 +1,13 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+
 using namespace std;
 
 // Prototipo de la funcion
 void mostrarArchivo(string nombreArchivo);
 
 int main() {
-
     string nombreArchivo;
 
     // Solicitar el nombre del archivo
@@ -28,8 +28,8 @@ void mostrarArchivo(string nombreArchivo) {
 
     // Verificar que el archivo se haya abierto
     if (!archivo.is_open()) {
-
         cout << "No se pudo abrir el archivo." << endl;
+
         return;
     }
 
@@ -43,7 +43,6 @@ void mostrarArchivo(string nombreArchivo) {
 
         // Hacer una pausa cada 24 lineas
         if (lineasPantalla == 24) {
-
             cout << "\nPresione Enter para continuar...";
             cin.get();
 

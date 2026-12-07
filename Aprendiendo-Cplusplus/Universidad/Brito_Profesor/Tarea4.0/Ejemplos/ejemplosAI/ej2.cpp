@@ -6,6 +6,7 @@ La lógica: el primer número se toma como referencia y se compara con los demá
 
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
 int main() {

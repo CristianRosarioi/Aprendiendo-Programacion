@@ -2,12 +2,10 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     int estacion = 3;
 
-    switch (estacion)
-    {
+    switch (estacion) {
         case 1:
             cout << "Primavera" << endl;
             break;
@@ -26,4 +24,3 @@ int main(int argc, char** argv)
 
     return 0;
 }
-

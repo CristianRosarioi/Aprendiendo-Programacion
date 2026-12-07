@@ -1,11 +1,11 @@
 #include <iostream>
+
 using namespace std;
 
 // Prototipo
 void duplicarNumero(int *numero);
 
 int main() {
-
     int valor;
 
     cout << "Introduzca un numero: ";
@@ -22,6 +22,5 @@ int main() {
 
 // Funcion que duplica el numero
 void duplicarNumero(int *numero) {
-
     *numero = *numero * 2;
 }

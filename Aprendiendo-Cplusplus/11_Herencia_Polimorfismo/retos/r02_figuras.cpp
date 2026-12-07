@@ -8,11 +8,13 @@ Pistas: PI puede ser const double PI = 3.1416; Puedes hacer la base abstracta
 (virtual ... = 0) o darle area() que retorne 0. */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: define Figura, Circulo y Rectangulo aqui
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

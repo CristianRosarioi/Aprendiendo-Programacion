@@ -8,9 +8,11 @@ Escribe un programa que:
 Pista: usa una constante: const double ITBIS = 0.18; */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

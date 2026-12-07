@@ -6,13 +6,18 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         int[] numero = new int[] { 0 };
+
         // Llama a leeNumero y pasa la direccion de memoria de numero
         leeNumero(numero);
+
         // Llama a duplicaValor y pasa la direccion de memoria de numero
         duplicaValor(numero);
+
         // Despliega el valor en numero
         Console.WriteLine($"Ese valor duplicado es {numero[0]}");
+
         return 0;
     }
 
@@ -29,11 +34,17 @@ class Programa
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

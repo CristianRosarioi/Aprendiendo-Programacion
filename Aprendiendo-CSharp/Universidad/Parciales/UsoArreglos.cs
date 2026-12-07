@@ -17,7 +17,9 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Estudiantes[] estudiantes = Enumerable.Range(0, 4).Select(_ => new Estudiantes()).ToArray();
+
         // Estudiante 0
         estudiantes[0].matricula = "121128";
         estudiantes[0].primernombre = "Cristian";
@@ -25,6 +27,7 @@ class Programa
         estudiantes[0].edad = 29;
         estudiantes[0].sexo = 'M';
         estudiantes[0].notafinal = 84;
+
         // Estudiante 1
         estudiantes[1].matricula = "212321";
         estudiantes[1].primernombre = "Manuel";
@@ -32,6 +35,7 @@ class Programa
         estudiantes[1].edad = 36;
         estudiantes[1].sexo = 'M';
         estudiantes[1].notafinal = 93;
+
         // Estudiante 2
         estudiantes[2].matricula = "323651";
         estudiantes[2].primernombre = "Madelin";
@@ -39,6 +43,7 @@ class Programa
         estudiantes[2].edad = 19;
         estudiantes[2].sexo = 'F';
         estudiantes[2].notafinal = 78;
+
         // Estudiante 3
         estudiantes[3].matricula = "214659";
         estudiantes[3].primernombre = "Esther";
@@ -46,14 +51,18 @@ class Programa
         estudiantes[3].edad = 18;
         estudiantes[3].sexo = 'F';
         estudiantes[3].notafinal = 71;
+
         Console.WriteLine("\nLista de los estudiantes:");
         Console.WriteLine("Matricula | Nombre | Apellido | Edad | Sexo | Nota");
         Console.WriteLine("------------------------------------------------");
+
         for (int i = 0; i < 4; i++)
         {
             Console.WriteLine($"{estudiantes[i].matricula} | {estudiantes[i].primernombre} | {estudiantes[i].primerapellido} | {estudiantes[i].edad} | {estudiantes[i].sexo} | {estudiantes[i].notafinal:g6}");
         }
+
         double notamayor = estudiantes[0].notafinal;
+
         for (int i = 1; i < 4; i++)
         {
             if (estudiantes[i].notafinal > notamayor)
@@ -61,7 +70,9 @@ class Programa
                 notamayor = estudiantes[i].notafinal;
             }
         }
+
         Console.WriteLine($"\nLA NOTA MAYOR ES: {notamayor:g6}");
+
         return 0;
     }
 

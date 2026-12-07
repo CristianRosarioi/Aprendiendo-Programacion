@@ -1,19 +1,18 @@
 #include <iostream>
 #include <fstream>
+
 using namespace std;
 
-struct Ubicacion
-{
-   char nombre[40];
-   double latitud;
-   double longitud;
+struct Ubicacion {
+    char nombre[40];
+    double latitud;
+    double longitud;
 };
 
 long byteNumero(int);
 void muestraUbicacion(Ubicacion);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     Ubicacion lugar;
     fstream ubicaciones;
     long bytes;
@@ -21,31 +20,26 @@ int main(int argc, char** argv)
 
     ubicaciones.open("lugar.dat", ios::in | ios::binary);
 
-    if (ubicaciones)
-    {
+    if (ubicaciones) {
         ubicaciones.seekg(0L, ios::end);
         bytes = ubicaciones.tellg();
 
-        cout << "Existen " << bytes / sizeof(lugar)
-             << " ubicaciones, cual desea visualizar (1 - "
+        cout << "Existen " << bytes / sizeof(lugar) << " ubicaciones, cual desea visualizar (1 - "
              << bytes / sizeof(lugar) << ")? [0 - Salir]\n\n";
 
-        do
-        {
+        do {
             cout << "Ubicacion No.: ";
             cin >> pos;
 
             if (pos == 0)
                 break;
-            else if (pos > bytes / sizeof(lugar) || pos < 0)
-            {
+            else if (pos > bytes / sizeof(lugar) || pos < 0) {
                 cout << "Numero de ubicacion incorrecto.\n\n";
                 continue;
             }
 
             ubicaciones.seekg(byteNumero(pos), ios::beg);
-            ubicaciones.read(reinterpret_cast<char *>(&lugar),
-                             sizeof(lugar));
+            ubicaciones.read(reinterpret_cast<char *>(&lugar), sizeof(lugar));
             muestraUbicacion(lugar);
         } while (true);
     }
@@ -55,15 +49,12 @@ int main(int argc, char** argv)
     return 0;
 }
 
-long byteNumero(int recNumero)
-{
+long byteNumero(int recNumero) {
     return sizeof(Ubicacion) * (recNumero - 1);
 }
 
-void muestraUbicacion(Ubicacion record)
-{
+void muestraUbicacion(Ubicacion record) {
     cout << record.nombre << " -> "
-         << "Latitud: " << record.latitud
-         << " Longitud: " << record.longitud
-         << endl << endl;
+         << "Latitud: " << record.latitud << " Longitud: " << record.longitud << endl
+         << endl;
 }

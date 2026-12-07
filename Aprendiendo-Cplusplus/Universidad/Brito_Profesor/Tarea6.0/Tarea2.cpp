@@ -1,5 +1,5 @@
-
 #include <iostream>
+
 using namespace std;
 
 // Prototipos de las funciones
@@ -7,7 +7,6 @@ int *redimensionarArreglo(int *arreglo, int tamanoActual, int nuevoTamano);
 void mostrarArreglo(int *arreglo, int tamano);
 
 int main() {
-
     int tamanoActual;
     int nuevoTamano;
 
@@ -29,7 +28,6 @@ int main() {
 
     // Registrar los valores
     for (int i = 0; i < tamanoActual; i++) {
-
         cout << "Introduzca el numero " << i + 1 << ": ";
         cin >> numeros[i];
     }
@@ -50,9 +48,7 @@ int main() {
     }
 
     // Llamar a la funcion para redimensionar
-    nuevoArreglo = redimensionarArreglo(
-        numeros, tamanoActual, nuevoTamano
-    );
+    nuevoArreglo = redimensionarArreglo(numeros, tamanoActual, nuevoTamano);
 
     // Mostrar el nuevo arreglo
     cout << "\nARREGLO REDIMENSIONADO" << endl;
@@ -69,7 +65,6 @@ int main() {
     return 0;
 }
 
-
 // Funcion que redimensiona el arreglo
 int *redimensionarArreglo(int *arreglo, int tamanoActual, int nuevoTamano) {
 
@@ -78,7 +73,6 @@ int *redimensionarArreglo(int *arreglo, int tamanoActual, int nuevoTamano) {
 
     // Inicializar todas las posiciones en cero
     for (int i = 0; i < nuevoTamano; i++) {
-
         nuevo[i] = 0;
     }
 
@@ -93,7 +87,6 @@ int *redimensionarArreglo(int *arreglo, int tamanoActual, int nuevoTamano) {
 
     // Copiar los elementos del arreglo original
     for (int i = 0; i < cantidadCopiar; i++) {
-
         nuevo[i] = arreglo[i];
     }
 
@@ -101,12 +94,9 @@ int *redimensionarArreglo(int *arreglo, int tamanoActual, int nuevoTamano) {
     return nuevo;
 }
 
-
 // Funcion para mostrar los elementos de un arreglo
 void mostrarArreglo(int *arreglo, int tamano) {
-
     for (int i = 0; i < tamano; i++) {
-
         cout << arreglo[i] << " ";
     }
 

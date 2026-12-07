@@ -1,7 +1,8 @@
 #include <iostream>
+
 using namespace std;
 
-int main(int argc, char** argv) {
+int main(int argc, char **argv) {
     cout << "Total de argumentos: " << argc << endl;
     cout << "Nombre del programa: " << argv[0] << endl;
 
@@ -11,4 +12,3 @@ int main(int argc, char** argv) {
 
     return 0;
 }
-

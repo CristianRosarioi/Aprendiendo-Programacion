@@ -11,30 +11,38 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         char opcionUsuario = '\0';
         char opcionComputadora = '\0';
         string resultado = "";
+
         // Inicializar los numeros aleatorios
         // El generador de números aleatorios ya se inicializa al arrancar.
         do
         {
             displayMenu();
             opcionUsuario = LeerLetra();
+
             // Convertir a mayuscula
             opcionUsuario = char.ToUpperInvariant(opcionUsuario);
+
             // Validar la opcion
             while (!(inputOK(opcionUsuario)))
             {
                 Console.Write("Opcion no valida. Intente de nuevo: ");
                 opcionUsuario = LeerLetra();
+
                 opcionUsuario = char.ToUpperInvariant(opcionUsuario);
             }
+
             if (opcionUsuario != SALIR)
             {
                 // Generar la opcion de la computadora
                 opcionComputadora = getComputerOption();
+
                 // Mostrar las selecciones
                 Console.Write("Usted eligio: ");
+
                 if (opcionUsuario == PIEDRA)
                 {
                     Console.WriteLine("Piedra");
@@ -47,7 +55,9 @@ class Programa
                 {
                     Console.WriteLine("Tijera");
                 }
+
                 Console.Write("La computadora eligio: ");
+
                 if (opcionComputadora == PIEDRA)
                 {
                     Console.WriteLine("Piedra");
@@ -60,14 +70,18 @@ class Programa
                 {
                     Console.WriteLine("Tijera");
                 }
+
                 // Comparar las opciones
                 resultado = checkOptions(opcionUsuario, opcionComputadora);
+
                 Console.WriteLine($"Resultado: {resultado}");
                 Console.WriteLine();
             }
         }
         while (opcionUsuario != SALIR);
+
         Console.WriteLine("Gracias por jugar.");
+
         return 0;
     }
 
@@ -84,6 +98,7 @@ class Programa
     static char getComputerOption()
     {
         int numero = Random.Shared.Next() % 3;
+
         if (numero == 0)
         {
             return PIEDRA;
@@ -104,10 +119,12 @@ class Programa
         {
             return "Empate :|";
         }
+
         if ((((usuario == PIEDRA) && (computadora == TIJERA)) || ((usuario == TIJERA) && (computadora == PAPEL))) || ((usuario == PAPEL) && (computadora == PIEDRA)))
         {
             return "Gano! :)";
         }
+
         return "Perdio :(";
     }
 
@@ -117,22 +134,31 @@ class Programa
         {
             return true;
         }
+
         return false;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static char LeerLetra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
         return (char)Console.Read();
     }
 }

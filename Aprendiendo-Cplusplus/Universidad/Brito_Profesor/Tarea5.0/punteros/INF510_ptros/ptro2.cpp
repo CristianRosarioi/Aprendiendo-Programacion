@@ -11,23 +11,20 @@
 
 */
 
-
 #include <iostream>
 
 using namespace std;
 
-void suma( float *psuma, float num1, float num2){
-
-   *psuma = num1 + num2;
+void suma(float *psuma, float num1, float num2) {
+    *psuma = num1 + num2;
 }
 
+int main(void) {
+    float x, y(1.23), z(2.34);
+    suma(&x, y, z);
+    cout << endl << "LA SUMA ES: " << x << endl;
 
-int main(void){
-
-   float  x, y(1.23), z(2.34);
-   suma(&x, y, z);
-   cout << endl << "LA SUMA ES: " << x << endl;
-   return 0;
+    return 0;
 }
 
 /*

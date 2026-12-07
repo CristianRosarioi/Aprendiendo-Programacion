@@ -6,43 +6,54 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         int opcion = 0;
         int cantidad = 0;
+
         // Arreglo para guardar las cantidades compradas
         int[] cantidades = { 0, 0, 0, 0, 0 };
+
         mostrarNegocio();
+
         do
         {
             mostrarMenu();
             Console.Write("\nSeleccione una opcion (0-5): ");
             opcion = int.Parse(LeerPalabra());
+
             // Validar la opcion
             while ((opcion < 0) || (opcion > 5))
             {
                 Console.Write("Opcion invalida. Seleccione del 0 al 5: ");
                 opcion = int.Parse(LeerPalabra());
             }
+
             if (opcion != 0)
             {
                 Console.WriteLine($"\nPerfume seleccionado: {obtenerPerfume(opcion)}");
                 Console.WriteLine($"Precio: RD$ {obtenerPrecio(opcion):F2}");
                 Console.Write("Cantidad que desea comprar: ");
                 cantidad = int.Parse(LeerPalabra());
+
                 // Validar la cantidad
                 while (cantidad <= 0)
                 {
                     Console.Write("Cantidad invalida. Introduzca una cantidad mayor que 0: ");
                     cantidad = int.Parse(LeerPalabra());
                 }
+
                 // Acumular las cantidades de cada perfume
                 cantidades[opcion - 1] += cantidad;
+
                 Console.WriteLine("\nProducto agregado a su pedido.");
                 Console.WriteLine("Puede seguir comprando o elegir 0 para finalizar.");
             }
         }
         while (opcion != 0);
+
         // Mostrar factura al finalizar
         mostrarFactura(cantidades);
+
         return 0;
     }
 
@@ -60,10 +71,12 @@ class Programa
         Console.WriteLine("+--------+------------------------------------------+------------+");
         Console.WriteLine($"| {"Opcion",-6} | {"Perfume",-40} | {"Precio RD$",10} |");
         Console.WriteLine("+--------+------------------------------------------+------------+");
+
         for (int i = 1; i <= 5; i++)
         {
             Console.WriteLine($"| {i,-6} | {obtenerPerfume(i),-40} | {obtenerPrecio(i),10:F2} |");
         }
+
         Console.WriteLine("+--------+------------------------------------------+------------+");
         Console.WriteLine("0. Finalizar compra");
     }
@@ -127,7 +140,9 @@ class Programa
     static double calcularITBIS(double subtotal)
     {
         double itbis = 0;
+
         itbis = subtotal * 0.18;
+
         return itbis;
     }
 
@@ -138,12 +153,14 @@ class Programa
         double totalGeneral = 0;
         double importe = 0;
         int totalUnidades = 0;
+
         Console.WriteLine("\n\n===============================================================");
         Console.WriteLine("                       ACCESORIOS MASHIAJ");
         Console.WriteLine("                         FACTURA DE COMPRA");
         Console.WriteLine("===============================================================");
         Console.WriteLine($"{"Perfume",-36}{"Cantidad",10}{"Precio",12}{"Importe",14}");
         Console.WriteLine("------------------------------------------------------------------------");
+
         // Recorrer los cinco perfumes
         for (int i = 0; i < 5; i++)
         {
@@ -151,15 +168,20 @@ class Programa
             if (cantidades[i] > 0)
             {
                 importe = cantidades[i] * obtenerPrecio(i + 1);
+
                 Console.WriteLine($"{obtenerPerfume(i + 1),-36}{cantidades[i],10}{obtenerPrecio(i + 1),12:F2}{importe,14:F2}");
+
                 subtotal += importe;
                 totalUnidades += cantidades[i];
             }
         }
+
         // Llamar la funcion que calcula el ITBIS
         itbis = calcularITBIS(subtotal);
+
         // Calcular el total general
         totalGeneral = subtotal + itbis;
+
         Console.WriteLine("------------------------------------------------------------------------");
         Console.WriteLine($"Total de unidades: {totalUnidades}");
         Console.WriteLine($"Subtotal: RD$ {subtotal:F2}");
@@ -172,11 +194,17 @@ class Programa
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

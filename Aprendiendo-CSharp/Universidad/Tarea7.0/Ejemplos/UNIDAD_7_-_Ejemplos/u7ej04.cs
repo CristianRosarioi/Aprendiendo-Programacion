@@ -14,10 +14,13 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         char continuar = '\0';
         Estudiante e = new();
         StreamWriter? dataFile = null;
+
         dataFile = Abrir_a("estud1.txt");
+
         do
         {
             Console.Write("Matricula: ");
@@ -33,28 +36,44 @@ class Programa
             Console.Read();
         }
         while ((continuar == 'S') || (continuar == 's'));
+
         dataFile?.Dispose();
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static char LeerLetra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
         return (char)Console.Read();
     }
     static StreamWriter? Abrir_a(string nombre)
     {
-        try { return new StreamWriter(nombre, true); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamWriter(nombre, true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 }

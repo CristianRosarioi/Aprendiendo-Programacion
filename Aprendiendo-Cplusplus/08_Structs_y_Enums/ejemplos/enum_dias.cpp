@@ -1,5 +1,6 @@
 // Ejemplo: enum con dias de la semana
 #include <iostream>
+
 using namespace std;
 
 enum Dia { LUNES, MARTES, MIERCOLES, JUEVES, VIERNES, SABADO, DOMINGO };
@@ -16,5 +17,6 @@ int main() {
     } else {
         cout << "Entre semana" << endl;
     }
+
     return 0;
 }

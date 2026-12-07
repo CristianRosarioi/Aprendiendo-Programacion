@@ -9,6 +9,7 @@ Cristian Rosario
 #include <iostream>
 #include <string>
 #include <iomanip>
+
 using namespace std;
 
 struct Factura {
@@ -22,7 +23,7 @@ struct Factura {
 
 Factura factura;
 
-int main () {
+int main() {
     cout << "Numero de factura: ";
     cin >> factura.factNumero;
     cin.ignore();

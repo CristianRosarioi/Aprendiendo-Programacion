@@ -8,8 +8,8 @@ Matricula: 100806653
 
 // Sucesion de Fibonacci
 
-
 #include <iostream>
+
 using namespace std;
 
 // Prototipo de la funcion

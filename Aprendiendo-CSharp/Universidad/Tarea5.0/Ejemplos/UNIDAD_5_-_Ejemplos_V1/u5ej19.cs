@@ -12,10 +12,13 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Triangulo tri1 = new Triangulo { baseNumero = 2.5, altura = 4.8 };
         Triangulo tri2 = new Triangulo { baseNumero = 6.3, altura = 9.2 };
+
         imprimeTriangulo(tri1);
         imprimeTriangulo(tri2);
+
         return 0;
     }
 

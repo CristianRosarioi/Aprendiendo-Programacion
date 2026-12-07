@@ -2,13 +2,11 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     const int TAMANO = 20;
     char nombre[TAMANO];
 
-    cout << "INTRODUZCA LOS SIGUIENTES DATOS"
-         << endl << endl;
+    cout << "INTRODUZCA LOS SIGUIENTES DATOS" << endl << endl;
     cout << "Nombre  : ";
     cin.getline(nombre, TAMANO);
 

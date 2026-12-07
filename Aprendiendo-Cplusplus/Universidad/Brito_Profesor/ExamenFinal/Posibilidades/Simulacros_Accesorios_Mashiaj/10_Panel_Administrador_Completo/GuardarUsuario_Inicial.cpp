@@ -1,13 +1,13 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+
 using namespace std;
 
 // Prototipo de la funcion
 void guardarUsuario(string Usuario, string Clave, string Perfil);
 
 int main() {
-
     string Usuario;
     string Clave;
     string Perfil;
@@ -43,11 +43,11 @@ int main() {
 
 // Funcion para guardar usuarios con su perfil
 void guardarUsuario(string Usuario, string Clave, string Perfil) {
-
     fstream archivo("usuarios.txt", ios::app);
 
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo usuarios.txt" << endl;
+
         return;
     }
 

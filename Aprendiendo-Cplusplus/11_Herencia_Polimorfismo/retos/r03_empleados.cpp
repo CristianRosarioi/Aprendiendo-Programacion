@@ -8,11 +8,13 @@ Pistas: cada clase hija necesita su constructor que llama al del padre. */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 // TODO: define Empleado, Asalariado y PorHora aqui
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

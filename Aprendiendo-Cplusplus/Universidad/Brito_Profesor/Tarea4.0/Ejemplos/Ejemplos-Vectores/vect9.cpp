@@ -9,7 +9,6 @@
 
 */
 
-
 /*#include <vector>
 #include <iostream>
 #include <conio>
@@ -129,7 +128,6 @@ Para que funcione correctamente en cualquier compilador moderno sin fallar al le
 
 Este código reemplaza la limpieza de pantalla por una secuencia ANSI estándar, corrige la lógica de entrada para que puedas llenar los tres vectores consecutivamente sin errores, y mantiene intactas todas tus operaciones de comparación de vectores:*/
 
-
 #include <vector>
 #include <iostream>
 #include <limits> // Necesario para limpiar cin de forma robusta
@@ -139,61 +137,79 @@ using namespace std;
 // Función auxiliar estándar para limpiar el flujo "cin" después de un fin de archivo (Ctrl+Z o Ctrl+D)
 void limpiarEntrada() {
     cin.clear(); // Restablece el estado de cin (quita el estado de error/EOF)
-    cin.ignore(numeric_limits<streamsize>::max(), '\n'); // Descarta todo el búfer restante hasta el salto de línea
+    cin.ignore(numeric_limits<streamsize>::max(),
+               '\n'); // Descarta todo el búfer restante hasta el salto de línea
 }
 
 int main(void) {
+
     // Reemplazo multiplataforma para limpiar la pantalla (Secuencia ANSI)
     cout << "\033[2J\033[1;1H";
 
-    vector<float> vec1, vec2, vec3;   
-    vector<float>::iterator iter1, iter2; 
+    vector<float> vec1, vec2, vec3;
+    vector<float>::iterator iter1, iter2;
     float real;
 
     // --- Llenado de vec1 ---
-    cout << "ENTRE VALORES REALES PARA VEC1. PARA TERMINAR (Ctrl+Z en Win o Ctrl+D en Linux + Enter):" << endl << endl;
+    cout
+        << "ENTRE VALORES REALES PARA VEC1. PARA TERMINAR (Ctrl+Z en Win o Ctrl+D en Linux + Enter):"
+        << endl
+        << endl;
+
     while (cin >> real) {
-        vec1.push_back(real); 
+        vec1.push_back(real);
     }
+
     limpiarEntrada(); // Limpieza indispensable para poder volver a usar cin
-  
+
     // --- Llenado de vec2 ---
-    cout << endl << "ENTRE VALORES REALES PARA VEC2. PARA TERMINAR (Ctrl+Z o Ctrl+D + Enter):" << endl << endl;
+    cout << endl
+         << "ENTRE VALORES REALES PARA VEC2. PARA TERMINAR (Ctrl+Z o Ctrl+D + Enter):" << endl
+         << endl;
+
     while (cin >> real) {
-        vec2.push_back(real); 
+        vec2.push_back(real);
     }
+
     limpiarEntrada();
-  
+
     // --- Llenado de vec3 ---
-    cout << endl << "ENTRE VALORES REALES PARA VEC3. PARA TERMINAR (Ctrl+Z o Ctrl+D + Enter):" << endl << endl;
+    cout << endl
+         << "ENTRE VALORES REALES PARA VEC3. PARA TERMINAR (Ctrl+Z o Ctrl+D + Enter):" << endl
+         << endl;
+
     while (cin >> real) {
-        vec3.push_back(real); 
+        vec3.push_back(real);
     }
-     
+
     // Limpiar pantalla antes de mostrar resultados
-    cout << "\033[2J\033[1;1H"; 
+    cout << "\033[2J\033[1;1H";
 
     // Imprimir vec1 (Usando iterador manual con while)
     cout << "Data en el vector vec1 es: " << endl;
-    iter1 = vec1.begin(); 
-    while (iter1 != vec1.end()) { 
-       cout << *iter1 << "  "; 
-       iter1++; 
+    iter1 = vec1.begin();
+
+    while (iter1 != vec1.end()) {
+        cout << *iter1 << "  ";
+        iter1++;
     }
 
     // Imprimir vec2 (Usando iterador manual con while)
     cout << endl << endl << "Data en el vector vec2 es: " << endl;
-    iter1 = vec2.begin(); 
-    while (iter1 != vec2.end()) { 
-       cout << *iter1 << "  "; 
-       iter1++; 
+    iter1 = vec2.begin();
+
+    while (iter1 != vec2.end()) {
+        cout << *iter1 << "  ";
+        iter1++;
     }
 
     // Imprimir vec3 (Usando iterador en ciclo for)
     cout << endl << endl << "Data en el vector vec3: " << endl;
+
     for (iter2 = vec3.begin(); iter2 != vec3.end(); iter2++) {
-         cout << *iter2 << " ";
+        cout << *iter2 << " ";
     }
+
     cout << "\n\n";
 
     // --- OPERACIONES DE COMPARACIÓN ---
@@ -223,7 +239,7 @@ int main(void) {
         cout << "vec2 es mayor o igual que vec1" << endl;
     else
         cout << "vec2 no es mayor o igual que vec1 " << endl;
-      
+
     if (vec1 <= vec2)
         cout << "vec1 es menor o igual que vec2 " << endl;
     else
@@ -242,4 +258,3 @@ int main(void) {
 
 Cuando ingresas datos en una lista mediante while(cin >> real), el ciclo solo se rompe cuando ocurre un error (por ejemplo, si envías el comando de fin de archivo Ctrl+Z / Ctrl+D o escribes una letra).
 Si no se limpia el flujo con cin.clear() e ignoras todo el resto de la línea con numeric_limits, los siguientes bloques while leerán el error remanente de inmediato y saltarán directamente al final del programa sin dejarte escribir datos en vec2 o vec3.*/
-

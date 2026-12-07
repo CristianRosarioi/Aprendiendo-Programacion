@@ -6,7 +6,9 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         int estacion = 3;
+
         if (estacion == 1)
         {
             Console.WriteLine("Primavera");
@@ -27,6 +29,7 @@ class Programa
         {
             Console.WriteLine("Parametro invalido.");
         }
+
         return 0;
     }
 

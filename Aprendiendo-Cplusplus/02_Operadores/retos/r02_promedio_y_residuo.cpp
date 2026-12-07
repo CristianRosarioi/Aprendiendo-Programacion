@@ -6,9 +6,11 @@ Escribe un programa que:
 Pistas: promedio = (n1 + n2 + n3) / 3.0;  residuo = n1 % n2; */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

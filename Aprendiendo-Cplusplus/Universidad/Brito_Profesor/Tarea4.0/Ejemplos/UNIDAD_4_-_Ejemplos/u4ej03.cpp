@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     string comida = "Guineito con Spaguetti";
     string::iterator vIte = comida.begin();
 

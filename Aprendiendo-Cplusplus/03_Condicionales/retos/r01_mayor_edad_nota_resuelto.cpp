@@ -1,4 +1,3 @@
-
 // Condicionales simples (if / else) y operadores de comparación
 
 /*Siguiente reto: Toma de decisiones (if / else) Modifiquemos este mismo programa para que analice los datos.
@@ -7,6 +6,7 @@ Si la persona tiene 18 años o más, imprime: Estado: Mayor de edad. Si no, impr
 Si su promedio es mayor o igual a 70.0, imprime: Condición académica: Aprobado. Si es menor, imprime: Condición académica: Reprobado..*/
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -40,12 +40,11 @@ int main() {
     cout << "\nFicha Universitaria Interactiva" << endl;
     cout << "Nombre: " << nombre << endl;
     cout << "Edad: " << edad << endl;
-    cout << "Promedio acumulado: " << promedio << endl; 
+    cout << "Promedio acumulado: " << promedio << endl;
     cout << "Edad en 5 anios: " << edad + 5 << endl;
 
     return 0;
 }
-
 
 /*cuatro reglas estrictas de sintaxis en C++:
 Sensibilidad a mayúsculas (case-sensitive): Las palabras reservadas en C++ van siempre en minúsculas: if, else, cout. Escribir If, Else o Cout genera un error de compilación.

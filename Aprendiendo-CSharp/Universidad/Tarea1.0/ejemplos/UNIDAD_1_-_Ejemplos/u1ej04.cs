@@ -6,10 +6,13 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         string nombre = "";
+
         Console.Write("Introduzca su nombre completo: ");
         nombre = (Console.ReadLine() ?? "");
         Console.WriteLine($"\n\nSu nombre completo es: {nombre}");
+
         return 0;
     }
 

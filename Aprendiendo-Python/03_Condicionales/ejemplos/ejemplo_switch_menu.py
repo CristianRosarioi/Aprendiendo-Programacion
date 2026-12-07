@@ -9,6 +9,7 @@ print("2. Ver horario")
 print("3. Salir")
 print("Elija una opcion: ", end="", flush=True)
 opcion = int(next(palabras))
+
 match opcion:
     case 1:
         print("Mostrando notas...")

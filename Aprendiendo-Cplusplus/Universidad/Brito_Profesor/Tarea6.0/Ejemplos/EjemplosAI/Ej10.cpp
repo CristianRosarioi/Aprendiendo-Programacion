@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 // Estructura
@@ -10,7 +11,6 @@ struct Estudiante {
 };
 
 int main() {
-
     Estudiante alumno;
 
     // Puntero a la estructura
@@ -35,11 +35,9 @@ int main() {
 
     // Verificar si aprobo
     if (ptr->nota >= 70) {
-
         cout << "Estado: Aprobado" << endl;
 
     } else {
-
         cout << "Estado: Reprobado" << endl;
     }
 

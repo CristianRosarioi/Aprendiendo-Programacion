@@ -18,10 +18,10 @@ Lee los datos del archivo ventas.txt.
 #include <iomanip>
 #include <string>
 #include <cstdlib>
+
 using namespace std;
 
 int main() {
-
     string usuario;
     string fecha;
     string linea;
@@ -47,6 +47,7 @@ int main() {
 
     if (!archivo.is_open()) {
         cout << "Error al abrir ventas.txt" << endl;
+
         return 0;
     }
 
@@ -68,8 +69,7 @@ int main() {
         if (linea.length() >= 84) {
 
             // Comparar el usuario y la fecha
-            if (linea.find(usuario + " (") == 12 &&
-                linea.substr(69, 10) == fecha) {
+            if (linea.find(usuario + " (") == 12 && linea.substr(69, 10) == fecha) {
 
                 // Obtener los datos de la venta
                 recibo = atoi(linea.substr(0, 12).c_str());
@@ -90,15 +90,11 @@ int main() {
 
     // Mostrar los resultados
     if (cantidadVentas > 0) {
+        cout << "\nCantidad de ventas: " << cantidadVentas << endl;
 
-        cout << "\nCantidad de ventas: "
-             << cantidadVentas << endl;
-
-        cout << "TOTAL VENDIDO: RD$ "
-             << totalVendido << endl;
+        cout << "TOTAL VENDIDO: RD$ " << totalVendido << endl;
 
     } else {
-
         cout << "\nNo se encontraron ventas de este usuario"
              << " en esa fecha." << endl;
     }

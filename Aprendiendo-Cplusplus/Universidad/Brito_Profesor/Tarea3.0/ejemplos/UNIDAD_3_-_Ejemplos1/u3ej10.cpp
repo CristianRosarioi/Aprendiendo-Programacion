@@ -2,15 +2,13 @@
 
 using namespace std;
 
-struct Perro
-{
+struct Perro {
     string nombre;
     unsigned short edad;
     string raza;
 };
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     Perro miPerro;
 
     cout << "Nombre : ";

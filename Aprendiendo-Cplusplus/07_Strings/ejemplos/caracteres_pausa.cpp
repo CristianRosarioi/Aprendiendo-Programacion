@@ -2,15 +2,12 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     const int TAMANO = 20;
     char nombre[TAMANO];
     char pausa;
 
-    cout << "INICIO DE CAPTURA DE DATOS"
-         << endl << endl
-         << "Pulse enter para comenzar";
+    cout << "INICIO DE CAPTURA DE DATOS" << endl << endl << "Pulse enter para comenzar";
     cin.get(pausa);
 
     cout << "\n\nNombre  : ";

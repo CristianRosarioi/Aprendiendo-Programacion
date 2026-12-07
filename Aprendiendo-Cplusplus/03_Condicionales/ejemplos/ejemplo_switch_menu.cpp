@@ -1,5 +1,6 @@
 // Ejemplo: menu con switch
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -24,5 +25,6 @@ int main() {
         default:
             cout << "Opcion invalida" << endl;
     }
+
     return 0;
 }

@@ -11,6 +11,7 @@ Escribe un programa que:
    - La letra correspondiente (A, B, C o F) segun ese promedio. */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -28,6 +29,7 @@ int main() {
     promedio = suma / TOTAL;
 
     cout << "\n--- Notas del semestre ---" << endl;
+
     for (int i = 0; i < TOTAL; i++) {
         cout << "Materia " << i + 1 << ": " << notas[i] << endl;
     }
@@ -35,6 +37,7 @@ int main() {
     cout << "Promedio final: " << promedio << endl;
 
     char letra;
+
     if (promedio >= 90) {
         letra = 'A';
     } else if (promedio >= 80) {

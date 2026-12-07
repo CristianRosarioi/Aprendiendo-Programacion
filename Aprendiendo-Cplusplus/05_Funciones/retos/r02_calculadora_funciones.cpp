@@ -8,11 +8,13 @@ Escribe un programa con funciones:
 Pistas: en main: cout << "Suma: " << sumar(x, y) << endl; */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: escribe las 4 funciones aqui
 
 int main() {
+
     // TODO: pide x e y y muestra el resultado de cada operacion
 
     return 0;

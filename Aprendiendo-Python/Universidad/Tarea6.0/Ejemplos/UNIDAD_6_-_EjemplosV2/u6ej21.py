@@ -4,9 +4,11 @@ def main():
     vocal = 'A'
     ptrChr = letra
     ptrChr[0] = 'Z'
+
     # Correcto!
     # Un puntero constante no puede cambiar de destino.
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

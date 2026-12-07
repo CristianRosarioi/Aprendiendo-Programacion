@@ -3,7 +3,6 @@
 #include <iostream>
 #include <fstream>
 
-
 void guardarCliente(string nombreCliente, string telefonoCliente) {
 
     // Abrir el archivo cliente.txt en modo agregar
@@ -12,6 +11,7 @@ void guardarCliente(string nombreCliente, string telefonoCliente) {
     // Validar que el archivo se haya abierto
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo cliente.txt" << endl;
+
         return;
     }
 

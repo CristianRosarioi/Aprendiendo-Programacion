@@ -1,12 +1,12 @@
 #include <iostream>
 #include <iomanip>
+
 using namespace std;
 
 // Prototipo
 double calcularPromedio(double *notas, int cantidad);
 
 int main() {
-
     int cantidad;
     double promedio;
 
@@ -25,7 +25,6 @@ int main() {
 
     // Registrar las notas
     for (int i = 0; i < cantidad; i++) {
-
         cout << "Introduzca la nota " << i + 1 << ": ";
         cin >> notas[i];
     }
@@ -47,11 +46,9 @@ int main() {
 
 // Funcion que calcula el promedio
 double calcularPromedio(double *notas, int cantidad) {
-
     double suma = 0;
 
     for (int i = 0; i < cantidad; i++) {
-
         suma += notas[i];
     }
 

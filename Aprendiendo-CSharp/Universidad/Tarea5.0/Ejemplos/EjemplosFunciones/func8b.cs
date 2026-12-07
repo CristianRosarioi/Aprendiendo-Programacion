@@ -12,7 +12,8 @@ static void Uso()
 
 static void F1()
 {
-    if (!Console.IsOutputRedirected) Console.Clear();
+    if (!Console.IsOutputRedirected)
+        Console.Clear();
 }
 
 static void F2()

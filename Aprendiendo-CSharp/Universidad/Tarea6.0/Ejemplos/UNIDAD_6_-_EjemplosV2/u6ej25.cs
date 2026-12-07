@@ -6,6 +6,7 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         const int SIZE = 5;
         int[] numeros = { 31, 19, 14, 74, 9 };
         int[] numerosPtr = numeros;
@@ -13,9 +14,11 @@ class Programa
         int indicePunteroA = 1;
         int[] punteroB = numerosPtr;
         int indicePunteroB = 4;
+
         Console.WriteLine($"Direccion punteroA: numeros[{indicePunteroA}]");
         Console.WriteLine($"Direccion punteroB: numeros[{indicePunteroB}]");
         Console.WriteLine();
+
         if (indicePunteroA > indicePunteroB)
         {
             Console.Write("punteroA es MAYOR que punteroB");
@@ -28,7 +31,9 @@ class Programa
         {
             Console.Write("punteroA es MENOR que punteroB");
         }
+
         Console.WriteLine();
+
         return 0;
     }
 

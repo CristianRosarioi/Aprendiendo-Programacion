@@ -55,7 +55,7 @@ int main(void){
 
   return 0;
 }
-*/ 
+*/
 
 /*El código de C++ que presentas tiene tres errores principales que impedirán que compile en entornos modernos: el uso de la biblioteca obsoleta e incorrecta <conio>, la falta de la extensión .h en caso de que se use (aunque no se debe usar), y un error crítico de invalidación de iteradores tras la inserción (v1.insert).
 Aquí tienes la explicación detallada de los problemas y la versión corregida.
@@ -74,16 +74,20 @@ Aquí tienes la explicación detallada de los problemas y la versión corregida.
 using namespace std;
 
 int main(void) {
+
     // Reemplazo estándar y multiplataforma para "limpiar" la pantalla mediante secuencias de escape ANSI
-    cout << "\033[2J\033[1;1H"; 
-    
+    cout << "\033[2J\033[1;1H";
+
     vector<float> v1;
     vector<float>::iterator iter1, iter2;
     float real;
 
-    cout << endl << "ENTRE VALORES REALES. PARA TERMINAR (Presione Ctrl+Z en Windows o Ctrl+D en Linux/Mac + Enter):" 
-         << endl << endl;
-         
+    cout
+        << endl
+        << "ENTRE VALORES REALES. PARA TERMINAR (Presione Ctrl+Z en Windows o Ctrl+D en Linux/Mac + Enter):"
+        << endl
+        << endl;
+
     while (cin >> real) {
         v1.push_back(real);
     }
@@ -91,6 +95,7 @@ int main(void) {
     // Mostrando el contenido inicial del vector
     cout << endl << endl << "El contenido actual del vector es: ";
     iter1 = v1.begin();
+
     while (iter1 != v1.end()) {
         cout << *iter1 << "  ";
         iter1++;
@@ -98,10 +103,11 @@ int main(void) {
 
     // INSERCIÓN SEGURA: Verificamos que el vector tenga al menos 2 elementos para avanzar el iterador
     iter2 = v1.begin();
+
     if (v1.size() >= 2) {
         iter2 = iter2 + 2; // Apunta a la tercera posición de v1
     } else {
-        iter2 = v1.end();  // Si hay menos de 2, inserta al final
+        iter2 = v1.end(); // Si hay menos de 2, inserta al final
     }
 
     // Al insertar, el método retorna un NUEVO iterador válido apuntando al elemento insertado
@@ -116,9 +122,9 @@ int main(void) {
     }
 
     cout << endl;
+
     return 0;
 }
-
 
 /*
 Cambios Clave:
@@ -126,4 +132,3 @@ Cambios Clave:
 • Limpieza de pantalla: Se eliminó <conio> y se usó "\033[2J\033[1;1H", que limpia la terminal de forma nativa en sistemas modernos.
 • Control de flujo: Se añadió un if (v1.size() >= 2) para evitar que el programa falle si introduces solo 0 o 1 número.
 • Fin de datos: En sistemas modernos, terminar la consola (cin) suele requerir un solo Ctrl+Z (Windows) o Ctrl+D (Unix) seguido de la tecla Enter.*/
-

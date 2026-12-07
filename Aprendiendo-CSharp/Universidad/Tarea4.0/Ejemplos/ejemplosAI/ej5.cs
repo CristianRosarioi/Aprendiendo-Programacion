@@ -15,12 +15,15 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         List<Estudiante> estudiantes = new();
         Estudiante estudiante = new();
         const int CANTIDAD = 3;
         int i = 0;
         int posicionMayor = 0;
+
         i = 0;
+
         while (i < CANTIDAD)
         {
             Console.WriteLine($"\nEstudiante {i + 1}");
@@ -32,32 +35,46 @@ class Programa
             estudiante.nota = double.Parse(LeerPalabra());
             Console.Read();
             estudiantes.Add(estudiante.Copiar());
+
             i++;
         }
+
         Console.WriteLine("\nMatricula | Nombre | Nota");
+
         i = 0;
+
         while (i < estudiantes.Count)
         {
             Console.WriteLine($"{estudiantes[i].matricula} | {estudiantes[i].nombre} | {estudiantes[i].nota:g6}");
+
             if (estudiantes[i].nota > estudiantes[posicionMayor].nota)
             {
                 posicionMayor = i;
             }
+
             i++;
         }
+
         Console.WriteLine("\nEstudiante con la nota mayor:");
         Console.WriteLine($"{estudiantes[posicionMayor].nombre}");
         Console.WriteLine($"Nota: {estudiantes[posicionMayor].nota:g6}");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

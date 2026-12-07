@@ -8,9 +8,9 @@ Matricula: 100806653
 
 // Calculadora con argumentos de linea de comandos
 
-
 #include <iostream>
 #include <cstdlib>
+
 using namespace std;
 
 // Prototipos de las funciones
@@ -19,16 +19,15 @@ double restar(double a, double b);
 double multiplicar(double a, double b);
 double dividir(double a, double b);
 
-int main(int argc, char* argv[]) {
-
+int main(int argc, char *argv[]) {
     double numero1, numero2;
     double resultado;
     char operacion;
 
     // Verificar cantidad de argumentos
     if (argc != 4) {
-        cout << "Uso: calculadora numero1 operacion numero2"
-             << endl;
+        cout << "Uso: calculadora numero1 operacion numero2" << endl;
+
         return 1;
     }
 
@@ -39,7 +38,6 @@ int main(int argc, char* argv[]) {
 
     // Seleccionar la operacion
     switch (operacion) {
-
         case '+':
             resultado = sumar(numero1, numero2);
             break;
@@ -55,6 +53,7 @@ int main(int argc, char* argv[]) {
         case '/':
             if (numero2 == 0) {
                 cout << "Error: division entre cero." << endl;
+
                 return 1;
             }
 
@@ -63,6 +62,7 @@ int main(int argc, char* argv[]) {
 
         default:
             cout << "Operacion no valida." << endl;
+
             return 1;
     }
 

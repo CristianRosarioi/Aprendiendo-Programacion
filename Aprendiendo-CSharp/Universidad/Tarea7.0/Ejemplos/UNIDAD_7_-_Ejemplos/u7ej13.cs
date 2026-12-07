@@ -16,20 +16,28 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         InventoryItem record = new();
+
         // Define la estructura para almacenar el registro
         // Abre el archivo de solo lectura y modo binario
         FileStream? inventory = null;
+
         inventory = AbrirBinario("invent.dat", "r");
+
         bool fininventory = false;
+
         // Leemos y mostramos los registros
         // Leemos el 1er record
         InventoryItem? registroLeido0 = LeerInventoryItem(inventory);
+
         fininventory = registroLeido0 == null;
+
         if (registroLeido0 != null)
         {
             record = registroLeido0;
         }
+
         // Mientras no encontremos el fin del archivo
         // iteramos con un ciclo while desplegando y leyendo
         // el contenido del archivo
@@ -42,14 +50,18 @@ class Programa
             Console.Write("Precio     : ");
             Console.WriteLine($"{record.price:g6}\n");
             InventoryItem? registroLeido1 = LeerInventoryItem(inventory);
+
             fininventory = registroLeido1 == null;
+
             if (registroLeido1 != null)
             {
                 record = registroLeido1;
             }
         }
+
         // Cerrar el archivo
         inventory?.Dispose();
+
         return 0;
     }
 
@@ -59,21 +71,29 @@ class Programa
         {
             FileMode apertura = modo == "a" ? FileMode.Append : modo == "w" ? FileMode.Create : FileMode.Open;
             FileAccess acceso = modo == "r" ? FileAccess.Read : modo == "r+" ? FileAccess.ReadWrite : FileAccess.Write;
+
             return new FileStream(nombre, apertura, acceso);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
     static InventoryItem? LeerInventoryItem(FileStream? archivo)
     {
         byte[] bloque = new byte[48];
+
         if (archivo == null || archivo.ReadAtLeast(bloque, 48, false) != 48)
         {
             return null;
         }
+
         var dato = new InventoryItem();
+
         dato.desc = System.Text.Encoding.UTF8.GetString(bloque, 0, 31).Split('\0')[0];
         dato.qty = BitConverter.ToInt32(bloque, 32);
         dato.price = BitConverter.ToDouble(bloque, 40);
+
         return dato;
     }
 

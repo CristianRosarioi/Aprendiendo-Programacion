@@ -6,13 +6,18 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         char letra = (char)(65);
+
         while (letra < 91)
         {
             Console.Write($"{letra} ");
+
             letra++;
         }
+
         Console.WriteLine();
+
         return 0;
     }
 

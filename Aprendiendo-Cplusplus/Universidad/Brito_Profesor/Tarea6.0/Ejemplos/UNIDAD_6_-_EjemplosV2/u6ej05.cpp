@@ -1,4 +1,5 @@
 #include <iostream>
+
 using namespace std;
 
 /*
@@ -16,29 +17,26 @@ using namespace std;
 void leeNumero(int *);
 void duplicaValor(int *);
 
-int main()
-{
-	int numero;
+int main() {
+    int numero;
 
-	//Llama a leeNumero y pasa la direccion de memoria de numero
-	leeNumero(&numero);
+    //Llama a leeNumero y pasa la direccion de memoria de numero
+    leeNumero(&numero);
 
-	//Llama a duplicaValor y pasa la direccion de memoria de numero
-	duplicaValor(&numero);
+    //Llama a duplicaValor y pasa la direccion de memoria de numero
+    duplicaValor(&numero);
 
-	//Despliega el valor en numero
-	cout << "Ese valor duplicado es " << numero << endl;
+    //Despliega el valor en numero
+    cout << "Ese valor duplicado es " << numero << endl;
 
-	return 0;
+    return 0;
 }
 
-void leeNumero(int *input)
-{
-	cout << "Entre un numero entero: ";
-	cin >> *input;
+void leeNumero(int *input) {
+    cout << "Entre un numero entero: ";
+    cin >> *input;
 }
 
-void duplicaValor(int *val)
-{
-	*val *= 2;
+void duplicaValor(int *val) {
+    *val *= 2;
 }

@@ -8,28 +8,40 @@ y operaciones representables. Las cadenas UTF-8 se recorren por bytes;
 acentos, enie y otros caracteres Unicode necesitan otro tratamiento.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
-    int cantidad; // Numero de notas que se leeran.
+    int cantidad;                    // Numero de notas que se leeran.
     int suma = 0, seleccionadas = 0; // Acumulador y contador empiezan en 0.
-    cout << "Cantidad positiva de notas: "; cin >> cantidad;
+    cout << "Cantidad positiva de notas: ";
+    cin >> cantidad;
+
     while (cantidad <= 0) {
-        cout << "Debe ser positiva. Otra cantidad: "; cin >> cantidad;
+        cout << "Debe ser positiva. Otra cantidad: ";
+        cin >> cantidad;
     }
+
     for (int i = 0; i < cantidad; i++) {
         int nota; // Nota de esta iteracion (se supone entre 0 y 100).
-        cout << "Nota: "; cin >> nota;
+        cout << "Nota: ";
+        cin >> nota;
+
         if (nota >= 70) { // Solo las aprobadas.
-            suma += nota; seleccionadas++;
+            suma += nota;
+            seleccionadas++;
         }
     }
+
     if (seleccionadas == 0) {
         cout << "No hay notas seleccionadas; no existe promedio." << endl;
     } else {
+
         // Convertir antes de / evita perder decimales por division entera.
         double promedio = static_cast<double>(suma) / seleccionadas;
+
         cout << "Promedio: " << promedio << endl;
     }
+
     return 0;
 }

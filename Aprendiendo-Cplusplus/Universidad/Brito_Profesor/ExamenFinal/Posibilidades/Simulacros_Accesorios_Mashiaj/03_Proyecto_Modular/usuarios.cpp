@@ -7,7 +7,6 @@ string usuarioActivo;
 string perfilActivo;
 
 bool validarUsuario() {
-
     string Usuario;
     string Clave;
     string usuarioGuardado;
@@ -25,6 +24,7 @@ bool validarUsuario() {
 
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo usuarios.txt" << endl;
+
         return false;
     }
 
@@ -33,7 +33,6 @@ bool validarUsuario() {
 
         // Ignorar las lineas vacias entre registros
         if (usuarioGuardado != "") {
-
             if (!getline(archivo, claveGuardada)) {
                 break;
             }
@@ -48,15 +47,14 @@ bool validarUsuario() {
             }
 
             // Comprobar que el usuario y su clave coincidan
-            if (Usuario == usuarioGuardado &&
-                Clave == claveGuardada) {
-
+            if (Usuario == usuarioGuardado && Clave == claveGuardada) {
                 usuarioActivo = usuarioGuardado;
                 perfilActivo = perfilGuardado;
 
                 archivo.close();
 
                 cout << "\nAcceso exitoso." << endl;
+
                 return true;
             }
         }
@@ -64,8 +62,7 @@ bool validarUsuario() {
 
     archivo.close();
 
-    cout << "\nUsuario o clave incorrectos. Acceso denegado."
-         << endl;
+    cout << "\nUsuario o clave incorrectos. Acceso denegado." << endl;
 
     return false;
 }

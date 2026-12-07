@@ -9,6 +9,7 @@ Matricula: 100806653
 #include <iostream>
 #include <vector>
 #include <iomanip>
+
 using namespace std;
 
 int main() {
@@ -63,8 +64,7 @@ int main() {
     cout << "-----------------------------" << endl;
 
     for (i = 0; i < CANTIDAD; i++) {
-        cout << empId.at(i) << "        | "
-             << salarioBruto.at(i) << endl;
+        cout << empId.at(i) << "        | " << salarioBruto.at(i) << endl;
     }
 
     return 0;

@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
 int main() {
@@ -8,6 +9,7 @@ int main() {
 
     // 1. Asigno un valor a la variable
     numero = 25;
+
     // 2. Le paso la variable a push_back para que la agregue al vector
     edades.push_back(numero); // Ahora edades = [25]
 
@@ -16,8 +18,7 @@ int main() {
     edades.push_back(numero); // Ahora edades = [25, 30]
 
     // También puedes pasar el valor directo sin usar la variable:
-    edades.push_back(18);     // Ahora edades = [25, 30, 18]
+    edades.push_back(18); // Ahora edades = [25, 30, 18]
 
     return 0;
 }
-

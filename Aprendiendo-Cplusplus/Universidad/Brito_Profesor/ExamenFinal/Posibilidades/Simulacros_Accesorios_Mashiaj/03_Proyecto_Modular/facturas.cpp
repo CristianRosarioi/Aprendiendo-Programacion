@@ -6,10 +6,8 @@
 #include <iomanip>
 #include <fstream>
 
-
 void mostrarFactura(int cantidades[], string nombreCliente, string telefonoCliente,
                     int numeroRecibo, string fecha) {
-
     double subtotal = 0;
     double itbis;
     double totalGeneral;
@@ -35,10 +33,7 @@ void mostrarFactura(int cantidades[], string nombreCliente, string telefonoClien
 
     cout << fixed << setprecision(2);
 
-    cout << left
-         << setw(36) << "Perfume"
-         << right << setw(10) << "Cantidad"
-         << setw(12) << "Precio"
+    cout << left << setw(36) << "Perfume" << right << setw(10) << "Cantidad" << setw(12) << "Precio"
          << setw(14) << "Importe" << endl;
 
     cout << "------------------------------------------------------------------------" << endl;
@@ -48,13 +43,10 @@ void mostrarFactura(int cantidades[], string nombreCliente, string telefonoClien
 
         // Mostrar solamente los perfumes comprados
         if (cantidades[i] > 0) {
-
             importe = cantidades[i] * obtenerPrecio(i + 1);
 
-            cout << left << setw(36) << obtenerPerfume(i + 1)
-                 << right << setw(10) << cantidades[i]
-                 << setw(12) << obtenerPrecio(i + 1)
-                 << setw(14) << importe << endl;
+            cout << left << setw(36) << obtenerPerfume(i + 1) << right << setw(10) << cantidades[i]
+                 << setw(12) << obtenerPrecio(i + 1) << setw(14) << importe << endl;
 
             subtotal += importe;
             totalUnidades += cantidades[i];
@@ -77,8 +69,8 @@ void mostrarFactura(int cantidades[], string nombreCliente, string telefonoClien
     cout << "Gracias por comprar en Accesorios Mashiaj." << endl;
 }
 
-void guardarRecibo(int cantidades[], string nombreCliente, string telefonoCliente,
-                   int numeroRecibo, string fecha) {
+void guardarRecibo(int cantidades[], string nombreCliente, string telefonoCliente, int numeroRecibo,
+                   string fecha) {
 
     // Abrir el archivo en modo salida
     fstream archivo("recibo.txt", ios::out);
@@ -86,6 +78,7 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
     // Validar que el archivo se haya abierto
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo recibo.txt" << endl;
+
         return;
     }
 
@@ -115,11 +108,8 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 
     archivo << fixed << setprecision(2);
 
-    archivo << left
-            << setw(36) << "Perfume"
-            << right << setw(10) << "Cantidad"
-            << setw(12) << "Precio"
-            << setw(14) << "Importe" << endl;
+    archivo << left << setw(36) << "Perfume" << right << setw(10) << "Cantidad" << setw(12)
+            << "Precio" << setw(14) << "Importe" << endl;
 
     archivo << "------------------------------------------------------------------------" << endl;
 
@@ -128,13 +118,11 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 
         // Mostrar solamente los perfumes comprados
         if (cantidades[i] > 0) {
-
             importe = cantidades[i] * obtenerPrecio(i + 1);
 
-            archivo << left << setw(36) << obtenerPerfume(i + 1)
-                    << right << setw(10) << cantidades[i]
-                    << setw(12) << obtenerPrecio(i + 1)
-                    << setw(14) << importe << endl;
+            archivo << left << setw(36) << obtenerPerfume(i + 1) << right << setw(10)
+                    << cantidades[i] << setw(12) << obtenerPrecio(i + 1) << setw(14) << importe
+                    << endl;
 
             subtotal += importe;
             totalUnidades += cantidades[i];

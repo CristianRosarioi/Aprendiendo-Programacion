@@ -6,6 +6,7 @@ Escribe un programa con funciones:
 Pistas: prototipa primero o define las funciones antes de main. */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: escribe la funcion area(...) aqui
@@ -13,6 +14,7 @@ using namespace std;
 // TODO: escribe la funcion perimetro(...) aqui
 
 int main() {
+
     // TODO: pide los datos, llama a las funciones y muestra el resultado
 
     return 0;

@@ -12,6 +12,7 @@ float promedio = float.Parse(Console.ReadLine()!, CultureInfo.InvariantCulture);
 Console.WriteLine("\n Ficha Universitaria Interactiva");
 Console.WriteLine("Nombre: " + nombre);
 Console.WriteLine("Edad: " + edad);
+
 // G6 se aproxima a los seis dígitos significativos que imprime cout por defecto.
 Console.WriteLine("Promedio acumulado: " + promedio.ToString("G6", CultureInfo.InvariantCulture));
 Console.WriteLine("Edad en 5 años: " + (edad + 5));

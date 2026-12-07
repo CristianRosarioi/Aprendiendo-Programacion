@@ -3,8 +3,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     /*************************************************************
      * Tres tipos de arreglos para ser vistos en esta asignatura *
      *
@@ -17,8 +16,7 @@ int main(int argc, char** argv)
     int numeros[SIZE] = {34, 23, 33, 66, 45};
     int sum = 0;
 
-    for (int i = 0; i < SIZE; i++)
-    {
+    for (int i = 0; i < SIZE; i++) {
         sum += numeros[i];
     }
 

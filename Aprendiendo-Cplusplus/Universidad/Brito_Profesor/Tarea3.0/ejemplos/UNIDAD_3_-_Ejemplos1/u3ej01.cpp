@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     string una = "Lo unico que no cambia es el cambio.";
     string msj = "Vive como si fueras a morir manana, ";
     msj += "aprende como si fueras a vivir para siempre.";
@@ -16,8 +15,7 @@ int main(int argc, char** argv)
     cout << "retorna | size   -> msj.size()    : " << msj.size() << endl;
     cout << "retorna | data   -> msj.data()    : " << msj.data() << endl;
     cout << "retorna | c_str  -> msj.c_str()   : " << msj.c_str() << endl;
-    cout << "retorna | find   -> msj.find(char, int): "
-         << msj.find('z') << endl;
+    cout << "retorna | find   -> msj.find(char, int): " << msj.find('z') << endl;
 
     cout << "msj.push_back('Z'); \n";
     msj.push_back('Z');

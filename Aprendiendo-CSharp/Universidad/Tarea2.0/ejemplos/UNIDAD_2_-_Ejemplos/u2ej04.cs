@@ -6,8 +6,10 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         int velocidad = 3700;
         string mensaje = "";
+
         if ((velocidad >= 0) && (velocidad < 300))
         {
             mensaje = "Es un Automovil";
@@ -28,7 +30,9 @@ class Programa
         {
             mensaje = "Waooo! es Superman!!";
         }
+
         Console.WriteLine($"{mensaje}");
+
         return 0;
     }
 

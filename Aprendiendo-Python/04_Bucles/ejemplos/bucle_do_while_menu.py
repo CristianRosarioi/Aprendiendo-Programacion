@@ -11,8 +11,11 @@ while True:
     print("3. Salir")
     print("Opcion: ", end="", flush=True)
     opcion = int(next(palabras))
+
     if opcion == 3:
         break
+
     if opcion < 1 or opcion > 3:
         print("Opcion invalida, intente de nuevo.")
+
 print("Hasta luego")

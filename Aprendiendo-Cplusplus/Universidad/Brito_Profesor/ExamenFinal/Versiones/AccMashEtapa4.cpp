@@ -1,4 +1,3 @@
-
 /*
 Universidad Autónoma de Santo Domingo UASD
 Centro UASD San Pedro, Escuela de informatica 5100-29
@@ -10,6 +9,7 @@ Matricula: 100806653
 #include <iostream>
 #include <iomanip>
 #include <fstream>
+
 using namespace std;
 
 // Prototipos de las funciones
@@ -23,7 +23,6 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 void guardarCliente(string nombreCliente, string telefonoCliente);
 
 int main() {
-
     int opcion;
     int cantidad;
 
@@ -49,12 +48,9 @@ int main() {
         }
 
         if (opcion != 0) {
+            cout << "\nPerfume seleccionado: " << obtenerPerfume(opcion) << endl;
 
-            cout << "\nPerfume seleccionado: "
-                 << obtenerPerfume(opcion) << endl;
-
-            cout << "Precio: RD$ "
-                 << obtenerPrecio(opcion) << endl;
+            cout << "Precio: RD$ " << obtenerPrecio(opcion) << endl;
 
             cout << "Cantidad que desea comprar: ";
             cin >> cantidad;
@@ -69,8 +65,7 @@ int main() {
             cantidades[opcion - 1] += cantidad;
 
             cout << "\nProducto agregado a su pedido." << endl;
-            cout << "Puede seguir comprando o elegir 0 para finalizar."
-                 << endl;
+            cout << "Puede seguir comprando o elegir 0 para finalizar." << endl;
         }
 
     } while (opcion != 0);
@@ -98,7 +93,6 @@ int main() {
 
 // Funcion que muestra los datos del negocio
 void mostrarNegocio() {
-
     cout << "===============================================================" << endl;
     cout << "                       ACCESORIOS MASHIAJ" << endl;
     cout << "                     Tu perfumeria preferida" << endl;
@@ -107,7 +101,6 @@ void mostrarNegocio() {
 
 // Funcion que muestra el menu
 void mostrarMenu() {
-
     cout << fixed << setprecision(2);
 
     cout << "\n                      MENU DE PERFUMES\n" << endl;
@@ -122,11 +115,8 @@ void mostrarMenu() {
     cout << "+--------+------------------------------------------+------------+" << endl;
 
     for (int i = 1; i <= 5; i++) {
-
-        cout << "| " << left << setw(6) << i
-             << " | " << setw(40) << obtenerPerfume(i)
-             << " | " << right << setw(10) << obtenerPrecio(i)
-             << " |" << endl;
+        cout << "| " << left << setw(6) << i << " | " << setw(40) << obtenerPerfume(i) << " | "
+             << right << setw(10) << obtenerPrecio(i) << " |" << endl;
     }
 
     cout << "+--------+------------------------------------------+------------+" << endl;
@@ -135,9 +125,7 @@ void mostrarMenu() {
 
 // Funcion que devuelve el nombre del perfume
 string obtenerPerfume(int opcion) {
-
     switch (opcion) {
-
         case 1:
             return "One Million 3.4 oz";
 
@@ -160,9 +148,7 @@ string obtenerPerfume(int opcion) {
 
 // Funcion que devuelve el precio
 double obtenerPrecio(int opcion) {
-
     switch (opcion) {
-
         case 1:
             return 5000.00;
 
@@ -185,7 +171,6 @@ double obtenerPrecio(int opcion) {
 
 // Funcion que calcula el ITBIS
 double calcularITBIS(double subtotal) {
-
     double itbis;
 
     itbis = subtotal * 0.18;
@@ -195,7 +180,6 @@ double calcularITBIS(double subtotal) {
 
 // Funcion que genera la factura
 void mostrarFactura(int cantidades[]) {
-
     double subtotal = 0;
     double itbis;
     double totalGeneral;
@@ -210,10 +194,7 @@ void mostrarFactura(int cantidades[]) {
 
     cout << fixed << setprecision(2);
 
-    cout << left
-         << setw(36) << "Perfume"
-         << right << setw(10) << "Cantidad"
-         << setw(12) << "Precio"
+    cout << left << setw(36) << "Perfume" << right << setw(10) << "Cantidad" << setw(12) << "Precio"
          << setw(14) << "Importe" << endl;
 
     cout << "------------------------------------------------------------------------" << endl;
@@ -223,13 +204,10 @@ void mostrarFactura(int cantidades[]) {
 
         // Mostrar solamente los perfumes comprados
         if (cantidades[i] > 0) {
-
             importe = cantidades[i] * obtenerPrecio(i + 1);
 
-            cout << left << setw(36) << obtenerPerfume(i + 1)
-                 << right << setw(10) << cantidades[i]
-                 << setw(12) << obtenerPrecio(i + 1)
-                 << setw(14) << importe << endl;
+            cout << left << setw(36) << obtenerPerfume(i + 1) << right << setw(10) << cantidades[i]
+                 << setw(12) << obtenerPrecio(i + 1) << setw(14) << importe << endl;
 
             subtotal += importe;
 
@@ -267,6 +245,7 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
     // Validar que el archivo se haya abierto
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo recibo.txt" << endl;
+
         return;
     }
 
@@ -290,11 +269,8 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 
     archivo << fixed << setprecision(2);
 
-    archivo << left
-            << setw(36) << "Perfume"
-            << right << setw(10) << "Cantidad"
-            << setw(12) << "Precio"
-            << setw(14) << "Importe" << endl;
+    archivo << left << setw(36) << "Perfume" << right << setw(10) << "Cantidad" << setw(12)
+            << "Precio" << setw(14) << "Importe" << endl;
 
     archivo << "------------------------------------------------------------------------" << endl;
 
@@ -303,13 +279,11 @@ void guardarRecibo(int cantidades[], string nombreCliente, string telefonoClient
 
         // Mostrar solamente los perfumes comprados
         if (cantidades[i] > 0) {
-
             importe = cantidades[i] * obtenerPrecio(i + 1);
 
-            archivo << left << setw(36) << obtenerPerfume(i + 1)
-                    << right << setw(10) << cantidades[i]
-                    << setw(12) << obtenerPrecio(i + 1)
-                    << setw(14) << importe << endl;
+            archivo << left << setw(36) << obtenerPerfume(i + 1) << right << setw(10)
+                    << cantidades[i] << setw(12) << obtenerPrecio(i + 1) << setw(14) << importe
+                    << endl;
 
             subtotal += importe;
 
@@ -352,6 +326,7 @@ void guardarCliente(string nombreCliente, string telefonoCliente) {
     // Validar que el archivo se haya abierto
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo cliente.txt" << endl;
+
         return;
     }
 

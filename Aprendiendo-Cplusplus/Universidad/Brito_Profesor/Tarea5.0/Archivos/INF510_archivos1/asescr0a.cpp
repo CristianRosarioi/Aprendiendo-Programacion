@@ -10,15 +10,16 @@
 */
 
 #include <fstream>
+
 using namespace std;
 
-int main(void){
+int main(void) {
+    fstream escribir("arch1.dat", ios::app | ios::noreplace);
+    escribir << "\nEscritura de archivo de texto\n";
+    escribir.close();
 
-    fstream escribir("arch1.dat",  ios::app | ios::noreplace );
-    escribir << "\nEscritura de archivo de texto\n"; 
-    escribir.close();    
-   return 0;
-} 
+    return 0;
+}
 
 /*
     NOTA: Cada vez que corro asescr0a se agrega un registro

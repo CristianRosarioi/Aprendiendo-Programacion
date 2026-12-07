@@ -11,9 +11,11 @@ int aprobadas = count_if(notas.begin(), notas.end(), [](double n){ return n >= 7
 #include <iostream>
 #include <vector>
 #include <algorithm>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

@@ -6,11 +6,13 @@ Escribe un programa:
 Pistas: if (esPar(n)) cout << "Es par"; */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: escribe la funcion esPar aqui
 
 int main() {
+
     // TODO: pide un numero y usa esPar para mostrar el mensaje
 
     return 0;

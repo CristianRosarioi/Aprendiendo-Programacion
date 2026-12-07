@@ -2,10 +2,14 @@
 def main():
     pais = "Republica Dominicana"
     ite = 0
+
     while ite != len(pais):
         print(f"{pais[ite]}")
+
         ite += 1
+
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

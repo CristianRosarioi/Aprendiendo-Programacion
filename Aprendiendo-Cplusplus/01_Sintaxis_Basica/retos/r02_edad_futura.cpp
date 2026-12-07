@@ -8,6 +8,7 @@ Pistas:
 - Declara: int anioNac, anioFuturo; */
 
 #include <iostream>
+
 using namespace std;
 
 int anodenacimiento;
@@ -24,7 +25,6 @@ int main() {
     edad = anodenacimiento - anofuturo;
 
     cout << " en el futuro tu edad sera: " << edad << "anos" << endl;
-
 
     return 0;
 }

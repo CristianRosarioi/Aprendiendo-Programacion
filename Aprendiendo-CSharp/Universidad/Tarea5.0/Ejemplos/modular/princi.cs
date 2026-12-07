@@ -6,7 +6,9 @@ partial class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         uso();
+
         return 0;
     }
 }

@@ -19,6 +19,7 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Console.WriteLine("DATOS DEL ESTUDIANTE 1");
         Console.Write("Matricula: ");
         estudiantes[0].matricula = (Console.ReadLine() ?? "");
@@ -77,11 +78,14 @@ class Programa
         Console.WriteLine("\nLista de los estudiantes:");
         Console.WriteLine("Matricula | Nombre | Apellido | Edad | Sexo | Nota");
         Console.WriteLine("------------------------------------------------");
+
         for (int i = 0; i < 4; i++)
         {
             Console.WriteLine($"{estudiantes[i].matricula} | {estudiantes[i].primernombre} | {estudiantes[i].primerapellido} | {estudiantes[i].edad} | {estudiantes[i].sexo} | {estudiantes[i].notafinal:g6}");
         }
+
         double notamayor = estudiantes[0].notafinal;
+
         for (int i = 1; i < 4; i++)
         {
             if (estudiantes[i].notafinal > notamayor)
@@ -89,23 +93,33 @@ class Programa
                 notamayor = estudiantes[i].notafinal;
             }
         }
+
         Console.WriteLine($"\nLA NOTA MAYOR ES: {notamayor:g6}");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static char LeerLetra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
         return (char)Console.Read();
     }
 }

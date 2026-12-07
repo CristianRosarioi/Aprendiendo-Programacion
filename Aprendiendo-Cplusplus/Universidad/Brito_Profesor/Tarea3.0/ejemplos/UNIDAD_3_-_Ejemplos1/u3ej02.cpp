@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     string msj = "Vive como si fueras a morir manana, ";
     msj += "aprende como si fueras a vivir para siempre.";
     char chr;
@@ -15,8 +14,7 @@ int main(int argc, char** argv)
 
     posicion = msj.find(chr);
 
-    while (posicion != string::npos && posicion + 1 < msj.length())
-    {
+    while (posicion != string::npos && posicion + 1 < msj.length()) {
         cnt++;
         posicion = msj.find(chr, posicion + 1);
     }

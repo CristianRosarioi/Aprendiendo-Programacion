@@ -7,9 +7,11 @@ Escribe un programa que:
 Pista: int num; do { cin >> num; ... } while (num != 0); */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

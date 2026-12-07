@@ -5,9 +5,11 @@ try:
             nombre = input("Nombre: ")
             telefono = input("Telefono: ")
             salida.write(f"{nombre} {telefono}\n")
+
     with open("contactos.txt", encoding="utf-8") as entrada:
         for linea in entrada:
             print(linea.rstrip("\n"))
 except OSError:
     print("No se pudo acceder al archivo")
+
     raise SystemExit(1)

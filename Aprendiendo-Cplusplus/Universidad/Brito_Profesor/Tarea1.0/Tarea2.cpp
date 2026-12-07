@@ -1,4 +1,3 @@
-
 // Tarea 3
 
 /*Hacer un programa que lea tres números reales tipo double y calcule el
@@ -6,6 +5,7 @@ promedio o media aritmética (la sumatoria de los números entre la
 cantidad de números sumados).*/
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -23,4 +23,4 @@ int main() {
     cout << "El promedio es: " << promedio << endl;
 
     return 0;
-}   
+}

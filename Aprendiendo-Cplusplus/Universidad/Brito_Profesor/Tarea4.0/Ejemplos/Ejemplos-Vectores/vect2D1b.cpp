@@ -45,44 +45,46 @@
 
 using namespace std;
 
-int main(void){
+int main(void) {
+    vector<vector<int> > matr;
 
-    vector< vector<int> > matr;
- // CARGA DE LA MATRIZ
- // CADA VEZ QUE INYECTEMOS UN VECTOR A LA MATRIZ, ES UNA FILA NUEVA
+    // CARGA DE LA MATRIZ
+    // CADA VEZ QUE INYECTEMOS UN VECTOR A LA MATRIZ, ES UNA FILA NUEVA
 
     vector<int> x;
     int y;
     char resp;
 
-    do{
-       cout << "\nEntre los elementos de las filas" << endl;
-       x.clear(); // borra los elementos en el vector, si los hay.
-        // Si el vector no es clear(), simplemente se van agregando
-        // dinamicamente y los elementos de las filas anterior
-        // estar�n en la fila siguiente. (\_~)
-       
-       while(cin >> y)
-         x.push_back(y); // carga los elementos de la fila
-       matr.push_back(x); //inyectamos el vector o fila nueva
-       cin.clear(); // limpia el buffer 
-       cout << "\nOTRA FILA ? s/n: ";
-       cin >> resp;
-    }while(resp == 's' || resp == 'S');
+    do {
+        cout << "\nEntre los elementos de las filas" << endl;
+        x.clear(); // borra los elementos en el vector, si los hay.
 
- // PROCESAMOS LOS ELEMENTOS DE LA MATRIZ, POR EJEMPLO, MOSTRARLOS
-               
-   cout << "\n\nCantidad de filas = " << matr.size() << endl;
-   for(unsigned f(0); f < matr.size(); f++) {
-     cout << "\nCantidad de columnas en la fila " << f 
-          << " es " << matr.at(f).size() << endl
-          << "Estos elementos son: " << endl;
-     for (unsigned j(0); j < matr[f].size(); j++) {
-        cout << matr[f][j] << " ";
-     }
+                   // Si el vector no es clear(), simplemente se van agregando
+                   // dinamicamente y los elementos de las filas anterior
+                   // estar�n en la fila siguiente. (\_~)
+
+        while (cin >> y)
+            x.push_back(y); // carga los elementos de la fila
+        matr.push_back(x);  //inyectamos el vector o fila nueva
+        cin.clear();        // limpia el buffer
+        cout << "\nOTRA FILA ? s/n: ";
+        cin >> resp;
+    } while (resp == 's' || resp == 'S');
+
+    // PROCESAMOS LOS ELEMENTOS DE LA MATRIZ, POR EJEMPLO, MOSTRARLOS
+
+    cout << "\n\nCantidad de filas = " << matr.size() << endl;
+
+    for (unsigned f(0); f < matr.size(); f++) {
+        cout << "\nCantidad de columnas en la fila " << f << " es " << matr.at(f).size() << endl
+             << "Estos elementos son: " << endl;
+
+        for (unsigned j(0); j < matr[f].size(); j++) {
+            cout << matr[f][j] << " ";
+        }
+
         cout << endl;
-   }
+    }
 
-  return 0;
+    return 0;
 }
-

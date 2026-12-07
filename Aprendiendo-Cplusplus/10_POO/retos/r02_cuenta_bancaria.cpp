@@ -6,11 +6,13 @@ Escribe un programa con una clase Cuenta:
 Pistas: retirar puede ser bool para avisar si fallo. */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: define la clase Cuenta aqui
 
 int main() {
+
     // TODO: menu con do-while y opciones
 
     return 0;

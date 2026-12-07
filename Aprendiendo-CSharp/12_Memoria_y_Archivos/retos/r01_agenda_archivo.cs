@@ -15,11 +15,15 @@ try
             salida.WriteLine($"{nombre} {telefono}");
         }
     }
-    foreach (string linea in File.ReadLines("contactos.txt")) Console.WriteLine(linea);
+
+    foreach (string linea in File.ReadLines("contactos.txt"))
+        Console.WriteLine(linea);
 }
 catch (Exception error) when (error is IOException or UnauthorizedAccessException)
 {
     Console.WriteLine("No se pudo acceder al archivo");
+
     return 1;
 }
+
 return 0;

@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     short numeros[] = {31, 19, 14, 74, 9};
 
     /** No se debe utilizar &numeros para
@@ -16,11 +15,9 @@ int main(int argc, char** argv)
     short *numerosPtr = numeros;
 
     int indice = 0;
-    while (indice < 5)
-    {
-        cout << indice << ": "
-             << *(numerosPtr + indice)
-             << endl;
+
+    while (indice < 5) {
+        cout << indice << ": " << *(numerosPtr + indice) << endl;
         indice++;
     }
 

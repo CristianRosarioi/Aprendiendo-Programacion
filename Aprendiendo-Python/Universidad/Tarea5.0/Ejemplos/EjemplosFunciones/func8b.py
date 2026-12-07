@@ -1,6 +1,7 @@
 # Invocar las mismas funciones aunque sus definiciones estén en otro orden.
 import sys
 
+
 def uso():
     f1()
     f2()

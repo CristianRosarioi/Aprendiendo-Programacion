@@ -1,6 +1,7 @@
 # Separar presentación y mensajes en funciones sin retorno.
 import sys
 
+
 def f1():
     if sys.stdout.isatty():
         print("\033[2J\033[H", end="")

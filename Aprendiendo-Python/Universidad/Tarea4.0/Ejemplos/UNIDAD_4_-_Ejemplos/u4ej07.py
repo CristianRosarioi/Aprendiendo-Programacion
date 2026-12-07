@@ -3,6 +3,7 @@ def main():
     comidas = []
     bebidas = []
     ite = 0
+
     bebidas.append("Pina Colada")
     bebidas.append("Vino Carbernet Sauvignon")
     bebidas.append("Vino Pinot Noir")
@@ -19,10 +20,13 @@ def main():
     comidas.append("Ribeye 16oz")
     comidas.append("Chivo guisado picante")
     print(f"comidas.size()  : {len(comidas)}")
-    print(f"comidas.empty() : {(("Vacio" if (len(comidas) == 0) else "Tiene elementos"))}")
+    print(
+        f"comidas.empty() : {(("Vacio" if (len(comidas) == 0) else "Tiene elementos"))}")
     print(f"comidas.at(5)   : {comidas[5]}")
-    ite = comidas.index("Ribeye 16oz") if "Ribeye 16oz" in comidas else len(comidas)
+    ite = comidas.index(
+        "Ribeye 16oz") if "Ribeye 16oz" in comidas else len(comidas)
     print(f"comidas.find(\"Ribeye 16oz\"): {comidas[ite]}")
+
     # ite = 8
     mostrar(comidas)
     print("comidas.erase(ite)")
@@ -35,17 +39,26 @@ def main():
     comidas.pop()
     mostrar(comidas)
     print("comidas.swap(bebidas)")
+
     comidas, bebidas = bebidas, comidas
+
     mostrar(comidas)
+
     return 0
+
 
 def mostrar(x):
     print()
+
     ite = 0
+
     while ite != len(x):
         print(f"{x[ite]}")
+
         ite += 1
+
     print("\n")
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

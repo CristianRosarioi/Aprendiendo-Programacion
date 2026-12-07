@@ -11,25 +11,28 @@
 */
 
 #include <fstream>
-   using namespace std;
 
-int main(void){
-    system("cls");  
-    double num(123.456), x; // 
+using namespace std;
+
+int main(void) {
+    system("cls");
+    double num(123.456), x; //
     fstream escr_leer("arch4.bin", ios::out | ios::in | ios::binary);
-    if( escr_leer ){
-      escr_leer.write((char*)(&num), sizeof(num));    
-      escr_leer.seekg(ios::beg);
-      escr_leer.read( (char*)(&x), sizeof(x)); 
-      cout << x << endl;
-    }
-   else{
+
+    if (escr_leer) {
+        escr_leer.write((char *)(&num), sizeof(num));
+        escr_leer.seekg(ios::beg);
+        escr_leer.read((char *)(&x), sizeof(x));
+        cout << x << endl;
+    } else {
         cout << "\nERROR ABRIENDO EL ARCHIVO DE TEXTO\n";
         exit(1);
-   }
-   escr_leer.close();    
-   return 0;
-} 
+    }
+
+    escr_leer.close();
+
+    return 0;
+}
 
 /*
 

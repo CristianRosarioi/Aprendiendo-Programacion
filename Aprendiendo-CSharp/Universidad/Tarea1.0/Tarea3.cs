@@ -6,25 +6,37 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         string nombre = "";
         int edad = 0;
+
         Console.Write("Ingrese su nombre: ");
         nombre = (Console.ReadLine() ?? "");
-        if (nombre.Length >= 30) nombre = nombre[..(30 - 1)];
+
+        if (nombre.Length >= 30)
+            nombre = nombre[..(30 - 1)];
+
         // Leer el nombre completo, incluyendo espacios
         Console.Write("Ingrese su edad: ");
         edad = int.Parse(LeerPalabra());
         Console.WriteLine($"Hola {nombre}, usted tiene {edad} años.");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

@@ -9,6 +9,7 @@ Matricula: 100806653
 #include <iostream>
 #include <string>
 #include <vector>
+
 using namespace std;
 
 struct Estudiantes {
@@ -66,12 +67,9 @@ int main() {
     cout << "------------------------------------------------" << endl;
 
     for (i = 0; i < estudiantes.size(); i++) {
-        cout << estudiantes.at(i).matricula << " | "
-             << estudiantes.at(i).primernombre << " | "
-             << estudiantes.at(i).primerapellido << " | "
-             << estudiantes.at(i).edad << " | "
-             << estudiantes.at(i).sexo << " | "
-             << estudiantes.at(i).notafinal << endl;
+        cout << estudiantes.at(i).matricula << " | " << estudiantes.at(i).primernombre << " | "
+             << estudiantes.at(i).primerapellido << " | " << estudiantes.at(i).edad << " | "
+             << estudiantes.at(i).sexo << " | " << estudiantes.at(i).notafinal << endl;
     }
 
     double notamayor = estudiantes.at(0).notafinal;

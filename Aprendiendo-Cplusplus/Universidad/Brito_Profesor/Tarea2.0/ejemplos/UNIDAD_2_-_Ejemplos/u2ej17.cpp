@@ -2,14 +2,12 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     string palabra;
     const string PALABRA_MAGICA = "SESAMO";
     int intentos = 0;
 
-    while (true)
-    {
+    while (true) {
         cout << "Entre la palabra magica (en mayusculas): ";
         getline(cin, palabra);
 
@@ -19,8 +17,7 @@ int main(int argc, char** argv)
             break;
     }
 
-    cout << endl << "Necesitaste " << intentos
-         << " para acertar la palabra magica." << endl;
+    cout << endl << "Necesitaste " << intentos << " para acertar la palabra magica." << endl;
 
     return 0;
 }

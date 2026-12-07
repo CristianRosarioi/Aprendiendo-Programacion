@@ -2,13 +2,11 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     string pais = "Republica Dominicana";
     string::iterator ite = pais.begin();
 
-    while (ite != pais.end())
-    {
+    while (ite != pais.end()) {
         cout << *ite << endl;
         ite++;
     }

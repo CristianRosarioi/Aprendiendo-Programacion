@@ -10,6 +10,7 @@ acentos, enie y otros caracteres Unicode necesitan otro tratamiento.
 #include <iostream>
 #include <string>
 #include <cctype>
+
 using namespace std;
 
 int main() {
@@ -17,18 +18,30 @@ int main() {
     cout << "Texto (puede incluir espacios): ";
     getline(cin, texto);
     int aes = 0, ees = 0, ies = 0, oes = 0, ues = 0; // Contadores.
+
     // Textos habituales: size() devuelve bytes y cabe en int.
     int longitud = static_cast<int>(texto.size());
+
     for (int i = 0; i < longitud; i++) { // Indices: 0..longitud-1.
+
         // Convertir a unsigned char ANTES de cctype evita bytes negativos.
         int letra = tolower(static_cast<unsigned char>(texto.at(i)));
-        if (letra == 'a') { aes++; }
-        else if (letra == 'e') { ees++; }
-        else if (letra == 'i') { ies++; }
-        else if (letra == 'o') { oes++; }
-        else if (letra == 'u') { ues++; }
+
+        if (letra == 'a') {
+            aes++;
+        } else if (letra == 'e') {
+            ees++;
+        } else if (letra == 'i') {
+            ies++;
+        } else if (letra == 'o') {
+            oes++;
+        } else if (letra == 'u') {
+            ues++;
+        }
     }
-    cout << "a: " << aes << ", e: " << ees << ", i: " << ies
-         << ", o: " << oes << ", u: " << ues << endl;
+
+    cout << "a: " << aes << ", e: " << ees << ", i: " << ies << ", o: " << oes << ", u: " << ues
+         << endl;
+
     return 0;
 }

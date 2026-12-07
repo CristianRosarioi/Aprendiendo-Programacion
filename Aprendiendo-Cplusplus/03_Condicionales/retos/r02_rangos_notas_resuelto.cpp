@@ -11,8 +11,8 @@ Si está entre 70 y 79.9, imprime: Bueno - Calificacion C.
 Si es menor a 70, imprime: Reprobado - Calificacion F.
 Prueba escribir esa estructura if / else if / else cuidando los paréntesis y las minúsculas. */
 
-
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -52,7 +52,7 @@ int main() {
     cout << "\nFicha Universitaria Interactiva" << endl;
     cout << "Nombre: " << nombre << endl;
     cout << "Edad: " << edad << endl;
-    cout << "Promedio acumulado: " << promedio << endl; 
+    cout << "Promedio acumulado: " << promedio << endl;
     cout << "Edad en 5 anios: " << edad + 5 << endl;
 
     return 0;
@@ -100,5 +100,3 @@ Operador	Significado	Ejemplo	Resultado si promedio = 85
 ||	OR lógico (al menos uno)	promedio > 100 || promedio < 0	false
 !	NOT lógico (negación)	!(promedio >= 70)	false
 Nota sobre el doble igual (== vs =): En C++, un solo signo = es para asignación (int x = 10;), mientras que el doble signo == es para comparación lógica (if (x == 10)). Confundirlos dentro de un if es uno de los errores más comunes en la universidad. */
-
-

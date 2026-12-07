@@ -8,9 +8,11 @@ int* pInt = &edad;
 cout << "Valor: " << *pInt << " Direccion: " << pInt << endl; */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

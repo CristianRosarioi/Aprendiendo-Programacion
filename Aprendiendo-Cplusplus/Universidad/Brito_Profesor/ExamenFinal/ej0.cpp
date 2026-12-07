@@ -1,4 +1,3 @@
-
 /*
 Universidad Autonoma de Santo Domingo UASD
 Introduccion a la Programacion
@@ -18,6 +17,7 @@ No modifica los archivos originales.
 #include <iomanip>
 #include <string>
 #include <cstdlib>
+
 using namespace std;
 
 // Estructura para guardar cada venta
@@ -43,7 +43,6 @@ void mostrarCuadre(string fechaFiltro);
 void mostrarMenu();
 
 int main() {
-
     int opcion;
     string fecha;
 
@@ -72,8 +71,7 @@ int main() {
 
             // Mostrar todas las ventas
             mostrarCuadre("");
-        }
-        else if (opcion == 2) {
+        } else if (opcion == 2) {
 
             // Consultar ventas de una fecha
             cin.ignore(1000, '\n');
@@ -93,7 +91,6 @@ int main() {
 
 // Funcion que permite el acceso solamente al dueno
 bool validarDueno() {
-
     string usuario;
     string clave;
 
@@ -113,14 +110,13 @@ bool validarDueno() {
 
     if (!archivo.is_open()) {
         cout << "Error al abrir usuarios.txt" << endl;
+
         return false;
     }
 
     // Recorrer los usuarios registrados
     while (getline(archivo, usuarioGuardado)) {
-
         if (usuarioGuardado != "") {
-
             if (!getline(archivo, claveGuardada)) {
                 break;
             }
@@ -136,22 +132,17 @@ bool validarDueno() {
             }
 
             // Comprobar usuario y contrasena
-            if (usuario == usuarioGuardado &&
-                clave == claveGuardada) {
-
+            if (usuario == usuarioGuardado && clave == claveGuardada) {
                 archivo.close();
 
                 // Comprobar que sea el dueno
                 if (perfilGuardado == "Dueno") {
-
                     cout << "\nAcceso autorizado." << endl;
-                    return true;
-                }
-                else {
 
+                    return true;
+                } else {
                     cout << "\nAcceso denegado." << endl;
-                    cout << "Solo el dueno puede consultar el cuadre."
-                         << endl;
+                    cout << "Solo el dueno puede consultar el cuadre." << endl;
 
                     return false;
                 }
@@ -169,14 +160,11 @@ bool validarDueno() {
 
 // Funcion para quitar espacios al inicio y final
 string quitarEspacios(string texto) {
-
     while (texto.length() > 0 && texto[0] == ' ') {
         texto.erase(0, 1);
     }
 
-    while (texto.length() > 0 &&
-           texto[texto.length() - 1] == ' ') {
-
+    while (texto.length() > 0 && texto[texto.length() - 1] == ' ') {
         texto.erase(texto.length() - 1, 1);
     }
 
@@ -185,11 +173,11 @@ string quitarEspacios(string texto) {
 
 // Funcion que lee las ventas del archivo ventas.txt
 bool cargarVentas() {
-
     fstream archivo("ventas.txt", ios::in);
 
     if (!archivo.is_open()) {
         cout << "Error al abrir ventas.txt" << endl;
+
         return false;
     }
 
@@ -201,7 +189,6 @@ bool cargarVentas() {
 
     // Leer cada venta del archivo
     while (getline(archivo, linea)) {
-
         if (linea == "") {
             continue;
         }
@@ -224,17 +211,13 @@ bool cargarVentas() {
 
         ventas[totalVentas].recibo = numero;
 
-        ventas[totalVentas].usuario =
-            quitarEspacios(linea.substr(12, 27));
+        ventas[totalVentas].usuario = quitarEspacios(linea.substr(12, 27));
 
-        ventas[totalVentas].cliente =
-            quitarEspacios(linea.substr(39, 30));
+        ventas[totalVentas].cliente = quitarEspacios(linea.substr(39, 30));
 
-        ventas[totalVentas].fecha =
-            quitarEspacios(linea.substr(69, 14));
+        ventas[totalVentas].fecha = quitarEspacios(linea.substr(69, 14));
 
-        ventas[totalVentas].total =
-            atof(linea.substr(83).c_str());
+        ventas[totalVentas].total = atof(linea.substr(83).c_str());
 
         totalVentas++;
     }
@@ -246,7 +229,6 @@ bool cargarVentas() {
 
 // Funcion que muestra el menu del cuadre
 void mostrarMenu() {
-
     cout << "\n====================================" << endl;
     cout << "       ACCESORIOS MASHIAJ" << endl;
     cout << "         CUADRE DE VENTAS" << endl;
@@ -259,22 +241,18 @@ void mostrarMenu() {
 
 // Funcion que muestra el cuadre de cada usuario
 void mostrarCuadre(string fechaFiltro) {
-
     double totalGeneral = 0;
     int cantidadGeneral = 0;
 
     cout << fixed << setprecision(2);
 
-    cout << "\n====================================================="
-         << endl;
+    cout << "\n=====================================================" << endl;
     cout << "             REPORTE DE VENTAS" << endl;
-    cout << "====================================================="
-         << endl;
+    cout << "=====================================================" << endl;
 
     if (fechaFiltro == "") {
         cout << "Periodo: Todas las fechas" << endl;
-    }
-    else {
+    } else {
         cout << "Fecha consultada: " << fechaFiltro << endl;
     }
 
@@ -282,8 +260,7 @@ void mostrarCuadre(string fechaFiltro) {
     for (int i = 0; i < totalVentas; i++) {
 
         // Filtrar por fecha si se selecciono una
-        if (fechaFiltro != "" &&
-            ventas[i].fecha != fechaFiltro) {
+        if (fechaFiltro != "" && ventas[i].fecha != fechaFiltro) {
             continue;
         }
 
@@ -291,11 +268,8 @@ void mostrarCuadre(string fechaFiltro) {
         bool repetido = false;
 
         for (int j = 0; j < i; j++) {
-
             if (ventas[j].usuario == ventas[i].usuario &&
-                (fechaFiltro == "" ||
-                 ventas[j].fecha == fechaFiltro)) {
-
+                (fechaFiltro == "" || ventas[j].fecha == fechaFiltro)) {
                 repetido = true;
                 break;
             }
@@ -308,51 +282,34 @@ void mostrarCuadre(string fechaFiltro) {
         double totalUsuario = 0;
         int cantidadUsuario = 0;
 
-        cout << "\n-----------------------------------------------------"
-             << endl;
+        cout << "\n-----------------------------------------------------" << endl;
 
         cout << "VENDEDOR: " << ventas[i].usuario << endl;
 
-        cout << "-----------------------------------------------------"
-             << endl;
+        cout << "-----------------------------------------------------" << endl;
 
-        cout << left
-             << setw(10) << "Recibo"
-             << setw(25) << "Cliente"
-             << setw(14) << "Fecha"
-             << right << setw(12) << "Total"
-             << endl;
+        cout << left << setw(10) << "Recibo" << setw(25) << "Cliente" << setw(14) << "Fecha"
+             << right << setw(12) << "Total" << endl;
 
-        cout << "-----------------------------------------------------"
-             << endl;
+        cout << "-----------------------------------------------------" << endl;
 
         // Buscar todas las ventas de este usuario
         for (int j = 0; j < totalVentas; j++) {
-
             if (ventas[j].usuario == ventas[i].usuario &&
-                (fechaFiltro == "" ||
-                 ventas[j].fecha == fechaFiltro)) {
-
-                cout << left
-                     << setw(10) << ventas[j].recibo
-                     << setw(25) << ventas[j].cliente
-                     << setw(14) << ventas[j].fecha
-                     << right << setw(12) << ventas[j].total
-                     << endl;
+                (fechaFiltro == "" || ventas[j].fecha == fechaFiltro)) {
+                cout << left << setw(10) << ventas[j].recibo << setw(25) << ventas[j].cliente
+                     << setw(14) << ventas[j].fecha << right << setw(12) << ventas[j].total << endl;
 
                 totalUsuario += ventas[j].total;
                 cantidadUsuario++;
             }
         }
 
-        cout << "-----------------------------------------------------"
-             << endl;
+        cout << "-----------------------------------------------------" << endl;
 
-        cout << "Cantidad de ventas: "
-             << cantidadUsuario << endl;
+        cout << "Cantidad de ventas: " << cantidadUsuario << endl;
 
-        cout << "TOTAL DEL VENDEDOR: RD$ "
-             << totalUsuario << endl;
+        cout << "TOTAL DEL VENDEDOR: RD$ " << totalUsuario << endl;
 
         // Acumular resultados generales
         totalGeneral += totalUsuario;
@@ -360,25 +317,19 @@ void mostrarCuadre(string fechaFiltro) {
     }
 
     // Mostrar resultado final
-    cout << "\n====================================================="
-         << endl;
+    cout << "\n=====================================================" << endl;
 
     cout << "            CUADRE GENERAL" << endl;
 
-    cout << "====================================================="
-         << endl;
+    cout << "=====================================================" << endl;
 
-    cout << "Total de ventas realizadas: "
-         << cantidadGeneral << endl;
+    cout << "Total de ventas realizadas: " << cantidadGeneral << endl;
 
-    cout << "TOTAL GENERAL RECAUDADO: RD$ "
-         << totalGeneral << endl;
+    cout << "TOTAL GENERAL RECAUDADO: RD$ " << totalGeneral << endl;
 
-    cout << "====================================================="
-         << endl;
+    cout << "=====================================================" << endl;
 
     if (cantidadGeneral == 0) {
-        cout << "No se encontraron ventas para esta consulta."
-             << endl;
+        cout << "No se encontraron ventas para esta consulta." << endl;
     }
 }

@@ -5,20 +5,30 @@ using System.Globalization;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 Empleado[] empleados = { new Asalariado("Ana", 1000), new PorHora("Luis", 10, 75) };
+
 foreach (Empleado empleado in empleados)
     Console.WriteLine($"{empleado.Nombre}: {empleado.Salario():g6}");
 
 abstract class Empleado
 {
-    public string Nombre { get; }
-    protected Empleado(string nombre) { Nombre = nombre; }
+    public string Nombre
+    {
+        get;
+    }
+    protected Empleado(string nombre)
+    {
+        Nombre = nombre;
+    }
     public abstract double Salario();
 }
 
 class Asalariado : Empleado
 {
     private double sueldo;
-    public Asalariado(string nombre, double sueldo) : base(nombre) { this.sueldo = sueldo; }
+    public Asalariado(string nombre, double sueldo) : base(nombre)
+    {
+        this.sueldo = sueldo;
+    }
     public override double Salario() => sueldo;
 }
 

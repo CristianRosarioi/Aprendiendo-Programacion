@@ -8,4 +8,5 @@ Console.Write("cual es la tasa del dolar hoy: ");
 double tasa = double.Parse(Console.ReadLine()!, CultureInfo.InvariantCulture);
 
 double dolares = dop / tasa;
+
 Console.WriteLine("el cambio a usd es: " + dolares.ToString("G6", CultureInfo.InvariantCulture));

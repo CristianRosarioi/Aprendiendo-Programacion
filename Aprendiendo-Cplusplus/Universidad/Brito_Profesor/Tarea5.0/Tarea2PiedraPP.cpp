@@ -78,8 +78,7 @@ int main() {
             }
 
             // Comparar las opciones
-            resultado = checkOptions(opcionUsuario,
-                                     opcionComputadora);
+            resultado = checkOptions(opcionUsuario, opcionComputadora);
 
             cout << "Resultado: " << resultado << endl;
             cout << endl;
@@ -117,7 +116,6 @@ char getComputerOption() {
 
 // Funcion que compara las opciones
 string checkOptions(char usuario, char computadora) {
-
     if (usuario == computadora) {
         return "Empate :|";
     }
@@ -125,7 +123,6 @@ string checkOptions(char usuario, char computadora) {
     if ((usuario == PIEDRA && computadora == TIJERA) ||
         (usuario == TIJERA && computadora == PAPEL) ||
         (usuario == PAPEL && computadora == PIEDRA)) {
-
         return "Gano! :)";
     }
 
@@ -134,9 +131,7 @@ string checkOptions(char usuario, char computadora) {
 
 // Funcion que valida las opciones
 bool inputOK(char opcion) {
-
-    if (opcion == PIEDRA || opcion == PAPEL ||
-        opcion == TIJERA || opcion == SALIR) {
+    if (opcion == PIEDRA || opcion == PAPEL || opcion == TIJERA || opcion == SALIR) {
         return true;
     }
 

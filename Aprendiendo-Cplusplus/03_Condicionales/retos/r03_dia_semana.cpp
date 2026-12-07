@@ -7,9 +7,11 @@ Escribe un programa que:
 Pistas: recuerda el break en cada case. */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

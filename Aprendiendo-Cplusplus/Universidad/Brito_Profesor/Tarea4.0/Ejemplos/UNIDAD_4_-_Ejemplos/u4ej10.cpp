@@ -2,9 +2,9 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     const int SIZE = 5;
+
     // Declarando e inicializando el arreglo con valores
     int edades[SIZE] = {23, 34, 55, 25, 58};
     double sumatoria = 0;
@@ -18,8 +18,7 @@ int main(int argc, char** argv)
     edades[4] = 58;
     */
 
-    for (int i = 0; i < SIZE; i++)
-    {
+    for (int i = 0; i < SIZE; i++) {
         cout << "Elemento " << i << ": " << edades[i] << endl;
         sumatoria += edades[i];
     }

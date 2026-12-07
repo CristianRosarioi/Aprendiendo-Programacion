@@ -12,6 +12,7 @@ El ejemplo supone entradas numéricas correctas y que pulses Enter después de c
 #include <iostream>
 #include <string>
 #include <vector>
+
 using namespace std;
 
 struct Estudiante {
@@ -47,21 +48,17 @@ int main() {
     cout << "\nMatricula | Nombre | Nota" << endl;
 
     for (i = 0; i < estudiantes.size(); i++) {
-        cout << estudiantes.at(i).matricula << " | "
-             << estudiantes.at(i).nombre << " | "
+        cout << estudiantes.at(i).matricula << " | " << estudiantes.at(i).nombre << " | "
              << estudiantes.at(i).nota << endl;
 
-        if (estudiantes.at(i).nota >
-            estudiantes.at(posicionMayor).nota) {
-
+        if (estudiantes.at(i).nota > estudiantes.at(posicionMayor).nota) {
             posicionMayor = i;
         }
     }
 
     cout << "\nEstudiante con la nota mayor:" << endl;
     cout << estudiantes.at(posicionMayor).nombre << endl;
-    cout << "Nota: "
-         << estudiantes.at(posicionMayor).nota << endl;
+    cout << "Nota: " << estudiantes.at(posicionMayor).nota << endl;
 
     return 0;
 }

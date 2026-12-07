@@ -5,6 +5,7 @@ using System.Globalization;
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 var rectangulo = new Rectangulo(3, 4);
+
 Console.WriteLine($"Area: {rectangulo.Area():g6}");
 Console.WriteLine($"Perimetro: {rectangulo.Perimetro():g6}");
 

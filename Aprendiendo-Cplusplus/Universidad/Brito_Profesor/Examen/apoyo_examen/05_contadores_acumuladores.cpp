@@ -8,17 +8,19 @@ negativos 1, ceros 1, suma 4.
 Se supone entrada entera y suma representable en int.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
-    int cantidad; // Indica cuántas lecturas harán falta.
-    int numero;   // Guarda el valor de la lectura actual.
+    int cantidad;      // Indica cuántas lecturas harán falta.
+    int numero;        // Guarda el valor de la lectura actual.
     int positivos = 0; // Contadores comienzan en 0: aún no hay casos.
     int negativos = 0;
     int ceros = 0;
     int suma = 0; // Acumulador comienza en 0: elemento neutro de la suma.
     cout << "Cantidad positiva de numeros: ";
     cin >> cantidad;
+
     while (cantidad <= 0) {
         cout << "Debe ser positiva. Cantidad: ";
         cin >> cantidad;
@@ -37,7 +39,9 @@ int main() {
             ceros++; // Si no es positivo ni negativo, vale cero.
         }
     }
-    cout << "Positivos: " << positivos << ", negativos: " << negativos
-         << ", ceros: " << ceros << ", suma: " << suma << endl;
+
+    cout << "Positivos: " << positivos << ", negativos: " << negativos << ", ceros: " << ceros
+         << ", suma: " << suma << endl;
+
     return 0;
 }

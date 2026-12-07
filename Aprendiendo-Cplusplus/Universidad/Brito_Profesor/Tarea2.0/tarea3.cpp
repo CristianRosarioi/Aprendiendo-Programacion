@@ -6,9 +6,10 @@
  escribir un algoritmo que calcule la potencia. */
 
 #include <iostream>
+
 using namespace std;
 
-int main () {
+int main() {
     double base;
     int exponente;
 
@@ -19,6 +20,7 @@ int main () {
 
     if (base == 0 && exponente < 0) {
         cout << "No se puede dividir entre cero." << endl;
+
         return 0;
     }
 
@@ -38,5 +40,6 @@ int main () {
     }
 
     cout << "Resultado: " << potencia << endl;
+
     return 0;
 }

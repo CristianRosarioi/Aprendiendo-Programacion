@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+
 using namespace std;
 
 struct Bebida {
@@ -47,11 +48,9 @@ int main() {
         cout << "\nMAQUINA DE BEBIDAS" << endl;
 
         for (int i = 0; i < bebidas.size(); i++) {
-            cout << i + 1 << ". "
-                 << bebidas[i].nombreBebida
-                 << " Precio: $" << bebidas[i].precioBebida
-                 << " Existencia: "
-                 << bebidas[i].cantidadEnMaquina << endl;
+            cout << i + 1 << ". " << bebidas[i].nombreBebida << " Precio: $"
+                 << bebidas[i].precioBebida << " Existencia: " << bebidas[i].cantidadEnMaquina
+                 << endl;
         }
 
         cout << "0. Salir" << endl;
@@ -67,19 +66,15 @@ int main() {
                     cin >> dinero;
 
                     if (dinero < 20.00) {
-                        cout << "El dinero no puede ser menor de $20.00."
-                             << endl;
+                        cout << "El dinero no puede ser menor de $20.00." << endl;
                     } else if (dinero < bebidas[indice].precioBebida) {
-                        cout << "El dinero no es suficiente para la bebida."
-                             << endl;
+                        cout << "El dinero no es suficiente para la bebida." << endl;
                     }
-                } while (dinero < 20.00 ||
-                         dinero < bebidas[indice].precioBebida);
+                } while (dinero < 20.00 || dinero < bebidas[indice].precioBebida);
 
                 cambio = dinero - bebidas[indice].precioBebida;
 
-                cout << "Bebida seleccionada: "
-                     << bebidas[indice].nombreBebida << endl;
+                cout << "Bebida seleccionada: " << bebidas[indice].nombreBebida << endl;
                 cout << "Cambio: $" << cambio << endl;
 
                 bebidas[indice].cantidadEnMaquina--;

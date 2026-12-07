@@ -9,11 +9,13 @@ Pistas:
 switch (opcionEnum) { case LISTAR ... case SALIR return 0; } */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: define el enum Opcion aqui
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

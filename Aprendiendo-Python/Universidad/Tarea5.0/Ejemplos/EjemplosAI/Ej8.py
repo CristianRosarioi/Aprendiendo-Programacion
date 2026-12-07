@@ -2,11 +2,13 @@
 import sys
 from dataclasses import dataclass
 
+
 @dataclass
 class Estudiante:
     nombre: str = ""
     edad: int = 0
     nota: float = 0.0
+
 
 def main():
     estudiante1 = Estudiante()
@@ -17,7 +19,9 @@ def main():
     print("Nota: ", end="", flush=True)
     estudiante1.nota = float(leer_palabra())
     mostrarEstudiante(estudiante1)
+
     return 0
+
 
 def mostrarEstudiante(alumno):
     print("\nDATOS DEL ESTUDIANTE")
@@ -25,38 +29,55 @@ def mostrarEstudiante(alumno):
     print(f"Edad: {alumno.edad}")
     print(f"Nota: {alumno.nota:.6g}")
 
+
 # Conserva el separador de la última palabra para los ejemplos que luego leen una línea.
 pendiente = ""
 
+
 def leer_caracter():
     global pendiente
+
     if pendiente:
         caracter, pendiente = pendiente, ""
+
         return caracter
+
     return sys.stdin.read(1)
+
 
 def leer_letra():
     caracter = leer_caracter()
+
     while caracter and caracter.isspace():
         caracter = leer_caracter()
+
     if not caracter:
         raise EOFError("Se esperaba otro dato")
+
     return caracter
+
 
 def leer_palabra():
     global pendiente
     palabra = leer_letra()
     caracter = leer_caracter()
+
     while caracter and not caracter.isspace():
         palabra += caracter
+
         caracter = leer_caracter()
+
     pendiente = caracter
+
     return palabra
+
 
 def leer_linea_consola():
     inicial = leer_caracter()
+
     if inicial in ("", "\n"):
         return ""
+
     return inicial + sys.stdin.readline().rstrip("\n")
 
 

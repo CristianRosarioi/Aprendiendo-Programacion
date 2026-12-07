@@ -4,26 +4,23 @@ using namespace std;
 
 string mayuscula(string x);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     string nombre;
 
-    do
-    {
+    do {
         cout << "Entre su nombre: ";
         getline(cin, nombre);
 
-        if (nombre == "*") break;
+        if (nombre == "*")
+            break;
 
-        cout << "Nombre leido: "
-             << mayuscula(nombre) << endl << endl;
+        cout << "Nombre leido: " << mayuscula(nombre) << endl << endl;
     } while (true);
 
     return 0;
 }
 
-string mayuscula(string x)
-{
+string mayuscula(string x) {
     string temp;
 
     for (int i = 0; i < x.size(); i++)
@@ -31,4 +28,3 @@ string mayuscula(string x)
 
     return temp;
 }
-

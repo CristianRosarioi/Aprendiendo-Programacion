@@ -18,6 +18,7 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Console.Write("Numero de factura: ");
         factura.factNumero = long.Parse(LeerPalabra());
         Console.Read();
@@ -27,6 +28,7 @@ class Programa
         factura.factFecha = (Console.ReadLine() ?? "");
         Console.Write("Monto bruto: ");
         factura.factMonto = double.Parse(LeerPalabra());
+
         if (factura.factMonto >= 50000)
         {
             factura.factDescuento = factura.factMonto * 0.14;
@@ -43,7 +45,9 @@ class Programa
         {
             factura.factDescuento = 0;
         }
+
         factura.factNeto = factura.factMonto - factura.factDescuento;
+
         Console.WriteLine("\nDatos de la factura:");
         Console.WriteLine($"Numero: {factura.factNumero}");
         Console.WriteLine($"Cliente: {factura.factCliente}");
@@ -51,16 +55,23 @@ class Programa
         Console.WriteLine($"Monto bruto: {factura.factMonto:F2}");
         Console.WriteLine($"Descuento: {factura.factDescuento:F2}");
         Console.WriteLine($"Monto neto: {factura.factNeto:F2}");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 

@@ -1,4 +1,5 @@
 #include <iostream>
+
 using namespace std;
 
 // Prototipos
@@ -28,7 +29,6 @@ int main() {
         }
 
         if (opcion != 0) {
-
             cout << "Introduzca el primer numero: ";
             cin >> numero1;
 
@@ -36,7 +36,6 @@ int main() {
             cin >> numero2;
 
             switch (opcion) {
-
                 case 1:
                     resultado = sumar(numero1, numero2);
                     break;
@@ -51,8 +50,7 @@ int main() {
 
                 case 4:
                     while (numero2 == 0) {
-                        cout << "No se puede dividir entre cero."
-                             << endl;
+                        cout << "No se puede dividir entre cero." << endl;
 
                         cout << "Introduzca otro divisor: ";
                         cin >> numero2;

@@ -10,9 +10,11 @@ if (nombre.empty()) { cout << "Error"; return 1; } */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

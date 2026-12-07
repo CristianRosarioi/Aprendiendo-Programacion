@@ -4,8 +4,10 @@ import sys
 # Una lectura por palabra admite tanto espacios como saltos de línea.
 palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
+
 def promedio(a, b, c):
     return (a + b + c) / 3.0
+
 
 print("Ingresa 3 notas: ", end="", flush=True)
 a = float(next(palabras))

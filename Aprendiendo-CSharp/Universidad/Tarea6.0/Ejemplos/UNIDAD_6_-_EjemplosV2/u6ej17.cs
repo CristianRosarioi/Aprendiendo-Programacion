@@ -12,15 +12,20 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         string[] puntero = Array.Empty<string>();
         Hotel hotel = new Hotel { nombre = "Royalton", estrellas = 5 };
         string[] pelicula = new string[] { "Interstellar" };
         long valor = 1991;
+
         puntero = pelicula;
+
         // puntero = &valor;
         // puntero = &hotel;
         string[] textoPtr = puntero;
+
         Console.WriteLine($"{textoPtr[0]}");
+
         return 0;
     }
 

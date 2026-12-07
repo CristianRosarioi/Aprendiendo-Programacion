@@ -6,5 +6,7 @@ Console.Write("Pulse enter para comenzar");
 Console.Read();
 Console.Write("\n\nNombre  : ");
 string nombre = Console.ReadLine() ?? "";
+
 if (nombre.Length > 19) nombre = nombre[..19];
+
 Console.WriteLine($"\n\nSu nombre: {nombre}");

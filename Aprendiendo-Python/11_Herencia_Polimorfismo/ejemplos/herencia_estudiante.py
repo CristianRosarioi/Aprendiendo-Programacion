@@ -6,13 +6,16 @@ class Persona:
     def saludar(self):
         print(f"Hola, soy {self.nombre}")
 
+
 class Estudiante(Persona):
     def __init__(self, nombre, matricula):
         super().__init__(nombre)
+
         self.matricula = matricula
 
     def mostrar_matricula(self):
         print(f"{self.nombre} tiene matricula {self.matricula}")
+
 
 estudiante = Estudiante("Cristian", 100806653)
 estudiante.saludar()

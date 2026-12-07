@@ -8,9 +8,11 @@ Pistas: string* inventario = new string[n]; ... delete[] inventario; */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

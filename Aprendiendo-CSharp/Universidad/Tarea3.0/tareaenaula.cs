@@ -14,6 +14,7 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Console.Write("Cuantos anos tienes? ");
         edad = int.Parse(LeerPalabra());
         Console.Read();
@@ -21,6 +22,7 @@ class Programa
         nombre = (Console.ReadLine() ?? "");
         Console.Write("Cual es tu sexo? [F o M] ");
         sexo = LeerLetra();
+
         if ((sexo == 'F') || (sexo == 'f'))
         {
             if (edad >= 18)
@@ -46,35 +48,50 @@ class Programa
         else
         {
             Console.WriteLine("Sexo no valido. Escriba F o M.");
+
             return 0;
         }
+
         i = 0;
+
         while (i < nombre.Length)
         {
             letra = nombre[i];
+
             if (char.ToLowerInvariant(letra) == vocal)
             {
                 cantidad++;
             }
+
             i++;
         }
+
         Console.WriteLine($"Sabias que tu nombre tiene {cantidad} letras '{vocal}'?");
+
         return 0;
     }
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static char LeerLetra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
         return (char)Console.Read();
     }
 }

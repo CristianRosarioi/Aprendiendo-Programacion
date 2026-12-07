@@ -1,11 +1,11 @@
 #include <iostream>
+
 using namespace std;
 
 // Prototipo
 void intercambiar(int *a, int *b);
 
 int main() {
-
     int numero1 = 10;
     int numero2 = 20;
 
@@ -26,7 +26,6 @@ int main() {
 
 // Funcion que intercambia los valores
 void intercambiar(int *a, int *b) {
-
     int temporal;
 
     temporal = *a;

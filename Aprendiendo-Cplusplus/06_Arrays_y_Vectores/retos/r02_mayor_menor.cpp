@@ -10,9 +10,11 @@ for (...) { if (numeros[i] > mayor) mayor = numeros[i]; }
 Haz lo mismo para el menor. */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

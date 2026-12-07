@@ -1,13 +1,13 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+
 using namespace std;
 
 // Prototipo de la funcion
 void consultarUsuario(string Usuario, string Clave);
 
 int main() {
-
     string Usuario;
     string Clave;
 
@@ -31,6 +31,7 @@ void consultarUsuario(string Usuario, string Clave) {
 
     if (!archivo.is_open()) {
         cout << "Error al abrir el archivo USUARIO.txt" << endl;
+
         return;
     }
 
@@ -51,9 +52,7 @@ void consultarUsuario(string Usuario, string Clave) {
             }
 
             // Comparar usuario y clave
-            if (Usuario == usuarioGuardado &&
-                Clave == claveGuardada) {
-
+            if (Usuario == usuarioGuardado && Clave == claveGuardada) {
                 encontrado = true;
                 break;
             }
@@ -64,8 +63,7 @@ void consultarUsuario(string Usuario, string Clave) {
     if (encontrado) {
         cout << "\nSu acceso ha sido exitoso." << endl;
     } else {
-        cout << "\nUsuario o clave incorrectos. Acceso denegado."
-             << endl;
+        cout << "\nUsuario o clave incorrectos. Acceso denegado." << endl;
     }
 
     // Cerrar el archivo

@@ -2,6 +2,7 @@
 from pathlib import Path
 
 ruta = Path("existe.txt")
+
 try:
     with ruta.open("x", encoding="utf-8") as archivo:
         print("Crea archivo ya que no existe.")

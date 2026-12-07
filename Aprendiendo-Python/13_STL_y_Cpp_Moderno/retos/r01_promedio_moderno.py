@@ -5,11 +5,15 @@ import sys
 palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
 notas = []
+
 for i in range(4):
     print("Nota: ", end="", flush=True)
     nota = float(next(palabras))
     notas.append(nota)
+
 suma = 0.0
+
 for nota in notas:
     suma += nota
+
 print(f"Promedio: {suma / len(notas):.6g}")

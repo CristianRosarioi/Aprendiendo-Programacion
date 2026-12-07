@@ -15,42 +15,40 @@ using namespace std;
 // Prototipos
 int *getRandomNums(int, int);
 
-int main(int argc, char** argv)
-{
-	int *numeros;
+int main(int argc, char **argv) {
+    int *numeros;
 
-	// Obtiene un arreglo de 5 numeros aleatorios
-	numeros = getRandomNums(5, 10);
+    // Obtiene un arreglo de 5 numeros aleatorios
+    numeros = getRandomNums(5, 10);
 
-	// Despliega los numeros
-	for (int contador = 0; contador < 5; contador++)
-		cout << numeros[contador] << endl;
+    // Despliega los numeros
+    for (int contador = 0; contador < 5; contador++)
+        cout << numeros[contador] << endl;
 
-	// Libera la memoria
-	delete [] numeros;
-	numeros = 0;
+    // Libera la memoria
+    delete[] numeros;
+    numeros = 0;
 
-	return 0;
+    return 0;
 }
 
-int *getRandomNums(int num, int divisor)
-{
-	int *arr;  // Arreglo para almacenar los numeros
+int *getRandomNums(int num, int divisor) {
+    int *arr; // Arreglo para almacenar los numeros
 
-	// Retorna NULL si num es cero o negativo
-	if (num <= 0)
-		return NULL;
+    // Retorna NULL si num es cero o negativo
+    if (num <= 0)
+        return NULL;
 
-	// Asigna dinamicamente el arreglo
-	arr = new int[num];
+    // Asigna dinamicamente el arreglo
+    arr = new int[num];
 
-	// Coloca la semilla para la generacion aleatoria de los numeros
-	srand(time(0));
+    // Coloca la semilla para la generacion aleatoria de los numeros
+    srand(time(0));
 
-	// Poblar el arreglo con numeros aleatorios
-	for (int contador = 0; contador < num; contador++)
-		arr[contador] = rand() % divisor + 1;
+    // Poblar el arreglo con numeros aleatorios
+    for (int contador = 0; contador < num; contador++)
+        arr[contador] = rand() % divisor + 1;
 
-	// Retorna el puntero
-	return arr;
+    // Retorna el puntero
+    return arr;
 }

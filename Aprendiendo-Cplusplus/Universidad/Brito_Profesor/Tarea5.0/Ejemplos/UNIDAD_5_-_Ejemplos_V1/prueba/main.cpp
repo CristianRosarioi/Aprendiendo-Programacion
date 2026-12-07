@@ -3,8 +3,8 @@
 
 using namespace std;
 
-int main()
-{
-	cout << suma(3, 4) << endl;
-	return 0;
+int main() {
+    cout << suma(3, 4) << endl;
+
+    return 0;
 }

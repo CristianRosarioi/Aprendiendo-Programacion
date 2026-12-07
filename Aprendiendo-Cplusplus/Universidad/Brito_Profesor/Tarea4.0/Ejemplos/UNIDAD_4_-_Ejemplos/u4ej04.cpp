@@ -5,8 +5,7 @@ using namespace std;
 
 void print(vector<string>);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     vector<string> comidas;
     vector<string>::iterator v;
 
@@ -18,11 +17,10 @@ int main(int argc, char** argv)
     comidas.push_back("Vino Late Harvest");
 
     v = comidas.begin();
-    while(v != comidas.end())
-    {
+
+    while (v != comidas.end()) {
         cout << *v++ << endl;
     }
-
 
     v = comidas.begin();
 
@@ -38,8 +36,7 @@ int main(int argc, char** argv)
     return 0;
 }
 
-void print(vector<string> arr)
-{
+void print(vector<string> arr) {
     for (int i = 0; i < arr.size(); i++)
         cout << arr.at(i) << endl;
 }

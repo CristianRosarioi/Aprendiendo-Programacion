@@ -6,7 +6,9 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         imprimePostre("Chocolate");
+
         return 0;
     }
 

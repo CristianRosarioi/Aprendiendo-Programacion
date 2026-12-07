@@ -3,9 +3,10 @@
  imprima todos los números primos que existen entre 30 y 300. */
 
 #include <iostream>
+
 using namespace std;
 
-int main () {
+int main() {
     for (int numero = 30; numero <= 300; numero++) {
         bool esPrimo = true;
 
@@ -22,5 +23,6 @@ int main () {
     }
 
     cout << endl;
+
     return 0;
 }

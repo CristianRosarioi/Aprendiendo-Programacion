@@ -1,4 +1,5 @@
 #include <iostream>
+
 using namespace std;
 
 // Prototipos
@@ -12,13 +13,11 @@ int main() {
 
     cambiarPorValor(edad);
 
-    cout << "Despues de pasar por valor: "
-         << edad << endl;
+    cout << "Despues de pasar por valor: " << edad << endl;
 
     cambiarPorReferencia(edad);
 
-    cout << "Despues de pasar por referencia: "
-         << edad << endl;
+    cout << "Despues de pasar por referencia: " << edad << endl;
 
     return 0;
 }

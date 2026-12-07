@@ -8,14 +8,17 @@ y operaciones representables. Las cadenas UTF-8 se recorren por bytes;
 acentos, enie y otros caracteres Unicode necesitan otro tratamiento.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
     int primero, segundo; // Operandos leidos por teclado.
-    cout << "Dos enteros: "; cin >> primero >> segundo;
+    cout << "Dos enteros: ";
+    cin >> primero >> segundo;
     cout << "Suma: " << primero + segundo << endl;
     cout << "Resta: " << primero - segundo << endl;
     cout << "Producto: " << primero * segundo << endl;
+
     // == compara; = asigna. Evitamos / y % cuando el divisor es cero.
     if (segundo == 0) {
         cout << "No se puede dividir entre cero." << endl;
@@ -24,5 +27,6 @@ int main() {
         cout << "Division decimal: " << static_cast<double>(primero) / segundo << endl;
         cout << "Residuo: " << primero % segundo << endl;
     }
+
     return 0;
 }

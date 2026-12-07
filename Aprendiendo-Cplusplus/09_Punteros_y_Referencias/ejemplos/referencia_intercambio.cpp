@@ -1,8 +1,9 @@
 // Ejemplo: intercambio por referencia (&)
 #include <iostream>
+
 using namespace std;
 
-void intercambiar(int& x, int& y) {
+void intercambiar(int &x, int &y) {
     int tmp = x;
     x = y;
     y = tmp;
@@ -14,5 +15,6 @@ int main() {
     cout << "Antes: a=" << a << " b=" << b << endl;
     intercambiar(a, b);
     cout << "Despues: a=" << a << " b=" << b << endl;
+
     return 0;
 }

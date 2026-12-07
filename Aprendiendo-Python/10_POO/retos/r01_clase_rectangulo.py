@@ -10,6 +10,7 @@ class Rectangulo:
     def perimetro(self):
         return 2 * (self._ancho + self._alto)
 
+
 rectangulo = Rectangulo(3, 4)
 print(f"Area: {rectangulo.area():.6g}")
 print(f"Perimetro: {rectangulo.perimetro():.6g}")

@@ -1,5 +1,6 @@
 // Ejemplo: encapsulacion (cuenta bancaria)
 #include <iostream>
+
 using namespace std;
 
 class Cuenta {
@@ -12,18 +13,23 @@ public:
     }
 
     void depositar(double monto) {
-        if (monto > 0) saldo += monto;
+        if (monto > 0)
+            saldo += monto;
     }
 
     bool retirar(double monto) {
         if (monto > 0 && monto <= saldo) {
             saldo -= monto;
+
             return true;
         }
+
         return false;
     }
 
-    double getSaldo() { return saldo; }
+    double getSaldo() {
+        return saldo;
+    }
 };
 
 int main() {
@@ -37,5 +43,6 @@ int main() {
     }
 
     cout << "Saldo: " << c.getSaldo() << endl;
+
     return 0;
 }

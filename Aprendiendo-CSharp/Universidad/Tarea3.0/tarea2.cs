@@ -9,14 +9,19 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Console.Write("Ingrese su nombre y apellido: ");
         nombreCompleto = (Console.ReadLine() ?? "");
+
         letra = 0;
+
         while (letra != nombreCompleto.Length)
         {
             Console.WriteLine($"{nombreCompleto[letra]}");
+
             letra++;
         }
+
         return 0;
     }
 

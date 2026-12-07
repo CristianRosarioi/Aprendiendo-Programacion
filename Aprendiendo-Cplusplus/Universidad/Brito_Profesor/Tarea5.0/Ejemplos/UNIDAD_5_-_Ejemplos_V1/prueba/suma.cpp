@@ -2,7 +2,6 @@
 
 using namespace std;
 
-int suma(int x, int y)
-{
-	return x + y;
+int suma(int x, int y) {
+    return x + y;
 }

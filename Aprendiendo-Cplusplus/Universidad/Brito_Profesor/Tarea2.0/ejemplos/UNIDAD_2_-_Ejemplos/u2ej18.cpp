@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     int contador = 0;
     const unsigned int LIMITE = 20;
 
@@ -12,8 +11,7 @@ int main(int argc, char** argv)
      * excepto aquellos que son multiplos de 3  *
      ********************************************/
 
-    while (++contador <= LIMITE)
-    {
+    while (++contador <= LIMITE) {
         if (contador % 3 == 0)
             continue;
 
@@ -24,4 +22,3 @@ int main(int argc, char** argv)
 
     return 0;
 }
-

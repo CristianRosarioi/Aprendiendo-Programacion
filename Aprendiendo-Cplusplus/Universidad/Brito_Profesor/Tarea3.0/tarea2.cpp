@@ -8,16 +8,18 @@ Cristian Rosario
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 string nombreCompleto;
 string::iterator letra;
 
-int main () {
+int main() {
     cout << "Ingrese su nombre y apellido: ";
     getline(cin, nombreCompleto);
 
     letra = nombreCompleto.begin();
+
     while (letra != nombreCompleto.end()) {
         cout << *letra << endl;
         letra++;

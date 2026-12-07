@@ -9,11 +9,13 @@ Pistas: usa el setter para validar, nunca dejes que la nota quede invalida. */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 // TODO: define la clase Estudiante aqui
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

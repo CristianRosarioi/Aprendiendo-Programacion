@@ -6,6 +6,7 @@ palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
 print("Dia (1-7): ", end="", flush=True)
 dia = int(next(palabras))
+
 match dia:
     case 1:
         print("Lunes")

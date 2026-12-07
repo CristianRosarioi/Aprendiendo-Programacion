@@ -5,22 +5,21 @@ Escribe un programa que:
 3. Muestre cuantos dolares obtiene:  cantidad / tasa.
 Pistas: cantidad / tasa; */
 
-
 #include <iostream>
+
 using namespace std;
 
 int main() {
+    double dop;
+    double tasa;
 
-double dop;
-double tasa;
+    cout << "cantidad en peso dominicano: ";
+    cin >> dop;
 
-cout << "cantidad en peso dominicano: ";
-cin >> dop;
+    cout << "cual es la tasa del dolar hoy: ";
+    cin >> tasa;
 
-cout << "cual es la tasa del dolar hoy: ";
-cin >> tasa;
+    cout << "el cambio a usd es: " << dop / tasa << endl;
 
-cout << "el cambio a usd es: " << dop / tasa << endl;
-
-return 0;
-} 
+    return 0;
+}

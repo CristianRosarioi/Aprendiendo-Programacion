@@ -12,9 +12,11 @@ Si no hay espacio, find devuelve string::npos. */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

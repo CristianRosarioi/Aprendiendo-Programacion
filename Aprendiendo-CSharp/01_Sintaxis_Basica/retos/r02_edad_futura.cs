@@ -9,4 +9,5 @@ int anofuturo = int.Parse(Console.ReadLine()!, CultureInfo.InvariantCulture);
 
 // El enunciado indica futuro - nacimiento; el C++ original invierte esta resta.
 int edad = anofuturo - anodenacimiento;
+
 Console.WriteLine(" en el futuro tu edad sera: " + edad + "anos");

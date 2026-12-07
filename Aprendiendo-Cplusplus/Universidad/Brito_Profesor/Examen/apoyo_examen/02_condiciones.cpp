@@ -7,6 +7,7 @@ Ejemplo: entrada 4 y 9 -> El primero es menor que el segundo.
 Se supone entrada entera correcta.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -23,9 +24,11 @@ int main() {
     } else if (primero < segundo) {
         cout << "El primero es menor que el segundo." << endl;
     } else {
+
         // Si no es mayor ni menor, necesariamente primero == segundo.
         cout << "Son iguales." << endl;
     }
+
     // == compara valores; = guarda un nuevo valor en una variable.
     return 0;
 }

@@ -9,6 +9,7 @@ Matricula: 100806653
 #include <iostream>
 #include <string>
 #include <cctype>
+
 using namespace std;
 
 string texto;
@@ -20,7 +21,7 @@ int alfanumericos = 0;
 unsigned int i;
 unsigned char caracter;
 
-int main () {
+int main() {
     cout << "Ingrese un texto: ";
     getline(cin, texto);
 
@@ -30,15 +31,19 @@ int main () {
         if (isupper(caracter)) {
             mayusculas++;
         }
+
         if (islower(caracter)) {
             minusculas++;
         }
+
         if (isdigit(caracter)) {
             digitos++;
         }
+
         if (ispunct(caracter)) {
             puntuacion++;
         }
+
         if (isalnum(caracter)) {
             alfanumericos++;
         }

@@ -4,31 +4,28 @@
 
 using namespace std;
 
-struct Contacto
-{
+struct Contacto {
     int codigo;
     string nombre;
     string email;
     int edad;
     double sueldoDeseado;
-
 };
 
 void print(vector<Contacto>);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     Contacto c;
     vector<Contacto> contactos;
 
     cout << "Introduzca los siguientes datos (0 para finalizar)";
 
-    do
-    {
+    do {
         cout << "\n\nCodigo        : ";
         cin >> c.codigo;
 
-        if (c.codigo == 0) break;
+        if (c.codigo == 0)
+            break;
 
         cin.ignore();
         cout << "Nombre        : ";
@@ -41,19 +38,17 @@ int main(int argc, char** argv)
         cin >> c.sueldoDeseado;
 
         contactos.push_back(c);
-    } while(true);
+    } while (true);
 
     print(contactos);
 
     return 0;
 }
 
-void print(vector<Contacto> x)
-{
+void print(vector<Contacto> x) {
     cout << endl;
 
-    for (int i = 0; i < x.size(); i++)
-    {
+    for (int i = 0; i < x.size(); i++) {
         cout << setw(5) << left << x.at(i).codigo;
         cout << setw(20) << left << x.at(i).nombre;
         cout << setw(35) << left << x.at(i).email;

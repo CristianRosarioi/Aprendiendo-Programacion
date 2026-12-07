@@ -2,22 +2,19 @@
 
 using namespace std;
 
-struct Precio
-{
+struct Precio {
     double precio1;
     double precio2;
     double precio3;
 };
 
-struct Articulo
-{
+struct Articulo {
     int codigo;
     string descripcion;
     Precio precios;
 };
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     Articulo x;
 
     cout << "Codigo    : ";

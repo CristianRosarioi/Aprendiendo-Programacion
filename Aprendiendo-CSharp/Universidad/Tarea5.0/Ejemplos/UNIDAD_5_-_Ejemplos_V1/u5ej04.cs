@@ -12,20 +12,25 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         const int CANT_ARGUMENTOS = 4;
         double numA = 0;
         double numB = 0;
         string operadorStr = "";
         int operador = 0;
+
         if (Environment.GetCommandLineArgs().Length == CANT_ARGUMENTOS)
         {
             operadorStr = Environment.GetCommandLineArgs()[2];
             operador = validaOperador(operadorStr);
+
             if (operador != ERROR)
             {
                 numA = double.Parse(Environment.GetCommandLineArgs()[1]);
+
                 // convierte a numero de punto flotante, atoi a entero
                 numB = double.Parse(Environment.GetCommandLineArgs()[3]);
+
                 // convierte a numero de punto flotante, atoi a entero
                 Console.WriteLine($"{opera(numA, numB, operador):g6}");
             }
@@ -38,6 +43,7 @@ class Programa
         {
             Console.WriteLine("Numero incorrecto de argumentos!\n\nUso: u5ej02 <numero> + <numero>");
         }
+
         return 0;
     }
 
@@ -45,6 +51,7 @@ class Programa
     {
         char op = operador[0];
         int resultado = 99;
+
         if (op == '+')
         {
             resultado = SUMA;
@@ -65,12 +72,14 @@ class Programa
         {
             resultado = ERROR;
         }
+
         return resultado;
     }
 
     static double opera(double a, double b, int operador)
     {
         double resultado = 0;
+
         if (operador == SUMA)
         {
             resultado = a + b;
@@ -87,6 +96,7 @@ class Programa
         {
             resultado = a / b;
         }
+
         return resultado;
     }
 

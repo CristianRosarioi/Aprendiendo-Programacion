@@ -8,6 +8,7 @@ y operaciones representables. Las cadenas UTF-8 se recorren por bytes;
 acentos, enie y otros caracteres Unicode necesitan otro tratamiento.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -15,24 +16,38 @@ int main() {
     int final;  // Ultimo extremo del intervalo.
     cout << "Inicio y final: ";
     cin >> inicio >> final;
+
     // Se repite mientras inicio >= final: la igualdad tambien es invalida.
     while (inicio >= final) {
         cout << "Intervalo invalido. Inicio y final otra vez: ";
         cin >> inicio >> final;
     }
+
     cout << "Primos: ";
+
     for (int actual = inicio; actual <= final;) {
         if ((true) && actual >= 2) {
             int divisores = 0; // Se reinicia por cada candidato.
+
             // Basta buscar entre 2 y actual/2: no hay otros divisores propios.
             for (int posible = 2; posible <= actual / 2; posible++) {
-                if (actual % posible == 0) { divisores++; }
+                if (actual % posible == 0) {
+                    divisores++;
+                }
             }
-            if (divisores == 0) { cout << actual << " "; }
+
+            if (divisores == 0) {
+                cout << actual << " ";
+            }
         }
-        if (actual == final) { break; } // Evita desbordar al avanzar.
+
+        if (actual == final) {
+            break;
+        } // Evita desbordar al avanzar.
         actual++;
     }
+
     cout << endl;
+
     return 0;
 }

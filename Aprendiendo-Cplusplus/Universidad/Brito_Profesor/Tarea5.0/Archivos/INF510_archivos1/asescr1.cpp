@@ -1,6 +1,4 @@
-
-
-  /* 
+/*
      asescr1.cpp
      Compilador: bcc32 5.50
 
@@ -8,89 +6,89 @@
          Archivos de texto/Creación
 
      Creacion de un archivo de texto, verificando su no existencia en
-     el directorio suplido. 
- 
+     el directorio suplido.
+
  */
 
-  # include <fstream>
-  # include <string>
- 
-  using namespace std;
+#include <fstream>
+#include <string>
 
-  // DECLARACION DE LAS VARIABLES PARA MANEJAR LOS CAMPOS 
-  // DE CADA REGISTRO
-   
-   string matricula; 
-   string nombre;
-   string apellido;
-   string indice;  
-  
- int main(void){
-    
-      char NombreDeArchivo[30]; // Para capturar el nombre del archivo 
-     
-      cout <<"\n CREACION DE ARCHIVO DE TEXTO" << endl;
-      cout <<"\n  Entre el nombre del archivo:  ";
-      cin >> NombreDeArchivo;
-    
-      fstream Escritura(NombreDeArchivo, ios::app |ios::noreplace ); // 1:
-        
-      if(Escritura.fail()){
-    
-         Escritura.clear(ios::failbit);
-         cout << "\n ERROR! NO SE PUDO ABRIR EL ARCHIVO, SE ABORTA EL PROCESO\n"
-	    << "\nPulse ENTER para continuar ";
-         system("pause");
-         exit(0);
-      }
-    
-     else{
-        cout << endl << "EL ARCHIVO SE ABRIO EXITOSAMENTE"
-               << endl << "SE PROCEDE A CAPTURAR LA INFORMACION PARA SU ESCRITURA"
-               << endl;
-     }  
+using namespace std;
+
+// DECLARACION DE LAS VARIABLES PARA MANEJAR LOS CAMPOS
+// DE CADA REGISTRO
+
+string matricula;
+string nombre;
+string apellido;
+string indice;
+
+int main(void) {
+    char NombreDeArchivo[30]; // Para capturar el nombre del archivo
+
+    cout << "\n CREACION DE ARCHIVO DE TEXTO" << endl;
+    cout << "\n  Entre el nombre del archivo:  ";
+    cin >> NombreDeArchivo;
+
+    fstream Escritura(NombreDeArchivo, ios::app | ios::noreplace); // 1:
+
+    if (Escritura.fail()) {
+        Escritura.clear(ios::failbit);
+        cout << "\n ERROR! NO SE PUDO ABRIR EL ARCHIVO, SE ABORTA EL PROCESO\n"
+             << "\nPulse ENTER para continuar ";
+        system("pause");
+        exit(0);
+    }
+
+    else {
+        cout << endl
+             << "EL ARCHIVO SE ABRIO EXITOSAMENTE" << endl
+             << "SE PROCEDE A CAPTURAR LA INFORMACION PARA SU ESCRITURA" << endl;
+    }
 
     char resp;
-    do{
+    do {
         cin.ignore();
         cout << endl << "MATRICULA: ";
         getline(cin, matricula);
         cout << endl << "NOMBRE: ";
-        getline(cin,  nombre);
+        getline(cin, nombre);
         cout << endl << "APELLIDO: ";
         getline(cin, apellido);
         cout << endl << "INDICE [1.0-10.0]):  ";
         getline(cin, indice); // si se requiere hacer operaciones
-                            // aritmeticas con indice
-                            //  convertir con strtd en <stdlib>
-     
-        Escritura << matricula << " " << nombre << " " << apellido 
-                  << " " << indice << "\n";
+
+                              // aritmeticas con indice
+                              //  convertir con strtd en <stdlib>
+
+        Escritura << matricula << " " << nombre << " " << apellido << " " << indice << "\n";
 
         cout << "\n\n ¿ OTRO REGISTRO A PROCESAR ? S/N:  ";
-        cin >> resp;     
-    }while( resp == 'S'|| resp == 's'  ); //  1 || -> 1; 0 || 0 -> 0
-	   
+        cin >> resp;
+    } while (resp == 'S' || resp == 's'); //  1 || -> 1; 0 || 0 -> 0
+
     Escritura.close(); // 2:
     cout << "\n\nREGISTROS ESCRITOS EXITOSAMENTE, VERIFIQUE CON"
-         << "\ntype " << NombreDeArchivo << endl << endl;
-    system("pause"); 
+         << "\ntype " << NombreDeArchivo << endl
+         << endl;
+    system("pause");
+
     return 0;
- }
+}
 
 /*
                 DOCUMENTACION DEL CODIGO
-  
+
   Comentario # 1
 
-  Crea un objeto de la clase fstream y lo asocia con un archivo real 
+  Crea un objeto de la clase fstream y lo asocia con un archivo real
   en disco; ios::app lo abre para escritura no destructiva; Si el archivo
   suplido existe noreplace generaria  un error si no es usado el modo
   ios::app  o  ios::ate
 
 Comentario # 2
 
-  close() es funcion miembro de la clase fstreambase de la cual hereda  
+  close() es funcion miembro de la clase fstreambase de la cual hereda
 
                     EJECUCION
 

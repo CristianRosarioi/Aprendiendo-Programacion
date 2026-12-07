@@ -10,6 +10,7 @@ Matricula: 100806653
 #include <string>
 #include <vector>
 #include <iomanip>
+
 using namespace std;
 
 struct Bebida {
@@ -67,11 +68,9 @@ int main() {
         cout << "+--------+----------------------+----------+------------+" << endl;
 
         for (i = 0; i < bebidas.size(); i++) {
-            cout << "| " << setw(6) << i + 1
-                 << " | " << setw(20) << bebidas.at(i).nombreBebida
-                 << " | " << setw(8) << bebidas.at(i).precioBebida
-                 << " | " << setw(10) << bebidas.at(i).cantidadEnMaquina
-                 << " |" << endl;
+            cout << "| " << setw(6) << i + 1 << " | " << setw(20) << bebidas.at(i).nombreBebida
+                 << " | " << setw(8) << bebidas.at(i).precioBebida << " | " << setw(10)
+                 << bebidas.at(i).cantidadEnMaquina << " |" << endl;
         }
 
         cout << "+--------+----------------------+----------+------------+" << endl;
@@ -91,22 +90,16 @@ int main() {
             if (bebidas.at(posicion).cantidadEnMaquina == 0) {
                 cout << "Esta bebida esta agotada." << endl;
             } else {
-                cout << "Bebida seleccionada: "
-                     << bebidas.at(posicion).nombreBebida
-                     << endl;
+                cout << "Bebida seleccionada: " << bebidas.at(posicion).nombreBebida << endl;
 
                 cout << "Introduzca el monto de dinero: ";
                 cin >> dinero;
 
-                while (dinero < 20.00 ||
-                       dinero < bebidas.at(posicion).precioBebida) {
-
+                while (dinero < 20.00 || dinero < bebidas.at(posicion).precioBebida) {
                     if (dinero < 20.00) {
-                        cout << "El monto debe ser de al menos 20.00."
-                             << endl;
+                        cout << "El monto debe ser de al menos 20.00." << endl;
                     } else {
-                        cout << "El monto no alcanza para esta bebida."
-                             << endl;
+                        cout << "El monto no alcanza para esta bebida." << endl;
                     }
 
                     cout << "Introduzca nuevamente el monto: ";
@@ -119,9 +112,7 @@ int main() {
 
                 totalVentas += bebidas.at(posicion).precioBebida;
 
-                cout << "Retire su bebida: "
-                     << bebidas.at(posicion).nombreBebida
-                     << endl;
+                cout << "Retire su bebida: " << bebidas.at(posicion).nombreBebida << endl;
 
                 cout << "Su cambio es: " << cambio << endl;
             }
@@ -129,9 +120,7 @@ int main() {
 
     } while (opcion != 0);
 
-    cout << "\nTotal de dinero recaudado: "
-         << totalVentas << endl;
+    cout << "\nTotal de dinero recaudado: " << totalVentas << endl;
 
     return 0;
 }
-

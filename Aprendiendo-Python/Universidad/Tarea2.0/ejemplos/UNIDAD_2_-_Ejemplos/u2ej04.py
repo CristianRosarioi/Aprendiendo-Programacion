@@ -2,6 +2,7 @@
 def main():
     velocidad = 3700
     mensaje = ""
+
     if (velocidad >= 0) and (velocidad < 300):
         mensaje = "Es un Automovil"
     elif (velocidad >= 300) and (velocidad < 500):
@@ -12,8 +13,11 @@ def main():
         mensaje = "Es un Avion"
     else:
         mensaje = "Waooo! es Superman!!"
+
     print(f"{mensaje}")
+
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

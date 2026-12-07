@@ -7,6 +7,7 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         const int CANT_VENDEDORES = 3;
         const int CANT_TRIMESTRES = 4;
         int row = 0;
@@ -17,6 +18,7 @@ class Programa
         double[] ventas_por_trimestre = new double[CANT_TRIMESTRES];
         string[] trimestres = { "Ene-Mar", "Abr-Jun", "Jul-Sep", "Oct-Dic" };
         string[] vendedores = { "Silvia", "Yeimy", "Maria" };
+
         ventas_por_vendedor[0] = 0;
         ventas_por_vendedor[1] = 0;
         ventas_por_vendedor[2] = 0;
@@ -24,6 +26,7 @@ class Programa
         ventas_por_trimestre[1] = 0;
         ventas_por_trimestre[2] = 0;
         ventas_por_trimestre[3] = 0;
+
         // Inicializando el arreglo ventas
         ventas[row][col] = 50500;
         col++;
@@ -53,11 +56,14 @@ class Programa
         col++;
         ventas[row][col] = 34234;
         col++;
+
         // obtener totales por vendedor y totales por trimestre
         row = 0;
+
         while (row < CANT_VENDEDORES)
         {
             col = 0;
+
             while (col < CANT_TRIMESTRES)
             {
                 ventas_por_vendedor[row] += ventas[row][col];
@@ -65,44 +71,65 @@ class Programa
                 total_general += ventas[row][col];
                 col++;
             }
+
             row++;
         }
+
         Console.Write($"{"Vendedor",-10}");
+
         col = 0;
+
         while (col < CANT_TRIMESTRES)
         {
             Console.Write($"{trimestres[col],12}");
+
             col++;
         }
+
         Console.WriteLine($"{"Total",12}");
+
         for (int i = 0; i < (5 * 12 + 10); i++)
         {
             Console.Write("-");
         }
+
         Console.WriteLine();
+
         row = 0;
+
         while (row < CANT_VENDEDORES)
         {
             Console.Write($"{vendedores[row],-10}");
+
             col = 0;
+
             while (col < CANT_TRIMESTRES)
             {
                 Console.Write($"{ventas[row][col],12:F2}");
+
                 col++;
             }
+
             Console.Write($"{ventas_por_vendedor[row],12:F2}");
             Console.WriteLine();
+
             row++;
         }
+
         Console.WriteLine();
         Console.Write($"{"Total",-10}");
+
         col = 0;
+
         while (col < CANT_TRIMESTRES)
         {
             Console.Write($"{ventas_por_trimestre[col],12:F2}");
+
             col++;
         }
+
         Console.WriteLine($"{total_general,12:F2}\n");
+
         return 0;
     }
 

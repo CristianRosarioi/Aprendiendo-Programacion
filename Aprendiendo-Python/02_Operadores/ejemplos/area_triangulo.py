@@ -9,5 +9,7 @@ print("Base  : ", end="", flush=True)
 baseTriangulo = float(next(palabras))
 print("Altura: ", end="", flush=True)
 altura = float(next(palabras))
+
 area = baseTriangulo * altura / 2
+
 print(f"\n\nEl area del triangulo es: {area:.6g}")

@@ -14,6 +14,7 @@ class Programa
             {
                 Console.Write($"{num[i][j],10}");
             }
+
             Console.WriteLine();
         }
     }
@@ -21,8 +22,11 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         int[][] numeros = { new int[] { 1, 5 }, new int[] { 2, 3 } };
+
         imprimeArreglo(FILAS, COLS, numeros);
+
         return 0;
     }
 

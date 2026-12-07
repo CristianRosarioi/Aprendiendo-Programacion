@@ -1,4 +1,3 @@
-
 /*
   asleer0d.cpp
   Compilador: bcc32 5.5
@@ -13,26 +12,28 @@
 
 */
 
-
 #include <fstream>
+
 using namespace std;
-int main(void){                                   
-   string line;
+
+int main(void) {
+    string line;
     fstream leer("fff.dat", ios::in);
-   if( leer ){
-       while( !leer.eof() ){ // Verifica la apertura
-            getline( leer, line);
+
+    if (leer) {
+        while (!leer.eof()) { // Verifica la apertura
+            getline(leer, line);
             cout << line << endl;
-       }
-   }
-    else{
+        }
+    } else {
         cout << "\nERROR ABRIENDO EL ARCHIVO DE TEXTO\n";
         exit(1);
     }
 
-    leer.close();    
+    leer.close();
+
     return 0;
-} 
+}
 
 /*
 

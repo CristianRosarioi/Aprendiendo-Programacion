@@ -8,9 +8,11 @@ Pistas: for (auto nota : notas) { suma += nota; } */
 
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

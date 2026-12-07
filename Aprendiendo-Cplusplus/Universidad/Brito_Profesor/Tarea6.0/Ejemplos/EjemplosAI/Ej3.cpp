@@ -1,8 +1,8 @@
 #include <iostream>
+
 using namespace std;
 
 int main() {
-
     int numero = 10;
 
     int *ptr = &numero;

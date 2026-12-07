@@ -7,12 +7,14 @@ Ejemplo: el comienzo de la salida es 31 37 41 43 47 ...
 Se usa el método elemental, fácil de comprobar a mano.
 */
 #include <iostream>
+
 using namespace std;
 
 int main() {
     for (int numero = 30; numero <= 300; numero++) {
         int divisores = 0; // Se reinicia para cada nuevo candidato.
         for (int posible = 1; posible <= numero; posible++) {
+
             // % devuelve el residuo; == 0 comprueba división exacta.
             if (numero % posible == 0) {
                 divisores++; // Cada divisor exacto aumenta el conteo.
@@ -23,5 +25,6 @@ int main() {
         }
     } // El último candidato es 300; después termina el for.
     cout << endl;
+
     return 0;
 }

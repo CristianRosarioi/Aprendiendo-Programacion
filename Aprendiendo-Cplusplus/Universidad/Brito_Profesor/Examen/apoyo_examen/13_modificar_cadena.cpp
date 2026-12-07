@@ -8,6 +8,7 @@ Estas operaciones figuran en el ejemplo u3ej01.cpp distribuido con unidad 3.
 */
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 int main() {
@@ -25,5 +26,6 @@ int main() {
 
     texto.push_back('!'); // Un char (comillas simples) al final.
     cout << "Tras push_back('!'): " << texto << endl;
+
     return 0;
 }

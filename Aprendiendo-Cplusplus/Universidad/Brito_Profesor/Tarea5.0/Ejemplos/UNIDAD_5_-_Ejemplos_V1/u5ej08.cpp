@@ -8,8 +8,7 @@ using namespace std;
 vector<int> creaVector(int, int);
 void imprimeVector(vector<int>);
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     vector<int> numeros = creaVector(10, 50);
     imprimeVector(numeros);
 
@@ -29,14 +28,12 @@ int main(int argc, char** argv)
  *              Declaramos un vector de enteros llamado temp al cual le agregaremos
  *              los numeros, este vector luego sera retornado por la funcion
  */
-vector<int> creaVector(int cantidad, int limite)
-{
+vector<int> creaVector(int cantidad, int limite) {
     srand(time(0));
     vector<int> temp;
     int numero = 0;
 
-    for (int i = 0; i < cantidad; i++)
-    {
+    for (int i = 0; i < cantidad; i++) {
         numero = rand() % limite + 1;
         temp.push_back(numero);
     }
@@ -44,12 +41,10 @@ vector<int> creaVector(int cantidad, int limite)
     return temp;
 }
 
-void imprimeVector(vector<int> v)
-{
+void imprimeVector(vector<int> v) {
     vector<int>::iterator ite = v.begin();
 
-    while (ite != v.end())
-    {
+    while (ite != v.end()) {
         cout << *ite++ << endl;
     }
 }

@@ -5,6 +5,7 @@ enteros tipo int por teclado y calcule e imprima la suma, resta,
 multiplicación, división y residuo de dichos números.*/
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -19,6 +20,6 @@ int main() {
     cout << "la multiplicacion es:" << num1 * num2 << endl;
     cout << "la division es:" << num1 / num2 << endl;
     cout << "el residuo es:" << num1 % num2 << endl;
+
     return 0;
 }
-

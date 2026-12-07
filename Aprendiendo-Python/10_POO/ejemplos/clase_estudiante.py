@@ -7,7 +7,10 @@ class Estudiante:
     def mostrar(self):
         print(f"{self.nombre} ({self.edad} anos)")
 
+
 estudiante = Estudiante("Cristian", 20)
 estudiante.mostrar()
+
 estudiante.nombre = "Chris"
+
 print(f"Nuevo nombre: {estudiante.nombre}")

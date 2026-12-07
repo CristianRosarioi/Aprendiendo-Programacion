@@ -5,14 +5,17 @@ using System.Globalization;
 
 // Al leer dos datos en una línea, conserva las palabras que faltan por usar.
 var pendientes = new Queue<string>();
+
 string LeerPalabra()
 {
     while (pendientes.Count == 0)
     {
         string linea = Console.ReadLine() ?? throw new System.IO.EndOfStreamException();
+
         foreach (string palabra in linea.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
             pendientes.Enqueue(palabra);
     }
+
     return pendientes.Dequeue();
 }
 
@@ -20,7 +23,9 @@ CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 
 Console.Write("Nombre: ");
 string nombre = Console.ReadLine() ?? "";
+
 var estudiante = new Estudiante(nombre);
+
 for (int i = 0; i < 2; i++)
 {
     Console.Write("Nota: ");
@@ -31,15 +36,26 @@ for (int i = 0; i < 2; i++)
 
 class Estudiante
 {
-    public string Nombre { get; }
-    public double Nota { get; private set; }
-    public Estudiante(string nombre) { Nombre = nombre; }
+    public string Nombre
+    {
+        get;
+    }
+    public double Nota
+    {
+        get; private set;
+    }
+    public Estudiante(string nombre)
+    {
+        Nombre = nombre;
+    }
     public void AsignarNota(double nota)
     {
-        if (nota >= 0 && nota <= 100) Nota = nota;
+        if (nota >= 0 && nota <= 100)
+            Nota = nota;
         else
         {
             Console.WriteLine("Nota invalida: se guarda 0");
+
             Nota = 0;
         }
     }

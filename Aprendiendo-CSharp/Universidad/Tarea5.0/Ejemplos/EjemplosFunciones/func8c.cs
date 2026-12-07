@@ -3,7 +3,8 @@ using System;
 
 static void F1()
 {
-    if (!Console.IsOutputRedirected) Console.Clear();
+    if (!Console.IsOutputRedirected)
+        Console.Clear();
 }
 
 static string F2() => "\n\n=> Haiti se le empeorara la situacion\n\n";

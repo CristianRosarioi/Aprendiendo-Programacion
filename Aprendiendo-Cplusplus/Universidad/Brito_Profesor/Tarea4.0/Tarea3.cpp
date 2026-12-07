@@ -8,6 +8,7 @@ Matricula: 100806653
 
 #include <iostream>
 #include <iomanip>
+
 using namespace std;
 
 int main() {
@@ -29,14 +30,12 @@ int main() {
         cout << "\nDATOS DEL MONO " << mono + 1 << endl;
 
         for (dia = 0; dia < DIAS; dia++) {
-            cout << "Libras de comida del dia "
-                 << dia + 1 << ": ";
+            cout << "Libras de comida del dia " << dia + 1 << ": ";
 
             cin >> comida[mono][dia];
 
             while (comida[mono][dia] < 0) {
-                cout << "La cantidad no puede ser negativa."
-                     << endl;
+                cout << "La cantidad no puede ser negativa." << endl;
 
                 cout << "Ingrese nuevamente las libras: ";
                 cin >> comida[mono][dia];
@@ -70,14 +69,11 @@ int main() {
 
     cout << "\nREPORTE DE ALIMENTACION" << endl;
 
-    cout << "Promedio diario de los tres monos juntos: "
-         << promedioDiario << " libras" << endl;
+    cout << "Promedio diario de los tres monos juntos: " << promedioDiario << " libras" << endl;
 
-    cout << "Menor cantidad ingerida por un mono en un dia: "
-         << menor << " libras" << endl;
+    cout << "Menor cantidad ingerida por un mono en un dia: " << menor << " libras" << endl;
 
-    cout << "Mayor cantidad ingerida por un mono en un dia: "
-         << mayor << " libras" << endl;
+    cout << "Mayor cantidad ingerida por un mono en un dia: " << mayor << " libras" << endl;
 
     return 0;
 }

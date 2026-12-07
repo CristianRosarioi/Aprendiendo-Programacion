@@ -7,11 +7,13 @@ Pistas: acceso con punto: curso.nombre = ...; */
 
 #include <iostream>
 #include <string>
+
 using namespace std;
 
 // TODO: define el struct Curso aqui
 
 int main() {
+
     // TODO: pide los datos y muestra el resultado
 
     return 0;

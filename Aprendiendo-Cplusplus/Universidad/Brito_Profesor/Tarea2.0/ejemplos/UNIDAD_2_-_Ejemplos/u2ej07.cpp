@@ -2,15 +2,13 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     unsigned int mes;
 
     cout << "Entre el numero del mes [1-12]: ";
     cin >> mes;
 
-    switch (mes)
-    {
+    switch (mes) {
         case 1:
         case 3:
         case 5:

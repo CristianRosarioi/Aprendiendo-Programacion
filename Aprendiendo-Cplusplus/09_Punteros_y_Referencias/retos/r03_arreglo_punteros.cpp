@@ -8,9 +8,11 @@ Escribe un programa que:
 Pistas: int* p = numeros; suma += *(p + i); */
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
+
     // TODO: escribe tu solucion aqui
 
     return 0;

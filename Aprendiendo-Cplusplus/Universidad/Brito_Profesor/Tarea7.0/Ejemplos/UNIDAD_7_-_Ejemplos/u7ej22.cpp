@@ -1,25 +1,23 @@
 #include <iostream>
 #include <fstream>
 #include <cstring>
+
 using namespace std;
 
-struct Ubicacion
-{
-   char nombre[40];
-   double latitud;
-   double longitud;
+struct Ubicacion {
+    char nombre[40];
+    double latitud;
+    double longitud;
 };
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     Ubicacion lugar;
     fstream ubicaciones;
 
     ubicaciones.open("lugar.dat", ios::out | ios::binary);
 
     cout << "Ubicaciones [0 - para salir]\n\n";
-    do
-    {
+    do {
         cout << "Lugar   : ";
         cin.getline(lugar.nombre, 40);
 

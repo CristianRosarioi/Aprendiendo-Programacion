@@ -10,31 +10,28 @@
 
 */
 
-
 #include <fstream>
 #include <iomanip>
 #include <vector>
 
 using namespace std;
 
-int main(void){
-
+int main(void) {
     fstream Escritura("salida.dat");
     vector<float> num(10, 5.5);
-    
+
     Escritura.precision(2);
-    for( unsigned int k(0); k < num.size(); k++ ){
-       Escritura << setw(5) << (num.at(k) + 1.5*k);
+
+    for (unsigned int k(0); k < num.size(); k++) {
+        Escritura << setw(5) << (num.at(k) + 1.5 * k);
     }
-    
+
     Escritura.close();
     cout << "\nEL ARCHIVO salida.dat YA ESTA CREADO..."
-         << "\n\nPUEDES VER SU CONTENIDO CON type salida.dat"
-         << endl << endl;
-  
-    return 0;
+         << "\n\nPUEDES VER SU CONTENIDO CON type salida.dat" << endl
+         << endl;
 
-    
+    return 0;
 }
 
 /*

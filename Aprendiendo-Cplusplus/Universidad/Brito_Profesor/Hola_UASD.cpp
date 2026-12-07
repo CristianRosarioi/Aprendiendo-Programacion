@@ -9,11 +9,11 @@
 3- Luego su nombre y matrícula, otra línea de ateriscos y Mostar el mensaje “Aquí estamos para trabajar 24/7 en esta asignatura”*/
 
 #include <iostream>
+
 using namespace std;
 
 int main() {
-
-    cout << " \n --------------------------------------------------" <<endl
+    cout << " \n --------------------------------------------------" << endl
          << "\n Universidad Autónoma de Santo Domingo UASD" << endl
          << "\n Centro UASD San Pedro, Escuela de informatica" << endl
          << "\n Introduccion a la Programacion" << endl
@@ -23,8 +23,5 @@ int main() {
          << "\n Aqui estamos para trabajar 24/7 en esta asignatura" << endl
          << "\n *********************" << endl;
 
-
     return 0;
 }
-
-

@@ -14,38 +14,70 @@ partial class Programa
 
     static string LeerPalabra()
     {
-        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
-        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek()))
+            Console.Read();
+
+        if (Console.In.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
             palabra += (char)Console.Read();
+
         return palabra;
     }
 
     static void DescartarLinea() => Console.ReadLine();
     static string PalabraArchivo(StreamReader? archivo)
     {
-        if (archivo == null) throw new System.IO.EndOfStreamException();
-        while (archivo.Peek() >= 0 && char.IsWhiteSpace((char)archivo.Peek())) archivo.Read();
-        if (archivo.Peek() < 0) throw new System.IO.EndOfStreamException();
+        if (archivo == null)
+            throw new System.IO.EndOfStreamException();
+
+        while (archivo.Peek() >= 0 && char.IsWhiteSpace((char)archivo.Peek()))
+            archivo.Read();
+
+        if (archivo.Peek() < 0)
+            throw new System.IO.EndOfStreamException();
+
         string palabra = "";
+
         while (archivo.Peek() >= 0 && !char.IsWhiteSpace((char)archivo.Peek()))
             palabra += (char)archivo.Read();
+
         return palabra;
     }
     static StreamReader? Abrir_r(string nombre)
     {
-        try { return new StreamReader(nombre); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamReader(nombre);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
     static StreamWriter? Abrir_w(string nombre)
     {
-        try { return new StreamWriter(nombre); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamWriter(nombre);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
     static StreamWriter? Abrir_a(string nombre)
     {
-        try { return new StreamWriter(nombre, true); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamWriter(nombre, true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 }

@@ -9,21 +9,22 @@
 */
 
 #include <fstream>
- using namespace std;
 
-int main(void){
+using namespace std;
 
-   fstream escribir("ggg.dat", ios::out);
-   char c;
-   system("cls");
-   cout << "\n=> Entre un caracter, para terminar CTRL+Z:\n\n";
-   while(cin >> c){
-      escribir.put(c);
-   }
+int main(void) {
+    fstream escribir("ggg.dat", ios::out);
+    char c;
+    system("cls");
+    cout << "\n=> Entre un caracter, para terminar CTRL+Z:\n\n";
 
-   escribir.close();
-   return 0;
- 
+    while (cin >> c) {
+        escribir.put(c);
+    }
+
+    escribir.close();
+
+    return 0;
 }
 
 /*

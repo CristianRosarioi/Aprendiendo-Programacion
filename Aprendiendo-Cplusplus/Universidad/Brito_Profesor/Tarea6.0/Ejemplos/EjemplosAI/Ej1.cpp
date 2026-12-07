@@ -1,8 +1,8 @@
 #include <iostream>
+
 using namespace std;
 
 int main() {
-
     int numero = 25;
 
     cout << "Valor de numero: " << numero << endl;

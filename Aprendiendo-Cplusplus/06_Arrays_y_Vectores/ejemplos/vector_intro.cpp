@@ -1,6 +1,7 @@
 // Ejemplo: std::vector (crece solo)
 #include <iostream>
 #include <vector>
+
 using namespace std;
 
 int main() {
@@ -19,5 +20,6 @@ int main() {
     if (notas.empty()) {
         cout << "No hay notas" << endl;
     }
+
     return 0;
 }

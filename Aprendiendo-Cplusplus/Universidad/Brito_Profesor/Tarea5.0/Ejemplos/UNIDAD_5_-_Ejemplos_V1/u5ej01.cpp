@@ -2,19 +2,17 @@
 
 using namespace std;
 
-void despliegaMensaje()
-{
+void despliegaMensaje() {
     cout << "Bienvenido a nuestra prueba\n";
 }
 
-int suma(int a, int b)
-{
+int suma(int a, int b) {
     return a + b;
 }
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     despliegaMensaje();
     cout << suma(4, 15) << endl;
+
     return 0;
 }

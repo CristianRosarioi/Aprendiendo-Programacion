@@ -6,11 +6,13 @@ palabras = (palabra for linea in sys.stdin for palabra in linea.split())
 
 from dataclasses import dataclass
 
+
 @dataclass
 class Curso:
     nombre: str
     creditos: int
     nota: float
+
 
 nombre = input("Curso: ")
 print("Creditos: ", end="", flush=True)

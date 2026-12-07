@@ -3,4 +3,5 @@ dop = float(input("cantidad en peso dominicano: "))
 tasa = float(input("cual es la tasa del dolar hoy: "))
 
 dolares = dop / tasa
+
 print("el cambio a usd es:", format(dolares, ".6g"))

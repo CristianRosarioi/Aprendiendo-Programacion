@@ -15,39 +15,50 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         Console.Write("Ingrese un texto: ");
         texto = (Console.ReadLine() ?? "");
+
         i = 0;
+
         while (i < texto.Length)
         {
             caracter = texto[i];
+
             if (char.IsUpper(caracter))
             {
                 mayusculas++;
             }
+
             if (char.IsLower(caracter))
             {
                 minusculas++;
             }
+
             if (char.IsAsciiDigit(caracter))
             {
                 digitos++;
             }
+
             if ((!char.IsAsciiLetterOrDigit(caracter) && !char.IsWhiteSpace(caracter) && !char.IsControl(caracter)))
             {
                 puntuacion++;
             }
+
             if (char.IsAsciiLetterOrDigit(caracter))
             {
                 alfanumericos++;
             }
+
             i++;
         }
+
         Console.WriteLine($"Mayusculas: {mayusculas}");
         Console.WriteLine($"Minusculas: {minusculas}");
         Console.WriteLine($"Digitos: {digitos}");
         Console.WriteLine($"Signos de puntuacion: {puntuacion}");
         Console.WriteLine($"Alfanumericos (letras y digitos): {alfanumericos}");
+
         return 0;
     }
 

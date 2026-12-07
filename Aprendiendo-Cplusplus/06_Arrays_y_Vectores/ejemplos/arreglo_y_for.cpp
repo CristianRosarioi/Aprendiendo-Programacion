@@ -1,5 +1,6 @@
 // Ejemplo: llenar, mostrar y promediar un arreglo con for
 #include <iostream>
+
 using namespace std;
 
 int main() {
@@ -14,10 +15,12 @@ int main() {
     }
 
     cout << "\n--- Notas ---" << endl;
+
     for (int i = 0; i < TOTAL; i++) {
         cout << "Nota " << i + 1 << ": " << notas[i] << endl;
     }
 
     cout << "Promedio: " << suma / TOTAL << endl;
+
     return 0;
 }

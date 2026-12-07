@@ -1,9 +1,8 @@
 //FUNCION PRINCIPAL
 void uso(void);
 
+int main(void) {
+    uso();
 
-int main(void){
-   uso();
-   return 0;
+    return 0;
 }
-

@@ -2,10 +2,7 @@
 
 //using namespace std;
 void f2(void);
- 
 
-void uso(void){
-
+void uso(void) {
     f2();
-} 
-
+}

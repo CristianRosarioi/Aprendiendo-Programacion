@@ -7,11 +7,13 @@ Escribe un programa que:
 Pistas: la clase se usa igual que un struct, con constructor. */
 
 #include <iostream>
+
 using namespace std;
 
 // TODO: define la clase Rectangulo aqui
 
 int main() {
+
     // TODO: crea un rectangulo y muestra sus resultados
 
     return 0;

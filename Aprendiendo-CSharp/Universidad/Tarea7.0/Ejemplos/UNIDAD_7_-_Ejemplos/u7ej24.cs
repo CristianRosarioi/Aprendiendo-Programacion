@@ -10,17 +10,24 @@ class Programa
     static int Main()
     {
         System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+
         StreamWriter? oddFile = null;
         StreamWriter? evenFile = null;
+
         oddFile = abrirNumeros("impares.txt");
         evenFile = abrirNumeros("pares.txt");
+
         int number = 0;
+
         // El generador de números aleatorios ya se inicializa al arrancar.
         Console.Write("Escribiendo numeros:\n\n");
+
         for (int i = 0; i < TOTAL_NUMBER; i++)
         {
             number = getRandomNumber();
+
             Console.Write($"{number}  ");
+
             if (number % 2 == 0)
             {
                 writeNumber(evenFile, number);
@@ -30,9 +37,11 @@ class Programa
                 writeNumber(oddFile, number);
             }
         }
+
         closeFile(oddFile);
         closeFile(evenFile);
         Console.WriteLine("\n\nTerminado!");
+
         return 0;
     }
 
@@ -49,7 +58,9 @@ class Programa
     static StreamWriter? abrirNumeros(string fileName)
     {
         StreamWriter? file = null;
+
         file = Abrir_w(fileName);
+
         return file;
     }
 
@@ -60,7 +71,13 @@ class Programa
 
     static StreamWriter? Abrir_w(string nombre)
     {
-        try { return new StreamWriter(nombre); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+        try
+        {
+            return new StreamWriter(nombre);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 }

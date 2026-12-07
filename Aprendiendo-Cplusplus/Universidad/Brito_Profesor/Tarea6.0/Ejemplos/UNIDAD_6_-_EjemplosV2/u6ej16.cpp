@@ -2,8 +2,7 @@
 
 using namespace std;
 
-int main(int argc, char** argv)
-{
+int main(int argc, char **argv) {
     int numero = 19;
     int *puntero = &numero;
 
@@ -15,5 +14,6 @@ int main(int argc, char** argv)
     *puntero += 3;
 
     cout << "El valor de numero es: " << numero << endl;
+
     return 0;
 }
