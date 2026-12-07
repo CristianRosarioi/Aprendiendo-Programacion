@@ -1,0 +1,44 @@
+# Algoritmo: Prueba divisores de cada candidato mayor que uno antes de imprimirlo.
+# Ejemplo: Entre 2 y 10, con ambos extremos incluidos: 2, 3, 5 y 7.
+import sys
+
+def main():
+    inicio = @INICIO@
+    final = @FINAL@
+    fijos = @FIJOS@
+    validar = @VALIDAR@
+    incluirInicio = @INCLUIRINICIO@
+    incluirFinal = @INCLUIRFINAL@
+    if not (fijos):
+        print("Inicio y final: ", end="", flush=True)
+        inicio = int(leer_palabra())
+        final = int(leer_palabra())
+        while (validar) and (inicio >= final):
+            print("Intervalo invalido. Inicio y final otra vez: ", end="", flush=True)
+            inicio = int(leer_palabra())
+            final = int(leer_palabra())
+    print("Primos: ", end="", flush=True)
+    for actual in range(inicio, final + 1):
+        if (((incluirInicio) or (actual != inicio)) and ((incluirFinal) or (actual != final))) and (actual >= 2):
+            primo = True
+            for d in range(2, int(actual / 2) + 1):
+                if residuo(actual, d) == 0:
+                    primo = False
+                    break
+            if primo:
+                print(f"{actual} ", end="", flush=True)
+    print()
+    return 0
+
+def leer_palabra():
+    return next(palabras)
+
+palabras = (p for linea in sys.stdin for p in linea.split())
+
+def residuo(a, b):
+    # En C++ el signo del residuo es el del dividendo.
+    resto = abs(a) % abs(b)
+    return -resto if a < 0 else resto
+
+if __name__ == "__main__":
+    raise SystemExit(main())

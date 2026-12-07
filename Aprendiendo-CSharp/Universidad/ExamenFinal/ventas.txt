@@ -1,0 +1,3 @@
+Recibo      Usuario (perfil)           Nombre del cliente            Fecha         Total con ITBIS
+------------------------------------------------------------------------------------------
+1           VendedorDemo (Vendedor)    Ana Demo                      07/12/2026    5900.00

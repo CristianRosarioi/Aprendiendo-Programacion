@@ -1,0 +1,58 @@
+// Algoritmo: Compara cada carácter con el buscado y acumula coincidencias.
+// Ejemplo: La letra a aparece tres veces en banana.
+using System;
+
+class Programa
+{
+    static int Main()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        string texto = "";
+        bool espacios = @ESPACIOS@;
+        if (espacios)
+        {
+            Console.Write("Texto (puede incluir espacios): ");
+            texto = (Console.ReadLine() ?? "");
+        }
+        else
+        {
+            Console.Write("Una palabra sin espacios: ");
+            texto = LeerPalabra();
+        }
+        bool fijo = @CHARFIJO@;
+        bool distinguir = @DISTINGUIR@;
+        char buscado = @BUSCADO@;
+        if (!(fijo))
+        {
+            Console.Write("Caracter a buscar (sin espacios): ");
+            buscado = LeerLetra();
+        }
+        int apariciones = 0;
+        for (int i = 0; i < texto.Length; i++)
+        {
+            char letra = texto[i];
+            if ((distinguir ? letra == buscado : char.ToLowerInvariant(letra) == char.ToLowerInvariant(buscado)))
+            {
+                apariciones++;
+            }
+        }
+        Console.WriteLine($"Apariciones: {apariciones}");
+        return 0;
+    }
+
+    static string LeerPalabra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        string palabra = "";
+        while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
+            palabra += (char)Console.Read();
+        return palabra;
+    }
+
+    static char LeerLetra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        return (char)Console.Read();
+    }
+}

@@ -1,0 +1,89 @@
+// Algoritmo: Cuenta las categorías elegidas con condiciones independientes.
+// Ejemplo: Una A cuenta a la vez como mayúscula y alfanumérica si ambas están seleccionadas.
+using System;
+
+class Programa
+{
+    static int Main()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        string texto = "";
+        bool espacios = @ESPACIOS@;
+        if (espacios)
+        {
+            Console.Write("Texto (puede incluir espacios): ");
+            texto = (Console.ReadLine() ?? "");
+        }
+        else
+        {
+            Console.Write("Una palabra sin espacios: ");
+            texto = LeerPalabra();
+        }
+        bool incluirMayusculas = @CAT0@;
+        int cuentaMayusculas = 0;
+        bool incluirMinusculas = @CAT1@;
+        int cuentaMinusculas = 0;
+        bool incluirDigitos = @CAT2@;
+        int cuentaDigitos = 0;
+        bool incluirPuntuacion = @CAT3@;
+        int cuentaPuntuacion = 0;
+        bool incluirAlfanumericos = @CAT4@;
+        int cuentaAlfanumericos = 0;
+        for (int i = 0; i < texto.Length; i++)
+        {
+            char letra = texto[i];
+            if ((incluirMayusculas) && (char.IsUpper(letra)))
+            {
+                cuentaMayusculas++;
+            }
+            if ((incluirMinusculas) && (char.IsLower(letra)))
+            {
+                cuentaMinusculas++;
+            }
+            if ((incluirDigitos) && (char.IsAsciiDigit(letra)))
+            {
+                cuentaDigitos++;
+            }
+            if ((incluirPuntuacion) && ((!char.IsAsciiLetterOrDigit(letra) && !char.IsWhiteSpace(letra) && !char.IsControl(letra))))
+            {
+                cuentaPuntuacion++;
+            }
+            if ((incluirAlfanumericos) && (char.IsAsciiLetterOrDigit(letra)))
+            {
+                cuentaAlfanumericos++;
+            }
+        }
+        if (incluirMayusculas)
+        {
+            Console.WriteLine($"Mayusculas: {cuentaMayusculas}");
+        }
+        if (incluirMinusculas)
+        {
+            Console.WriteLine($"Minusculas: {cuentaMinusculas}");
+        }
+        if (incluirDigitos)
+        {
+            Console.WriteLine($"Digitos: {cuentaDigitos}");
+        }
+        if (incluirPuntuacion)
+        {
+            Console.WriteLine($"Puntuacion: {cuentaPuntuacion}");
+        }
+        if (incluirAlfanumericos)
+        {
+            Console.WriteLine($"Alfanumericos: {cuentaAlfanumericos}");
+        }
+        return 0;
+    }
+
+    static string LeerPalabra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        string palabra = "";
+        while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
+            palabra += (char)Console.Read();
+        return palabra;
+    }
+
+}

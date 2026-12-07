@@ -1,0 +1,79 @@
+# Algoritmo: Convierte a minúsculas antes de contar las vocales solicitadas.
+# Ejemplo: Aula contiene dos letras a y una u.
+import sys
+
+def main():
+    texto = ""
+    espacios = @ESPACIOS@
+    if espacios:
+        print("Texto (puede incluir espacios): ", end="", flush=True)
+        texto = leer_linea_consola()
+    else:
+        print("Una palabra sin espacios: ", end="", flush=True)
+        texto = leer_palabra()
+    elegida = @VOCAL@
+    a = 0
+    e = 0
+    i = 0
+    o = 0
+    u = 0
+    cantidad = 0
+    for j in range(0, len(texto)):
+        letra = texto[j].lower()
+        if letra == elegida:
+            cantidad += 1
+        if letra == 'a':
+            a += 1
+        elif letra == 'e':
+            e += 1
+        elif letra == 'i':
+            i += 1
+        elif letra == 'o':
+            o += 1
+        elif letra == 'u':
+            u += 1
+    if elegida == 't':
+        print(f"a: {a}, e: {e}, i: {i}, o: {o}, u: {u}")
+    else:
+        print(f"Vocal {elegida}: {cantidad}")
+    return 0
+
+# Conserva el separador de la última palabra para los ejemplos que luego leen una línea.
+pendiente = ""
+
+def leer_caracter():
+    global pendiente
+    if pendiente:
+        caracter, pendiente = pendiente, ""
+        return caracter
+    return sys.stdin.read(1)
+
+def leer_letra():
+    caracter = leer_caracter()
+    while caracter and caracter.isspace():
+        caracter = leer_caracter()
+    if not caracter:
+        raise EOFError("Se esperaba otro dato")
+    return caracter
+
+def leer_palabra():
+    global pendiente
+    palabra = leer_letra()
+    caracter = leer_caracter()
+    while caracter and not caracter.isspace():
+        palabra += caracter
+        caracter = leer_caracter()
+    pendiente = caracter
+    return palabra
+
+def leer_linea_consola():
+    inicial = leer_caracter()
+    if inicial in ("", "\n"):
+        return ""
+    return inicial + sys.stdin.readline().rstrip("\n")
+
+def descartar_linea():
+    leer_linea_consola()
+
+if __name__ == "__main__":
+    raise SystemExit(main())

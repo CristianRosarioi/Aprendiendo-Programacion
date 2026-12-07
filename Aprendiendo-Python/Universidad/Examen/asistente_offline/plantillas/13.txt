@@ -1,0 +1,66 @@
+# Algoritmo: Compara cada carácter con el buscado y acumula coincidencias.
+# Ejemplo: La letra a aparece tres veces en banana.
+import sys
+
+def main():
+    texto = ""
+    espacios = @ESPACIOS@
+    if espacios:
+        print("Texto (puede incluir espacios): ", end="", flush=True)
+        texto = leer_linea_consola()
+    else:
+        print("Una palabra sin espacios: ", end="", flush=True)
+        texto = leer_palabra()
+    fijo = @CHARFIJO@
+    distinguir = @DISTINGUIR@
+    buscado = @BUSCADO@
+    if not (fijo):
+        print("Caracter a buscar (sin espacios): ", end="", flush=True)
+        buscado = leer_letra()
+    apariciones = 0
+    for i in range(0, len(texto)):
+        letra = texto[i]
+        if (letra == buscado if distinguir else letra.lower() == buscado.lower()):
+            apariciones += 1
+    print(f"Apariciones: {apariciones}")
+    return 0
+
+# Conserva el separador de la última palabra para los ejemplos que luego leen una línea.
+pendiente = ""
+
+def leer_caracter():
+    global pendiente
+    if pendiente:
+        caracter, pendiente = pendiente, ""
+        return caracter
+    return sys.stdin.read(1)
+
+def leer_letra():
+    caracter = leer_caracter()
+    while caracter and caracter.isspace():
+        caracter = leer_caracter()
+    if not caracter:
+        raise EOFError("Se esperaba otro dato")
+    return caracter
+
+def leer_palabra():
+    global pendiente
+    palabra = leer_letra()
+    caracter = leer_caracter()
+    while caracter and not caracter.isspace():
+        palabra += caracter
+        caracter = leer_caracter()
+    pendiente = caracter
+    return palabra
+
+def leer_linea_consola():
+    inicial = leer_caracter()
+    if inicial in ("", "\n"):
+        return ""
+    return inicial + sys.stdin.readline().rstrip("\n")
+
+def descartar_linea():
+    leer_linea_consola()
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,8 @@
+06 Reporte Ventas Dueno · C#
+
+Solo Dueno puede ver cantidad de ventas y suma del importe final de cada fila en ventas.txt.
+
+Desde esta carpeta: dotnet run --file 06_Reporte_Ventas_Dueno.cs
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

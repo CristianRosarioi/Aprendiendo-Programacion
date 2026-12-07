@@ -1,0 +1,8 @@
+02 Tres Intentos Login · C#
+
+Pide credenciales hasta 3 veces; si falla las tres, el programa finaliza.
+
+Desde esta carpeta: dotnet run --file 02_Tres_Intentos_Login.cs
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

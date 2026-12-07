@@ -1,0 +1,54 @@
+// Algoritmo: Divide la suma de las notas seleccionadas entre su cantidad si hay alguna.
+// Ejemplo: Dos notas iguales al umbral dan un promedio igual al umbral.
+using System;
+
+class Programa
+{
+    static int Main()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        int cantidad = 0;
+        int seleccionadas = 0;
+        int suma = 0;
+        bool soloAprobadas = @APROBADAS@;
+        int umbral = @UMBRAL@;
+        Console.Write("Cantidad positiva de notas: ");
+        cantidad = int.Parse(LeerPalabra());
+        while (cantidad <= 0)
+        {
+            Console.Write("Debe ser positiva. Otra cantidad: ");
+            cantidad = int.Parse(LeerPalabra());
+        }
+        for (int i = 0; i < cantidad; i++)
+        {
+            int nota = 0;
+            Console.Write("Nota: ");
+            nota = int.Parse(LeerPalabra());
+            if ((!(soloAprobadas)) || (nota >= umbral))
+            {
+                suma += nota;
+                seleccionadas++;
+            }
+        }
+        if (seleccionadas == 0)
+        {
+            Console.WriteLine("No hay notas seleccionadas; no existe promedio.");
+        }
+        else
+        {
+            Console.WriteLine($"Promedio: {(double)(suma) / seleccionadas:g6}");
+        }
+        return 0;
+    }
+
+    static string LeerPalabra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        string palabra = "";
+        while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
+            palabra += (char)Console.Read();
+        return palabra;
+    }
+
+}

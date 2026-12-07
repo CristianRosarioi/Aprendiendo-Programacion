@@ -1,0 +1,8 @@
+07 Varias Ventas Sesion · Python
+
+Al terminar la factura se pregunta si desea otra venta; cada compra recibe un numero nuevo.
+
+Desde esta carpeta: python3 07_Varias_Ventas_Sesion.py
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

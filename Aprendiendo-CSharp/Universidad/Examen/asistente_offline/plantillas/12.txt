@@ -1,0 +1,78 @@
+// Algoritmo: Convierte a minúsculas antes de contar las vocales solicitadas.
+// Ejemplo: Aula contiene dos letras a y una u.
+using System;
+
+class Programa
+{
+    static int Main()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        string texto = "";
+        bool espacios = @ESPACIOS@;
+        if (espacios)
+        {
+            Console.Write("Texto (puede incluir espacios): ");
+            texto = (Console.ReadLine() ?? "");
+        }
+        else
+        {
+            Console.Write("Una palabra sin espacios: ");
+            texto = LeerPalabra();
+        }
+        char elegida = @VOCAL@;
+        int a = 0;
+        int e = 0;
+        int i = 0;
+        int o = 0;
+        int u = 0;
+        int cantidad = 0;
+        for (int j = 0; j < texto.Length; j++)
+        {
+            char letra = char.ToLowerInvariant(texto[j]);
+            if (letra == elegida)
+            {
+                cantidad++;
+            }
+            if (letra == 'a')
+            {
+                a++;
+            }
+            else if (letra == 'e')
+            {
+                e++;
+            }
+            else if (letra == 'i')
+            {
+                i++;
+            }
+            else if (letra == 'o')
+            {
+                o++;
+            }
+            else if (letra == 'u')
+            {
+                u++;
+            }
+        }
+        if (elegida == 't')
+        {
+            Console.WriteLine($"a: {a}, e: {e}, i: {i}, o: {o}, u: {u}");
+        }
+        else
+        {
+            Console.WriteLine($"Vocal {elegida}: {cantidad}");
+        }
+        return 0;
+    }
+
+    static string LeerPalabra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        string palabra = "";
+        while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
+            palabra += (char)Console.Read();
+        return palabra;
+    }
+
+}

@@ -1,0 +1,51 @@
+# Algoritmo: Recorre los extremos elegidos; cuenta y suma solo los múltiplos del divisor.
+# Ejemplo: El cero es múltiplo de cualquier divisor no nulo.
+import sys
+
+def main():
+    inicio = @INICIO@
+    final = @FINAL@
+    fijos = @FIJOS@
+    validar = @VALIDAR@
+    incluirInicio = @INCLUIRINICIO@
+    incluirFinal = @INCLUIRFINAL@
+    if not (fijos):
+        print("Inicio y final: ", end="", flush=True)
+        inicio = int(leer_palabra())
+        final = int(leer_palabra())
+        while (validar) and (inicio >= final):
+            print("Intervalo invalido. Inicio y final otra vez: ", end="", flush=True)
+            inicio = int(leer_palabra())
+            final = int(leer_palabra())
+    divisor = @DIVISOR@
+    cantidad = 0
+    suma = 0
+    accion = @ACCION@
+    actual = inicio
+    while actual <= final:
+        if (((incluirInicio) or (actual != inicio)) and ((incluirFinal) or (actual != final))) and (residuo(actual, divisor) == 0):
+            suma += actual
+            cantidad += 1
+        actual += 1
+    if accion == 's':
+        print(f"Suma: {suma}")
+    elif accion == 'c':
+        print(f"Cantidad: {cantidad}")
+    elif cantidad == 0:
+        print("No hay elementos; no existe promedio.")
+    else:
+        print(f"Promedio: {float(suma) / cantidad:.6g}")
+    return 0
+
+def leer_palabra():
+    return next(palabras)
+
+palabras = (p for linea in sys.stdin for p in linea.split())
+
+def residuo(a, b):
+    # En C++ el signo del residuo es el del dividendo.
+    resto = abs(a) % abs(b)
+    return -resto if a < 0 else resto
+
+if __name__ == "__main__":
+    raise SystemExit(main())

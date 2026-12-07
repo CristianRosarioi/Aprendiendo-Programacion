@@ -9,6 +9,11 @@
 /build/
 /Aprendiendo-Cplusplus/build/
 
+# Archivos generados al ejecutar los proyectos de C# y los módulos de Python
+/Aprendiendo-CSharp/**/bin/
+/Aprendiendo-CSharp/**/obj/
+/Aprendiendo-Python/**/__pycache__/
+
 # Archivos de depuracion y temporales de Mac / VS Code
 *.dSYM/
 .DS_Store

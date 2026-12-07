@@ -1,0 +1,8 @@
+03 Proyecto Modular · Python
+
+Los módulos se cargan juntos. GuardarUsuario.py tiene entrada propia y se ejecuta aparte.
+
+Desde esta carpeta: python3 main.py
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

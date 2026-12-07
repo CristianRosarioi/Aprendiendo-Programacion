@@ -1,0 +1,8 @@
+09 Historial Facturas · C#
+
+Cambia recibo.txt a ios::app para conservar facturas detalladas; ventas.txt sigue conservando una fila por venta.
+
+Desde esta carpeta: dotnet run --file 09_Historial_Facturas.cs
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

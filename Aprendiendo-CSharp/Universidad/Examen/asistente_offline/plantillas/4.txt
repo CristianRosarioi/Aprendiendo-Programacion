@@ -1,0 +1,34 @@
+// Algoritmo: Multiplica el número elegido por cada factor del 1 al 10.
+// Ejemplo: La primera fila devuelve el número y la última su décuplo.
+using System;
+
+class Programa
+{
+    static int Main()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        bool fijo = @FIJOS@;
+        int numero = @TABLA@;
+        if (!(fijo))
+        {
+            Console.Write("Numero: ");
+            numero = int.Parse(LeerPalabra());
+        }
+        for (int factor = 1; factor <= 10; factor++)
+        {
+            Console.WriteLine($"{numero} x {factor} = {numero * factor}");
+        }
+        return 0;
+    }
+
+    static string LeerPalabra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        string palabra = "";
+        while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
+            palabra += (char)Console.Read();
+        return palabra;
+    }
+
+}

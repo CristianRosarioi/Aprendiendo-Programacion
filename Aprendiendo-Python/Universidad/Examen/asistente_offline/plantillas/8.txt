@@ -1,0 +1,35 @@
+# Algoritmo: Divide la suma de las notas seleccionadas entre su cantidad si hay alguna.
+# Ejemplo: Dos notas iguales al umbral dan un promedio igual al umbral.
+import sys
+
+def main():
+    cantidad = 0
+    seleccionadas = 0
+    suma = 0
+    soloAprobadas = @APROBADAS@
+    umbral = @UMBRAL@
+    print("Cantidad positiva de notas: ", end="", flush=True)
+    cantidad = int(leer_palabra())
+    while cantidad <= 0:
+        print("Debe ser positiva. Otra cantidad: ", end="", flush=True)
+        cantidad = int(leer_palabra())
+    for i in range(0, cantidad):
+        nota = 0
+        print("Nota: ", end="", flush=True)
+        nota = int(leer_palabra())
+        if (not (soloAprobadas)) or (nota >= umbral):
+            suma += nota
+            seleccionadas += 1
+    if seleccionadas == 0:
+        print("No hay notas seleccionadas; no existe promedio.")
+    else:
+        print(f"Promedio: {float(suma) / seleccionadas:.6g}")
+    return 0
+
+def leer_palabra():
+    return next(palabras)
+
+palabras = (p for linea in sys.stdin for p in linea.split())
+
+if __name__ == "__main__":
+    raise SystemExit(main())

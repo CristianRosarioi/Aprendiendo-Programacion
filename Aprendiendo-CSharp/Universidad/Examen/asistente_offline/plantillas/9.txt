@@ -1,0 +1,62 @@
+// Algoritmo: Prueba divisores de cada candidato mayor que uno antes de imprimirlo.
+// Ejemplo: Entre 2 y 10, con ambos extremos incluidos: 2, 3, 5 y 7.
+using System;
+
+class Programa
+{
+    static int Main()
+    {
+        System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+        int inicio = @INICIO@;
+        int final = @FINAL@;
+        bool fijos = @FIJOS@;
+        bool validar = @VALIDAR@;
+        bool incluirInicio = @INCLUIRINICIO@;
+        bool incluirFinal = @INCLUIRFINAL@;
+        if (!(fijos))
+        {
+            Console.Write("Inicio y final: ");
+            inicio = int.Parse(LeerPalabra());
+            final = int.Parse(LeerPalabra());
+            while ((validar) && (inicio >= final))
+            {
+                Console.Write("Intervalo invalido. Inicio y final otra vez: ");
+                inicio = int.Parse(LeerPalabra());
+                final = int.Parse(LeerPalabra());
+            }
+        }
+        Console.Write("Primos: ");
+        for (long actual = inicio; actual <= final; actual++)
+        {
+            if ((((incluirInicio) || (actual != inicio)) && ((incluirFinal) || (actual != final))) && (actual >= 2))
+            {
+                bool primo = true;
+                for (int d = 2; d <= actual / 2; d++)
+                {
+                    if (actual % d == 0)
+                    {
+                        primo = false;
+                        break;
+                    }
+                }
+                if (primo)
+                {
+                    Console.Write($"{actual} ");
+                }
+            }
+        }
+        Console.WriteLine();
+        return 0;
+    }
+
+    static string LeerPalabra()
+    {
+        while (Console.In.Peek() >= 0 && char.IsWhiteSpace((char)Console.In.Peek())) Console.Read();
+        if (Console.In.Peek() < 0) throw new System.IO.EndOfStreamException();
+        string palabra = "";
+        while (Console.In.Peek() >= 0 && !char.IsWhiteSpace((char)Console.In.Peek()))
+            palabra += (char)Console.Read();
+        return palabra;
+    }
+
+}

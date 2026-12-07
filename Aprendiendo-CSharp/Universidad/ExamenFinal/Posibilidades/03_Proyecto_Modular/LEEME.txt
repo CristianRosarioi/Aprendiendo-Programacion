@@ -1,0 +1,8 @@
+03 Proyecto Modular · C#
+
+Los módulos se cargan juntos. GuardarUsuario.cs tiene entrada propia y se ejecuta aparte.
+
+Desde esta carpeta: dotnet run --project main.csproj
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

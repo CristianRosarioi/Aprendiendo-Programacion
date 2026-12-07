@@ -1,0 +1,87 @@
+# Algoritmo: Cuenta las categorías elegidas con condiciones independientes.
+# Ejemplo: Una A cuenta a la vez como mayúscula y alfanumérica si ambas están seleccionadas.
+import sys
+import string
+
+def main():
+    texto = ""
+    espacios = @ESPACIOS@
+    if espacios:
+        print("Texto (puede incluir espacios): ", end="", flush=True)
+        texto = leer_linea_consola()
+    else:
+        print("Una palabra sin espacios: ", end="", flush=True)
+        texto = leer_palabra()
+    incluirMayusculas = @CAT0@
+    cuentaMayusculas = 0
+    incluirMinusculas = @CAT1@
+    cuentaMinusculas = 0
+    incluirDigitos = @CAT2@
+    cuentaDigitos = 0
+    incluirPuntuacion = @CAT3@
+    cuentaPuntuacion = 0
+    incluirAlfanumericos = @CAT4@
+    cuentaAlfanumericos = 0
+    for i in range(0, len(texto)):
+        letra = texto[i]
+        if (incluirMayusculas) and (letra.isupper()):
+            cuentaMayusculas += 1
+        if (incluirMinusculas) and (letra.islower()):
+            cuentaMinusculas += 1
+        if (incluirDigitos) and (letra.isdigit()):
+            cuentaDigitos += 1
+        if (incluirPuntuacion) and (letra in string.punctuation):
+            cuentaPuntuacion += 1
+        if (incluirAlfanumericos) and (letra.isalnum()):
+            cuentaAlfanumericos += 1
+    if incluirMayusculas:
+        print(f"Mayusculas: {cuentaMayusculas}")
+    if incluirMinusculas:
+        print(f"Minusculas: {cuentaMinusculas}")
+    if incluirDigitos:
+        print(f"Digitos: {cuentaDigitos}")
+    if incluirPuntuacion:
+        print(f"Puntuacion: {cuentaPuntuacion}")
+    if incluirAlfanumericos:
+        print(f"Alfanumericos: {cuentaAlfanumericos}")
+    return 0
+
+# Conserva el separador de la última palabra para los ejemplos que luego leen una línea.
+pendiente = ""
+
+def leer_caracter():
+    global pendiente
+    if pendiente:
+        caracter, pendiente = pendiente, ""
+        return caracter
+    return sys.stdin.read(1)
+
+def leer_letra():
+    caracter = leer_caracter()
+    while caracter and caracter.isspace():
+        caracter = leer_caracter()
+    if not caracter:
+        raise EOFError("Se esperaba otro dato")
+    return caracter
+
+def leer_palabra():
+    global pendiente
+    palabra = leer_letra()
+    caracter = leer_caracter()
+    while caracter and not caracter.isspace():
+        palabra += caracter
+        caracter = leer_caracter()
+    pendiente = caracter
+    return palabra
+
+def leer_linea_consola():
+    inicial = leer_caracter()
+    if inicial in ("", "\n"):
+        return ""
+    return inicial + sys.stdin.readline().rstrip("\n")
+
+def descartar_linea():
+    leer_linea_consola()
+
+if __name__ == "__main__":
+    raise SystemExit(main())

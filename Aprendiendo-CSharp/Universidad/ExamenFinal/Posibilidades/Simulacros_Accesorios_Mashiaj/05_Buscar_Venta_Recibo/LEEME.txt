@@ -1,0 +1,8 @@
+05 Buscar Venta Recibo · C#
+
+Consulta una fila de ventas.txt utilizando su numero. No busca el detalle de perfumes.
+
+Desde esta carpeta: dotnet run --file 05_Buscar_Venta_Recibo.cs
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.

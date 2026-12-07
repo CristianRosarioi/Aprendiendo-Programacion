@@ -1,0 +1,8 @@
+01 Permisos Dueno Vendedor · C#
+
+Solo Dueno puede consultar ventas; Vendedor puede realizar ventas. No se modifica el registro de usuarios.
+
+Desde esta carpeta: dotnet run --file 01_Permisos_Dueno_Vendedor.cs
+
+Las cuentas ficticias del sistema de ventas son `DuenoDemo` y `VendedorDemo`; para ambas la clave de práctica es `solo-practica`. En la etapa 5 no se guarda el perfil.
+Consulta EXPLICACIONES.md para seguir el programa.
